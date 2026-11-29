@@ -1225,7 +1225,8 @@
               "operaciones": [
                 "cat-tonica",
                 "cat-classifica",
-                "cat-sillabes"
+                "cat-sillabes",
+                "cat-digrafs"
               ],
               "banco": null,
               "bloc": null,
@@ -1238,6 +1239,7 @@
                     "cat-tonica",
                     "cat-classifica",
                     "cat-sillabes",
+                    "cat-digrafs",
                     "cat-escriptura",
                     "cat-obert-tancat",
                     "cat-diftong-hiat"
@@ -1250,6 +1252,7 @@
                     "cat-tonica",
                     "cat-classifica",
                     "cat-sillabes",
+                    "cat-digrafs",
                     "cat-escriptura",
                     "cat-obert-tancat",
                     "cat-diftong-hiat",
