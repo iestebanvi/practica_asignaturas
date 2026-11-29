@@ -181,6 +181,65 @@ export function generarCatSillabes() {
   }
 }
 
+// ---- Dígrafs: els que es separen sempre i els que no es separen mai ----
+export const DIGRAFS_ES_SEPAREN = ['rr', 'ss', 'sc', 'l·l', 'tj', 'tg', 'tx', 'tl', 'tll', 'tm', 'tn', 'tz', 'mm', 'nn']
+export const DIGRAFS_NO_ES_SEPAREN = ['ny', 'll', 'gu', 'qu', 'ig']
+const DAVANT_E_I = /^[eiéèí]/
+
+// Los dígrafos de una palabra, cada uno con la separación buena y la mala
+// (la que solo cambia ese dígrafo): cot-xe / co-txe · ca-nya / can-ya.
+export function digrafsDe({ sillabes }) {
+  const trobats = []
+  for (let i = 1; i < sillabes.length; i++) {
+    const [ant, seg] = [sillabes[i - 1], sillabes[i]]
+    const amb = (nouAnt, nouSeg) => [...sillabes.slice(0, i - 1), nouAnt, nouSeg, ...sillabes.slice(i + 1)].join('-')
+    const correcta = sillabes.join('-')
+    const ultima = ant.at(-1)
+    let digraf = null
+    if (ultima === seg[0] && 'rsmn'.includes(ultima)) digraf = ultima + ultima
+    else if (ultima === 'l' && seg[0] === 'l') digraf = 'l·l'
+    else if (ultima === 's' && seg[0] === 'c' && DAVANT_E_I.test(seg.slice(1))) digraf = 'sc'
+    else if (ultima === 't' && seg.startsWith('ll')) digraf = 'tll'
+    else if (ultima === 't' && /^[jgxlmnz]/.test(seg)) digraf = `t${seg[0]}`
+    if (digraf) {
+      // A la castellana: el dígraf, junt a la síl·laba següent (co-txe, co-l·le-gi)
+      const nouSeg = digraf === 'l·l' ? `l·${seg}` : ultima + seg
+      if (VOCAL.test(ant.slice(0, -1))) trobats.push({ digraf, separa: true, correcta, erronia: amb(ant.slice(0, -1), nouSeg) })
+      continue
+    }
+    // Els que no es separen, partits: can-ya, gal-li-na, aq-uell
+    const junt = /^(ny|ll)/.test(seg) ? seg.slice(0, 2) : /^[gq]u/.test(seg) && DAVANT_E_I.test(seg.slice(2)) ? seg.slice(0, 2) : null
+    if (junt && VOCAL.test(ant.at(-1)) && VOCAL.test(seg.slice(1))) {
+      trobats.push({ digraf: junt, separa: false, correcta, erronia: amb(ant + seg[0], seg.slice(1)) })
+    }
+  }
+  return trobats
+}
+
+const AMB_DIGRAFS = ANALISI.map((a) => ({ a, digrafs: digrafsDe(a) })).filter((x) => x.digrafs.length)
+
+// Tres variantes: la regla ("El dígraf tx… es separa"), la palabra (solo
+// cambia el dígrafo: cot-xe / co-txe) y el intruso ("Quin d'aquests es separa?").
+export function generarCatDigrafs() {
+  const ex = (enunciado, respuesta, opciones) => ({ tipo: 'cat-digrafs', enunciado, respuesta, opciones, puntos: PUNTS })
+  const variant = randomInt(0, 2)
+  if (variant === 0) {
+    const separa = Math.random() < 0.5
+    const d = triar(separa ? DIGRAFS_ES_SEPAREN : DIGRAFS_NO_ES_SEPAREN)
+    return ex(`El dígraf «${d}»…`, separa ? 'es separa' : 'no es separa', ['es separa', 'no es separa'])
+  }
+  if (variant === 1) {
+    const { a, digrafs } = triar(AMB_DIGRAFS)
+    const d = triar(digrafs)
+    return ex(`Com se separa «${a.paraula}»? Fixa't en el dígraf «${d.digraf}».`, d.correcta, mezclar([d.correcta, d.erronia]))
+  }
+  const separa = Math.random() < 0.5
+  const [un, dos] = separa ? [DIGRAFS_ES_SEPAREN, DIGRAFS_NO_ES_SEPAREN] : [DIGRAFS_NO_ES_SEPAREN, DIGRAFS_ES_SEPAREN]
+  const intrus = triar(un)
+  const altres = mezclar(dos).slice(0, 2)
+  return ex(`Quin d'aquests dígrafs ${separa ? 'es separa' : 'no es separa'}?`, intrus, mezclar([intrus, ...altres]))
+}
+
 // "A «teatre» hi ha…" → un diftong / un hiat (palabras con uno solo de los dos)
 export function generarCatDiftongHiat() {
   const candidates = POLISSIL_LABES.filter((a) => {

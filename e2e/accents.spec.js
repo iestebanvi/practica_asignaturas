@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { PASSWORD_E2E } from './entorno.js'
-import { analitzar, posicio, diftongsIHiats, RAONS } from '../frontend/src/logic/accents.js'
+import { analitzar, posicio, diftongsIHiats, RAONS, DIGRAFS_ES_SEPAREN, DIGRAFS_NO_ES_SEPAREN } from '../frontend/src/logic/accents.js'
 import { PARAULES, DIERESI } from '../frontend/src/logic/accentsParaules.js'
 
 // Accents (Català): un profesor crea la asignatura y el modo (por la API de
@@ -19,13 +19,21 @@ test.describe('Català: accents', () => {
     'cat-obert-tancat',
     'cat-per-que',
     'cat-dieresi',
+    'cat-digrafs',
   ]
   const PER_PARAULA = new Map(PARAULES.map((p) => [analitzar(p).paraula, analitzar(p)]))
   const BEN_ESCRITES = new Set([...PER_PARAULA.keys(), ...DIERESI.map(([bona]) => bona)])
 
   // { tipo, resposta }
   function resoldre(t, opcions) {
-    const a = PER_PARAULA.get(t.match(/«(.+)»/)?.[1])
+    const a = PER_PARAULA.get(t.match(/«(.+?)»/)?.[1])
+    let m
+    if ((m = t.match(/^El dígraf «(.+)»…$/))) return { tipo: 'digrafs', resposta: DIGRAFS_ES_SEPAREN.includes(m[1]) ? 'es separa' : 'no es separa' }
+    if (t.startsWith("Quin d'aquests dígrafs")) {
+      const llista = t.includes('no es separa') ? DIGRAFS_NO_ES_SEPAREN : DIGRAFS_ES_SEPAREN
+      return { tipo: 'digrafs', resposta: opcions.find((o) => llista.includes(o)) }
+    }
+    if (t.includes("Fixa't en el dígraf")) return { tipo: 'digrafs', resposta: a.sillabes.join('-') }
     if (t.startsWith('Quina és la síl·laba tònica')) return { tipo: 'tonica', resposta: a.sillabes[a.tonica] }
     if (t.startsWith('Com se separa')) return { tipo: 'sillabes', resposta: a.sillabes.join('-') }
     if (t.startsWith('El diftong')) return { tipo: 'diftong-tipus', resposta: diftongsIHiats(a).diftongs[0] }
@@ -68,7 +76,7 @@ test.describe('Català: accents', () => {
 
     await page.goto('/6-primaria/catala-e2e/accents-e2e')
     const vistos = new Set()
-    for (let i = 0; i < 120 && vistos.size < 9; i++) {
+    for (let i = 0; i < 150 && vistos.size < 10; i++) {
       const enunciat = page.locator('.zona-exercici [data-enunciat]').first()
       await expect(enunciat).toBeVisible()
       const t = (await enunciat.getAttribute('data-enunciat')).trim()
@@ -79,7 +87,7 @@ test.describe('Català: accents', () => {
       await expect(page.locator('.feedback.correcto'), `${t} → ${resposta}`).toBeVisible()
       await expect(page.locator('.feedback')).toHaveCount(0)
     }
-    expect(vistos.size).toBe(9)
+    expect(vistos.size).toBe(10)
     await expect(page.locator('.comptador-errors')).toHaveText('0')
   })
 })

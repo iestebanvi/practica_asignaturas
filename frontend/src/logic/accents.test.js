@@ -14,6 +14,10 @@ import {
   generarCatObertTancat,
   generarCatPerQue,
   generarCatDieresi,
+  generarCatDigrafs,
+  digrafsDe,
+  DIGRAFS_ES_SEPAREN,
+  DIGRAFS_NO_ES_SEPAREN,
 } from './accents.js'
 import { PARAULES, DIERESI } from './accentsParaules.js'
 
@@ -149,5 +153,45 @@ describe('generadores', () => {
   it('dièresi', () => {
     for (const [bona, dolenta] of DIERESI) expect(bona).not.toBe(dolenta)
     for (const ej of repetir(generarCatDieresi)) opcionsBones(ej)
+  })
+
+  it('dígrafs: detección en las palabras', () => {
+    const d = (p) => digrafsDe(analitzar(p)).map(({ digraf, separa, erronia }) => [digraf, separa, erronia])
+    expect(d('*cot-xe')).toEqual([['tx', true, 'co-txe']])
+    expect(d('col-*le-gi')).toEqual([['l·l', true, 'co-l·le-gi']])
+    expect(d('*bat-lle')).toEqual([['tll', true, 'ba-tlle']])
+    expect(d('pis-*ci-na')).toEqual([['sc', true, 'pi-sci-na']])
+    expect(d('cas-*ta-nya')).toEqual([['ny', false, 'cas-tan-ya']])
+    expect(d('ga-*lli-na')).toEqual([['ll', false, 'gal-li-na']])
+    expect(d('a-*quell')).toEqual([['qu', false, 'aq-uell']])
+    expect(d('per-ru-*quer')).toEqual([['rr', true, 'pe-rru-quer'], ['qu', false, 'per-ruq-uer']])
+    expect(d('*llen-gua')).toEqual([]) // gua: la u suena, no es dígraf
+    expect(d('es-*port')).toEqual([])
+  })
+
+  it('dígrafs: las tres variantes, siempre bien resueltas', () => {
+    const vistes = new Set()
+    for (const ej of repetir(generarCatDigrafs)) {
+      opcionsBones(ej)
+      let m
+      if ((m = ej.enunciado.match(/^El dígraf «(.+)»…$/))) {
+        vistes.add('regla')
+        expect(ej.respuesta).toBe(DIGRAFS_ES_SEPAREN.includes(m[1]) ? 'es separa' : 'no es separa')
+      } else if ((m = ej.enunciado.match(/^Com se separa «(.+)»\? Fixa't en el dígraf «(.+)»\.$/))) {
+        vistes.add('paraula')
+        expect(ej.opciones).toHaveLength(2)
+        const entrada = PARAULES.find((x) => analitzar(x).paraula === m[1])
+        expect(ej.respuesta).toBe(analitzar(entrada).sillabes.join('-'))
+      } else {
+        vistes.add('intrus')
+        const separa = !ej.enunciado.includes('no es separa')
+        expect(ej.opciones).toHaveLength(3)
+        expect((separa ? DIGRAFS_ES_SEPAREN : DIGRAFS_NO_ES_SEPAREN).includes(ej.respuesta)).toBe(true)
+        for (const o of ej.opciones.filter((x) => x !== ej.respuesta)) {
+          expect((separa ? DIGRAFS_NO_ES_SEPAREN : DIGRAFS_ES_SEPAREN).includes(o)).toBe(true)
+        }
+      }
+    }
+    expect(vistes.size).toBe(3)
   })
 })

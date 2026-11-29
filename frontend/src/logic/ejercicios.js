@@ -88,6 +88,7 @@ import {
   generarCatObertTancat,
   generarCatPerQue,
   generarCatDieresi,
+  generarCatDigrafs,
 } from './accents.js'
 
 const GENERADORES = {
@@ -164,6 +165,7 @@ const GENERADORES = {
   'cat-obert-tancat': generarCatObertTancat,
   'cat-per-que': generarCatPerQue,
   'cat-dieresi': generarCatDieresi,
+  'cat-digrafs': generarCatDigrafs,
 }
 
 // Tipos cuya respuesta se compara como texto exacto (opción múltiple),
@@ -199,6 +201,7 @@ const TIPOS_RESPUESTA_TEXTO = [
   'cat-obert-tancat',
   'cat-per-que',
   'cat-dieresi',
+  'cat-digrafs',
 ]
 
 // Parámetros de dificultad que entiende cada generador (los que puede poner un

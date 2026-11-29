@@ -57,6 +57,7 @@ const TIPOS_SIN_ENUNCIADO = ['problema', 'hora', 'costat-quadrat', 'arrel-quadra
   'cat-obert-tancat',
   'cat-per-que',
   'cat-dieresi',
+  'cat-digrafs',
 ]
 const TIPOS_OPCION_MULTIPLE = [
   'hora',
@@ -89,6 +90,7 @@ const TIPOS_OPCION_MULTIPLE = [
   'cat-obert-tancat',
   'cat-per-que',
   'cat-dieresi',
+  'cat-digrafs',
 ]
 const TIPOS_ESCRITOS = ['vocabulario-escrito', 'there-be']
 const TIPOS_ENUNCIADO_TEXTO = [
@@ -123,6 +125,7 @@ const TIPOS_ENUNCIADO_TEXTO = [
   'cat-obert-tancat',
   'cat-per-que',
   'cat-dieresi',
+  'cat-digrafs',
 ]
 const TIPOS_CON_REGISTRO_FALLOS = [...TIPOS_OPCION_MULTIPLE, ...TIPOS_ESCRITOS]
 // Tipos cuyo enunciado se cierra con "≈" (estimación aproximada) en vez de

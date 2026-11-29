@@ -28,6 +28,12 @@ export const PARAULES = [
   'mun-*ta-nya', 'fi-*nes-tra', 'pis-*sar-ra', '*bo-ca', 'car-re-*te-ra', '*ter-ra', '*mas-sa', 'pi-*ja-ma', 'pa-*e-lla', 'te-*a-tre', 'po-*e-ma', 'pi-*a-no',
   '*di-a', '*ma-re', '*pa-re', '*can-ten', '*lla-pis', '*ai-gües', '*llen-gües', 'pa-*ï-sos', 've-*ï-na', 'con-du-*ï-a', '*boi-na', '*qua-dre', '*quo-ta',
   'pai-*sat-ge', 'es-*ca-la', 'ca-*mi-sa', '*ar-bre', 'ca-*de-ra',
+  // ---- Dígrafs (dossier, pàg. 9–11): els que es separen (rr, ss, sc, l·l, tj, tg, tx, tl, tll, tm, tn, tz, mm, nn) ----
+  '*cot-xe', '*fit-xa', 'des-*pat-xo', '*plat-ja', 'pit-*jor', '*met-ge', '*jut-ge', 'set-*ma-na', '*rit-me', '*cot-na',
+  '*dot-ze', '*tret-ze', '*at-les', '*bat-lle', '*guat-lla', 'pis-*ci-na', 'es-*ce-na', 'col-*le-gi', 'no-*vel-la', 'il-lu-si-ó',
+  'im-*mens', 'con-nec-*tar', 'in-no-*cent', '*bas-sa', '*tas-sa',
+  // ---- Dígrafs que no es separen (ny, ll, gu, qu) ----
+  'ga-*lli-na', 'u-*lle-res', 'ga-*nyo-ta', 'a-*quell', 'pa-*quet', 'for-*mi-gues', '*guer-ra',
   // ---- Planes amb accent ----
   'fà-cil', 'ú-til', 'lò-gic', 'àl-bum', 'ca-ràc-ter', 'òr-gan', 'mò-bil', 'pòs-ter', 'tò-rax', 'dè-bil', 'àn-gel', 'pèn-dol', 'es-tò-mac',
   'cér-vol', 'créi-xer', 'néi-xer', 'té-mer', 'mà-nec', 'bà-sic', 'ú-nic', 'te-lè-fon', 'plà-tan', 'àn-ec', 'cà-non', 'cò-mic', 'cór-rer',

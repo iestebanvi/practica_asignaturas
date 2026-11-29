@@ -77,6 +77,7 @@ export const NOMBRES_TIPOS = {
   'cat-obert-tancat': 'Accents: obert o tancat (è/é, ò/ó)',
   'cat-per-que': 'Accents: per què porta (o no) accent?',
   'cat-dieresi': 'Accents: dièresi',
+  'cat-digrafs': 'Accents: dígrafs (es separen o no)',
   problema: 'Problemes (del banc)',
   vocabulario: 'Vocabulari, triar (del banc)',
   'vocabulario-escrito': 'Vocabulari, escriure (del banc)',
@@ -174,7 +175,7 @@ export const GRUPOS_TIPOS = [
     ],
   },
   { nombre: 'Mesura', tipos: ['mesura-longitud', 'mesura-massa', 'mesura-capacitat', 'mesura-superficie', 'mesura-volum', 'mesura-temps', 'mesura-comparar', 'mesura-escala'] },
-  { nombre: 'Català: accents', tipos: ['cat-tonica', 'cat-classifica', 'cat-sillabes', 'cat-diftong-hiat', 'cat-diftong-tipus', 'cat-escriptura', 'cat-obert-tancat', 'cat-per-que', 'cat-dieresi'] },
+  { nombre: 'Català: accents', tipos: ['cat-tonica', 'cat-classifica', 'cat-sillabes', 'cat-diftong-hiat', 'cat-diftong-tipus', 'cat-escriptura', 'cat-obert-tancat', 'cat-per-que', 'cat-dieresi', 'cat-digrafs'] },
   { nombre: 'Anglès', tipos: ['there-be'] },
   { nombre: 'Del banc de preguntes', tipos: ['problema', 'vocabulario', 'vocabulario-escrito', 'gramatica', 'medi-pregunta'] },
 ]

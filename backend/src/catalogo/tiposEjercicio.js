@@ -77,6 +77,7 @@ export const TIPOS_EJERCICIO = {
   'cat-obert-tancat': null,
   'cat-per-que': null,
   'cat-dieresi': null,
+  'cat-digrafs': null,
   problema: 'numerica',
   vocabulario: 'traduccio',
   'vocabulario-escrito': 'traduccio',

@@ -25,11 +25,13 @@ Asignatura **Català** (6è), con:
 | `cat-obert-tancat` | Quin accent porta? caf_ | è / é |
 | `cat-per-que` | Per què porta accent «país»? · Per què no porta accent «examen»? | las razones de la norma |
 | `cat-dieresi` | Quina paraula està ben escrita? | veïna / veina · agrair / agraïr |
+| `cat-digrafs` (2026-11-29) | El dígraf «tx»… · Com se separa «cotxe»? Fixa't en el dígraf «tx». · Quin d'aquests dígrafs es separa? | es separa / no es separa · cot-xe / co-txe · tg / ny / qu |
 
 - **Lista de palabras** (`accentsParaules.js`, ~200, muchas del dossier): cada una separada en sílabas y con la tónica marcada. **Un test comprueba cada palabra contra la norma** (lleva acento si y solo si le toca; el acento está en la tónica; no hay á/ì/ù), así una errata hace fallar el test. Lo que no se puede comprobar con reglas es si la e/o es abierta o cerrada: sale de la ortografía del IEC (catalán central).
 - **Diptongos e hiatos** se calculan desde las sílabas: la u de gue/gui/que/qui y la i de ix no suenan (això, coixí no tienen diptongo); gu/qu + vocal = creciente; vocal + i/u = decreciente. Siguiendo el dossier, consonante + i/u + vocal es hiato (fa-mí-li-a).
+- **Dígrafs** (pedido del usuario: centrarse en las dos listas, los que se separan siempre —rr, ss, sc, l·l, tj, tg, tx, tl, tll, tm, tn, tz, mm, nn— y los que no se separan nunca —ny, ll, gu, qu, ig—): la regla a secas, la palabra con dos opciones que solo difieren en el dígrafo (cot-xe / co-txe, ca-nya / can-ya, col-le-gi / co-l·le-gi) y el intruso. 32 palabras nuevas con todos los dígrafos. `digrafsDe` los detecta en las sílabas (gu/qu solo delante de e/i: en *llengua* la u suena). Nivel 1 (y, por tanto, 2 y 3).
 - **Separación**: los distractores son errores creíbles (dígrafo junto a la castellana, ny partido, una consonante que pasa a la sílaba siguiente), nunca sílabas que empiezan por vocal detrás de consonante ni qu/gu partidos.
-- **Niveles**: 1 (abierto) tónica, aguda/plana/esdrúixola y separar; 2 (abierto, por defecto) + cómo se escribe, obert/tancat y diftong/hiat; 3 (cerrado) + per què, creixent/decreixent y dièresi. (Respecto a la propuesta, el nivel 1 no lleva "com s'escriu", porque sus distractores mezclan è/é; va al 2.)
+- **Niveles**: 1 (abierto) tónica, aguda/plana/esdrúixola, separar y dígrafs; 2 (abierto, por defecto) + cómo se escribe, obert/tancat y diftong/hiat; 3 (cerrado) + per què, creixent/decreixent y dièresi. (Respecto a la propuesta, el nivel 1 no lleva "com s'escriu", porque sus distractores mezclan è/é; va al 2.)
 
 ### Modo "Diacrítics" (banco "Diacrítics (6è)", opción múltiple)
 - 44 frases con hueco, unas 3 por pareja: "El febrer és el ___ més curt de l'any." → mes / més. Fuente `docs/catala/diacritics-6e.csv` (formato de importación de la consola). **Editable desde la consola** (añadir frases).
