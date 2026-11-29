@@ -1243,7 +1243,9 @@
                     "cat-escriptura",
                     "cat-obert-tancat",
                     "cat-diftong-hiat",
-                    "cat-diftong-tipus"
+                    "cat-diftong-tipus",
+                    "cat-porta-accent",
+                    "cat-per-que"
                   ]
                 },
                 {
@@ -1259,7 +1261,8 @@
                     "cat-diftong-hiat",
                     "cat-per-que",
                     "cat-diftong-tipus",
-                    "cat-dieresi"
+                    "cat-dieresi",
+                    "cat-porta-accent"
                   ]
                 }
               ],
