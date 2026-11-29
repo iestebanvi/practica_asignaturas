@@ -19,6 +19,11 @@ import {
   parellesVocals,
   QUE_FORMEN,
   REGLES_DIFTONGS,
+  generarCatPortaAccent,
+  REGLES_ACCENT,
+  esTrampa,
+  senseAccentGrafic,
+  VOCALS_TONIQUES,
   DIGRAFS_ES_SEPAREN,
   DIGRAFS_NO_ES_SEPAREN,
 } from './accents.js'
@@ -113,7 +118,7 @@ describe('generadores', () => {
   })
 
   it('aguda, plana o esdrúixola: salen las tres', () => {
-    const r = new Set(repetir(generarCatClassifica).map((ej) => (opcionsBones(ej), ej.respuesta)))
+    const r = new Set(repetir(generarCatClassifica).filter((ej) => ej.enunciado.endsWith('és…')).map((ej) => (opcionsBones(ej), ej.respuesta)))
     expect(r).toEqual(new Set(['aguda', 'plana', 'esdrúixola']))
   })
 
@@ -245,6 +250,65 @@ describe('generadores', () => {
         for (const o of ej.opciones.filter((x) => x !== ej.respuesta)) {
           expect((separa ? DIGRAFS_NO_ES_SEPAREN : DIGRAFS_ES_SEPAREN).includes(o)).toBe(true)
         }
+      }
+    }
+    expect(vistes.size).toBe(3)
+  })
+
+  it('aguda, plana o esdrúixola: el intruso', () => {
+    const intrusos = repetir(generarCatClassifica).filter((e) => e.enunciado.startsWith("Quina d'aquestes"))
+    expect(intrusos.length).toBeGreaterThan(50)
+    for (const ej of intrusos) {
+      opcionsBones(ej)
+      const p = ej.enunciado.match(/és (aguda|plana|esdrúixola)\?$/)[1]
+      for (const o of ej.opciones) {
+        const a = analitzar(PARAULES.find((x) => analitzar(x).paraula === o))
+        expect(posicio(a) === p, o).toBe(o === ej.respuesta)
+      }
+    }
+  })
+
+  it('completa la vocal tònica: la vocal de la palabra, con o sin acento', () => {
+    const vistes = new Set()
+    for (const ej of repetir(generarCatObertTancat)) {
+      opcionsBones(ej)
+      const buit = ej.enunciado.split(' ').at(-1)
+      expect(paraules.has(buit.replace('_', ej.respuesta)), buit).toBe(true)
+      if (ej.enunciado.startsWith('Completa')) {
+        vistes.add(/[àèéíòóú]/.test(ej.respuesta) ? 'amb' : 'sense')
+        expect(Object.values(VOCALS_TONIQUES).some((o) => o.join() === ej.opciones.join())).toBe(true)
+      }
+    }
+    expect(vistes).toEqual(new Set(['amb', 'sense']))
+  })
+
+  it('les trampes del dossier', () => {
+    const t = (p) => esTrampa(analitzar(p))
+    for (const p of ['vin-*dran', 'ca-*mins', 'a-*vui', 'e-*xa-men', 'o-*ri-gen', '*po-mes', 'te-lè-fon', 'his-tò-ri-a', 'cò-pi-a', 'san-dà-li-es']) expect(t(p), p).toBe(true)
+    for (const p of ['ca-mi-ó', 'car-*rer', '*ca-sa', 'fà-cil', 'mú-si-ca']) expect(t(p), p).toBe(false)
+  })
+
+  it('porta accent?: las tres variantes, siempre bien resueltas', () => {
+    const vistes = new Set()
+    const sense = new Map(PARAULES.map((x) => analitzar(x)).map((a) => [senseAccentGrafic(a.paraula), a]))
+    for (const ej of repetir(generarCatPortaAccent)) {
+      opcionsBones(ej)
+      let m
+      if ((m = ej.enunciado.match(/^«(.+?)» és (aguda|plana|esdrúixola)\. Porta accent\?$/))) {
+        vistes.add('paraula')
+        const a = sense.get(m[1])
+        expect(posicio(a)).toBe(m[2])
+        expect(ej.respuesta).toBe(a.ambAccent ? 'Sí' : 'No')
+      } else if ((m = ej.enunciado.match(/^Quina d'aquestes paraules (agudes|planes) (porta|no porta) accent\?$/))) {
+        vistes.add('intrus')
+        for (const o of ej.opciones) {
+          const a = sense.get(o)
+          expect(posicio(a)).toBe(m[1] === 'agudes' ? 'aguda' : 'plana')
+          expect(a.ambAccent === (m[2] === 'porta'), o).toBe(o === ej.respuesta)
+        }
+      } else {
+        vistes.add('regla')
+        expect(REGLES_ACCENT.find(([e]) => e === ej.enunciado)[1]).toBe(ej.respuesta)
       }
     }
     expect(vistes.size).toBe(3)

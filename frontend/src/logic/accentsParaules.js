@@ -40,6 +40,12 @@ export const PARAULES = [
   '*qua-tre', 'pa-*rai-gües', 'a-qüí-fers',
   // hiats (a, e, o juntes) i la u o la i que no sonen (gui, qui, ix)
   'po-*e-ta', '*ca-os', 'i-*de-a', '*zo-o', 'cre-*en-ça', 'llo-*a-ble', 'gui-*tar-ra', '*qui-lo', '*cai-xa', 'pei-xa-*ter',
+  // ---- Agudes, planes i esdrúixoles del dossier (pàg. 16–23), amb les trampes ----
+  'jar-dí', 'car-ri-lló', 'ca-le-fac-ci-ó', 'ne-gui-tós', 'a-ni-ràs', 'o-por-tú', 'si-sè', 'me-ra-ve-llós', 'es-ti-gués', 'a-ca-ba-ré',
+  'pla-te-*ner', 'in-*tern', 'ca-mi-o-*ner', 'ge-*noll', 'cui-*nar', 'vin-*dran', 'se-*ran', 'fa-*ran', 'rep-*til', 'cas-ti-*gat', 'tre-ba-*llant',
+  '*po-mes', 'o-*ri-gen', 'gra-*no-ta', 'cu-*lle-ra', 'sa-*ba-ta', 'es-*pon-ja', '*so-pa', '*pei-xos', 'ca-*di-ra',
+  'pè-sol', 'pú-blic', 'nú-vol', 'plàs-tic', 'quí-mic', 'se-mà-for', 'mà-gic', 'près-sec', 'úl-tim', 'hi-po-pò-tam', 'di-fí-cil',
+  'àn-si-a', 'ex-pe-ri-èn-ci-a', 'ter-mò-me-tre', 'cò-pi-a', 'san-dà-li-es', 'víc-ti-ma', 'brúi-xo-la', 'llà-gri-ma',
   // ---- Planes amb accent ----
   'fà-cil', 'ú-til', 'lò-gic', 'àl-bum', 'ca-ràc-ter', 'òr-gan', 'mò-bil', 'pòs-ter', 'tò-rax', 'dè-bil', 'àn-gel', 'pèn-dol', 'es-tò-mac',
   'cér-vol', 'créi-xer', 'néi-xer', 'té-mer', 'mà-nec', 'bà-sic', 'ú-nic', 'te-lè-fon', 'plà-tan', 'àn-ec', 'cà-non', 'cò-mic', 'cór-rer',

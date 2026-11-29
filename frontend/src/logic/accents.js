@@ -150,14 +150,16 @@ export function generarCatTonica() {
 
 // "«llàstima» és…" → aguda / plana / esdrúixola
 export function generarCatClassifica() {
-  const a = triar(POLISSIL_LABES)
-  return {
-    tipo: 'cat-classifica',
-    enunciado: `«${a.paraula}» és…`,
-    respuesta: posicio(a),
-    opciones: [...POSICIONS],
-    puntos: PUNTS,
+  const ex = (enunciado, respuesta, opciones) => ({ tipo: 'cat-classifica', enunciado, respuesta, opciones, puntos: PUNTS })
+  if (Math.random() < 0.6) {
+    const a = triar(POLISSIL_LABES)
+    return ex(`«${a.paraula}» és…`, posicio(a), [...POSICIONS])
   }
+  // El intruso, como en el dossier (agudes con examen o lògic en medio)
+  const p = triar(POSICIONS)
+  const bona = triar(POLISSIL_LABES.filter((a) => posicio(a) === p)).paraula
+  const altres = mezclar(POLISSIL_LABES.filter((a) => posicio(a) !== p)).slice(0, 2).map((a) => a.paraula)
+  return ex(`Quina d'aquestes paraules és ${p}?`, bona, mezclar([bona, ...altres]))
 }
 
 // Separaciones mal hechas: el dígrafo que se separa, junto (ca-rre-te-ra);
@@ -380,16 +382,40 @@ export function generarCatEscriptura() {
 }
 
 // "Quin accent porta? caf_" → è / é (paraules amb e o o accentuades)
+export const VOCALS_TONIQUES = { a: ['à', 'a'], e: ['è', 'é', 'e'], i: ['í', 'i'], o: ['ò', 'ó', 'o'], u: ['ú', 'u'] }
+
+// La palabra con la vocal tónica cambiada por "_" (m_gic, c_sa) y esa vocal.
+export function ambBuitTonic(a) {
+  const s = a.sillabes[a.tonica]
+  const p = nucli(s)
+  const vocal = s[p]
+  const base = SENSE_ACCENT[vocal] && ACCENTS.includes(vocal) ? SENSE_ACCENT[vocal] : vocal
+  if (!VOCALS_TONIQUES[base]) return null
+  const sillabes = [...a.sillabes]
+  sillabes[a.tonica] = s.slice(0, p) + '_' + s.slice(p + 1)
+  return { text: analitzar(sillabes.join('-')).paraula, vocal, base }
+}
+
+// Dos variantes: "Quin accent porta? caf_" (è / é, solo e/o) y, como en el
+// dossier, "Completa amb la vocal tònica: m_gic" (cualquier vocal, también
+// sin acento: c_sa → e).
 export function generarCatObertTancat() {
-  const a = triar(ANALISI.filter((x) => /[èéòó]/.test(x.paraula)))
-  const v = a.paraula.match(/[èéòó]/)[0]
-  const opcions = 'èé'.includes(v) ? ['è', 'é'] : ['ò', 'ó']
-  return {
-    tipo: 'cat-obert-tancat',
-    enunciado: `Quin accent porta? ${a.paraula.replace(v, '_')}`,
-    respuesta: v,
-    opciones: opcions,
-    puntos: PUNTS,
+  if (Math.random() < 0.4) {
+    const a = triar(ANALISI.filter((x) => /[èéòó]/.test(x.paraula)))
+    const v = a.paraula.match(/[èéòó]/)[0]
+    const opcions = 'èé'.includes(v) ? ['è', 'é'] : ['ò', 'ó']
+    return { tipo: 'cat-obert-tancat', enunciado: `Quin accent porta? ${a.paraula.replace(v, '_')}`, respuesta: v, opciones: opcions, puntos: PUNTS }
+  }
+  for (;;) {
+    const buit = ambBuitTonic(triar(POLISSIL_LABES))
+    if (!buit) continue
+    return {
+      tipo: 'cat-obert-tancat',
+      enunciado: `Completa amb la vocal tònica: ${buit.text}`,
+      respuesta: buit.vocal,
+      opciones: [...VOCALS_TONIQUES[buit.base]],
+      puntos: PUNTS,
+    }
   }
 }
 
@@ -422,6 +448,62 @@ export function generarCatPerQue() {
     respuesta: p === 'aguda' ? RAONS.agudaSense : RAONS.planaSense,
     opciones: [RAONS.agudaSense, RAONS.planaSense, RAONS.maiPlanes],
     puntos: PUNTS,
+  }
+}
+
+// ---- Porta accent? (agudes, planes, esdrúixoles: la regla y sus trampas) ----
+// La palabra sin acento gráfico (la dièresi se queda: es otra cosa).
+export const senseAccentGrafic = (t) => t.replace(/[àèéíòóú]/g, (c) => SENSE_ACCENT[c])
+
+// Las trampas del dossier: agudas en -an, -ns o diptongo (vindran, camins,
+// avui), planas en -en, -es… (examen, origen, pomes) o con acento acabadas en
+// -n que no es -en (telèfon), y esdrúixoles con i/u + vocal al final (història).
+export function esTrampa(a) {
+  const p = posicio(a)
+  const t = treuAccents(a.paraula)
+  if (p === 'aguda') return !a.ambAccent && (/(an|ns)$/.test(t) || /[aeiou][iu]s?$/.test(senseUMuda(a.sillabes.at(-1))))
+  if (p === 'plana') return a.ambAccent ? /[aou]n$/.test(t) : /(en|in|[aeiou]s)$/.test(t)
+  return /[iu]$/.test(a.sillabes.at(-2)) && VOCAL.test(a.sillabes.at(-1)[0])
+}
+
+export const REGLES_ACCENT = [
+  ['Les paraules agudes porten accent si acaben en…', 'vocal, vocal + s, -en o -in', ['vocal, vocal + s, -en o -in', 'consonant', 'qualsevol lletra']],
+  ['Les paraules planes porten accent si…', 'no acaben en vocal, vocal + s, -en ni -in', ['acaben en vocal, vocal + s, -en o -in', 'no acaben en vocal, vocal + s, -en ni -in', 'mai no en porten']],
+  ['Les paraules esdrúixoles porten accent…', 'sempre', ['sempre', 'mai', 'només si acaben en vocal']],
+  ['La a, quan porta accent, és…', 'sempre oberta (à)', ['sempre oberta (à)', 'sempre tancada', 'depèn de com sona']],
+  ['La i i la u, quan porten accent, són…', 'sempre tancades (í, ú)', ['sempre obertes', 'sempre tancades (í, ú)', 'depèn de com sonen']],
+  ['La e i la o, quan porten accent, són…', 'obertes o tancades, segons com sonen', ['sempre obertes', 'sempre tancades', 'obertes o tancades, segons com sonen']],
+  ['«vindran» és aguda però no porta accent perquè…', 'acaba en -an, que no és de la llista', ['acaba en -an, que no és de la llista', 'és plana', 'les agudes no porten mai accent']],
+  ['«examen» és plana i no porta accent perquè…', 'acaba en -en', ['acaba en -en', 'és aguda', 'les planes no porten mai accent']],
+  ['«història» porta accent perquè…', 'és esdrúixola: his-tò-ri-a', ['és esdrúixola: his-tò-ri-a', 'és plana i acaba en vocal', 'és aguda']],
+  ['Els monosíl·labs (pa, sol, mar)…', 'no porten accent (només els diacrítics)', ['no porten accent (només els diacrítics)', 'sempre porten accent', 'porten accent si acaben en vocal']],
+]
+
+const TRAMPES = POLISSIL_LABES.filter(esTrampa)
+
+// Tres variantes: la palabra sin acento y su clase ("«vindran» és aguda.
+// Porta accent?"; la mitad, trampas), la regla y el intruso.
+export function generarCatPortaAccent() {
+  const ex = (enunciado, respuesta, opciones) => ({ tipo: 'cat-porta-accent', enunciado, respuesta, opciones, puntos: PUNTS })
+  const variant = triar([0, 0, 1, 2])
+  if (variant === 0) {
+    const a = triar(Math.random() < 0.5 ? TRAMPES : POLISSIL_LABES)
+    return ex(`«${senseAccentGrafic(a.paraula)}» és ${posicio(a)}. Porta accent?`, a.ambAccent ? 'Sí' : 'No', ['Sí', 'No'])
+  }
+  if (variant === 1) {
+    const [enunciado, respuesta, opciones] = triar(REGLES_ACCENT)
+    return ex(enunciado, respuesta, [...opciones])
+  }
+  // "Quina d'aquestes agudes porta accent?" (sin acento escrito, como en el dossier)
+  const p = triar(['agudes', 'planes'])
+  const deLaClasse = POLISSIL_LABES.filter((a) => posicio(a) === p.replace(/es$/, 'a'))
+  const porta = Math.random() < 0.5
+  const [un, dos] = [deLaClasse.filter((a) => a.ambAccent === porta), deLaClasse.filter((a) => a.ambAccent !== porta)]
+  for (;;) {
+    const intrus = senseAccentGrafic(triar(un).paraula)
+    const altres = mezclar(dos).slice(0, 2).map((a) => senseAccentGrafic(a.paraula))
+    if (new Set([intrus, ...altres]).size < 3) continue
+    return ex(`Quina d'aquestes paraules ${p} ${porta ? 'porta' : 'no porta'} accent?`, intrus, mezclar([intrus, ...altres]))
   }
 }
 

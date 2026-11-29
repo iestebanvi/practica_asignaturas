@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test'
 import { PASSWORD_E2E } from './entorno.js'
-import { analitzar, posicio, parellesVocals, QUE_FORMEN, REGLES_DIFTONGS, RAONS, DIGRAFS_ES_SEPAREN, DIGRAFS_NO_ES_SEPAREN } from '../frontend/src/logic/accents.js'
+import { analitzar, posicio, parellesVocals, QUE_FORMEN, REGLES_DIFTONGS, RAONS, REGLES_ACCENT, senseAccentGrafic, DIGRAFS_ES_SEPAREN, DIGRAFS_NO_ES_SEPAREN } from '../frontend/src/logic/accents.js'
 import { PARAULES, DIERESI } from '../frontend/src/logic/accentsParaules.js'
 
 // Accents (Català): un profesor crea la asignatura y el modo (por la API de
 // la consola) y un alumno acierta cada tipo.
 test.describe('Català: accents', () => {
   test.skip(({ baseURL }) => !/localhost|127\.0\.0\.1/.test(baseURL), 'crea contenido: solo contra el entorno e2e local')
-  test.describe.configure({ timeout: 120_000 })
+  test.describe.configure({ timeout: 180_000 })
 
   const TIPOS = [
     'cat-tonica',
@@ -20,14 +20,31 @@ test.describe('Català: accents', () => {
     'cat-per-que',
     'cat-dieresi',
     'cat-digrafs',
+    'cat-porta-accent',
   ]
   const PER_PARAULA = new Map(PARAULES.map((p) => [analitzar(p).paraula, analitzar(p)]))
+  const PER_SENSE_ACCENT = new Map([...PER_PARAULA.values()].map((a) => [senseAccentGrafic(a.paraula), a]))
   const BEN_ESCRITES = new Set([...PER_PARAULA.keys(), ...DIERESI.map(([bona]) => bona)])
 
   // { tipo, resposta }
   function resoldre(t, opcions) {
     const a = PER_PARAULA.get(t.match(/«(.+?)»/)?.[1])
     let m
+    if ((m = t.match(/^«(.+?)» és (aguda|plana|esdrúixola)\. Porta accent\?$/))) {
+      return { tipo: 'porta-accent', resposta: PER_SENSE_ACCENT.get(m[1]).ambAccent ? 'Sí' : 'No' }
+    }
+    if ((m = t.match(/^Quina d'aquestes paraules (agudes|planes) (porta|no porta) accent\?$/))) {
+      return { tipo: 'porta-accent', resposta: opcions.find((o) => PER_SENSE_ACCENT.get(o).ambAccent === (m[2] === 'porta')) }
+    }
+    const reglaAccent = REGLES_ACCENT.find(([e]) => e === t)
+    if (reglaAccent) return { tipo: 'porta-accent', resposta: reglaAccent[1] }
+    if ((m = t.match(/^Quina d'aquestes paraules és (aguda|plana|esdrúixola)\?$/))) {
+      return { tipo: 'classifica', resposta: opcions.find((o) => posicio(PER_PARAULA.get(o)) === m[1]) }
+    }
+    if (t.startsWith('Completa amb la vocal tònica')) {
+      const buit = t.split(' ').at(-1)
+      return { tipo: 'obert-tancat', resposta: opcions.find((o) => BEN_ESCRITES.has(buit.replace('_', o))) }
+    }
     if ((m = t.match(/^El dígraf «(.+)»…$/))) return { tipo: 'digrafs', resposta: DIGRAFS_ES_SEPAREN.includes(m[1]) ? 'es separa' : 'no es separa' }
     if (t.startsWith("Quin d'aquests dígrafs")) {
       const llista = t.includes('no es separa') ? DIGRAFS_NO_ES_SEPAREN : DIGRAFS_ES_SEPAREN
@@ -88,7 +105,7 @@ test.describe('Català: accents', () => {
 
     await page.goto('/6-primaria/catala-e2e/accents-e2e')
     const vistos = new Set()
-    for (let i = 0; i < 150 && vistos.size < 10; i++) {
+    for (let i = 0; i < 180 && vistos.size < 11; i++) {
       const enunciat = page.locator('.zona-exercici [data-enunciat]').first()
       await expect(enunciat).toBeVisible()
       const t = (await enunciat.getAttribute('data-enunciat')).trim()
@@ -99,7 +116,7 @@ test.describe('Català: accents', () => {
       await expect(page.locator('.feedback.correcto'), `${t} → ${resposta}`).toBeVisible()
       await expect(page.locator('.feedback')).toHaveCount(0)
     }
-    expect(vistos.size).toBe(10)
+    expect(vistos.size).toBe(11)
     await expect(page.locator('.comptador-errors')).toHaveText('0')
   })
 })

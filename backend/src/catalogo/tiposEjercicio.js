@@ -78,6 +78,7 @@ export const TIPOS_EJERCICIO = {
   'cat-per-que': null,
   'cat-dieresi': null,
   'cat-digrafs': null,
+  'cat-porta-accent': null,
   problema: 'numerica',
   vocabulario: 'traduccio',
   'vocabulario-escrito': 'traduccio',

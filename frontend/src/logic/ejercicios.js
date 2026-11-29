@@ -89,6 +89,7 @@ import {
   generarCatPerQue,
   generarCatDieresi,
   generarCatDigrafs,
+  generarCatPortaAccent,
 } from './accents.js'
 
 const GENERADORES = {
@@ -166,6 +167,7 @@ const GENERADORES = {
   'cat-per-que': generarCatPerQue,
   'cat-dieresi': generarCatDieresi,
   'cat-digrafs': generarCatDigrafs,
+  'cat-porta-accent': generarCatPortaAccent,
 }
 
 // Tipos cuya respuesta se compara como texto exacto (opción múltiple),
@@ -202,6 +204,7 @@ const TIPOS_RESPUESTA_TEXTO = [
   'cat-per-que',
   'cat-dieresi',
   'cat-digrafs',
+  'cat-porta-accent',
 ]
 
 // Parámetros de dificultad que entiende cada generador (los que puede poner un
