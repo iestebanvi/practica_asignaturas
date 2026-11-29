@@ -1794,3 +1794,80 @@ button:active,
   padding: 0.75rem 1rem;
   margin-bottom: 0.75rem;
 }
+
+/* Routes and directions: el mapa arriba, a todo el ancho */
+.mapa-ciutat {
+  width: 100%;
+  max-width: 920px;
+  display: block;
+  margin: 0 auto 1rem;
+  background: #f1f8e9;
+  border-radius: 12px;
+}
+.mapa-carrer {
+  stroke: #cfd8dc;
+}
+.mapa-carrer-fons {
+  fill: #cfd8dc;
+}
+.mapa-carrer-nom {
+  font-size: 12px;
+  font-weight: 700;
+  fill: #455a64;
+  stroke: #eceff1;
+  stroke-width: 3px;
+  paint-order: stroke;
+  letter-spacing: 0.05em;
+}
+.mapa-lloc {
+  fill: #fff3e0;
+  stroke: #fb8c00;
+  stroke-width: 1.5;
+}
+.mapa-lloc.destacat {
+  fill: #ffe082;
+  stroke: #e65100;
+  stroke-width: 2.5;
+}
+.mapa-lloc-text {
+  font-size: 11.5px;
+  font-weight: 700;
+  fill: #4e342e;
+}
+.mapa-rotonda {
+  fill: #a5d6a7;
+  stroke: #66bb6a;
+}
+.mapa-semafor {
+  fill: #37474f;
+}
+.mapa-start {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #2e7d32;
+}
+.mapa-ruta {
+  fill: none;
+  stroke: #1e88e5;
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+.mapa-ruta-fletxa {
+  fill: #1e88e5;
+}
+.enunciado-indicacions {
+  font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.4rem);
+  text-align: left;
+  line-height: 1.45;
+}
+.opciones-llargues {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.opciones-llargues button {
+  font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.15rem);
+  text-align: left;
+  line-height: 1.4;
+  padding: 0.7rem 1rem;
+}

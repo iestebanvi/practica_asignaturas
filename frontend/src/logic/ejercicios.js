@@ -98,6 +98,13 @@ import {
   generarCatDiacriticTroba,
   generarCatDiacriticRegles,
 } from './diacritics.js'
+import {
+  generarDirOnEts,
+  generarDirQuinaRuta,
+  generarDirCompleta,
+  generarDirOnEs,
+  generarDirCompletaEscrit,
+} from './direccions.js'
 
 const GENERADORES = {
   suma: generarSuma,
@@ -180,6 +187,11 @@ const GENERADORES = {
   'cat-diacritic-dos': generarCatDiacriticDos,
   'cat-diacritic-troba': generarCatDiacriticTroba,
   'cat-diacritic-regles': generarCatDiacriticRegles,
+  'dir-on-ets': generarDirOnEts,
+  'dir-quina-ruta': generarDirQuinaRuta,
+  'dir-completa': generarDirCompleta,
+  'dir-on-es': generarDirOnEs,
+  'dir-completa-escrit': generarDirCompletaEscrit,
 }
 
 // Tipos cuya respuesta se compara como texto exacto (opción múltiple),
@@ -222,6 +234,10 @@ const TIPOS_RESPUESTA_TEXTO = [
   'cat-diacritic-dos',
   'cat-diacritic-troba',
   'cat-diacritic-regles',
+  'dir-on-ets',
+  'dir-quina-ruta',
+  'dir-completa',
+  'dir-on-es',
 ]
 
 // Parámetros de dificultad que entiende cada generador (los que puede poner un
@@ -282,7 +298,7 @@ export function generarEjercicioAleatorio(operaciones, nivel = 'facil') {
 }
 
 export function comprobarRespuesta(ejercicio, respuestaUsuario) {
-  if (ejercicio.tipo === 'vocabulario-escrito') {
+  if (ejercicio.tipo === 'vocabulario-escrito' || ejercicio.tipo === 'dir-completa-escrit') {
     return respuestaCoincide(ejercicio.respuesta, respuestaUsuario)
   }
   if (ejercicio.tipo === 'there-be') {

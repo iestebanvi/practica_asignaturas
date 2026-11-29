@@ -84,6 +84,11 @@ export const NOMBRES_TIPOS = {
   'cat-diacritic-dos': 'Diacrítics: dos forats de la mateixa parella',
   'cat-diacritic-troba': 'Diacrítics: quina paraula porta accent?',
   'cat-diacritic-regles': 'Diacrítics: regles i excepcions',
+  'dir-on-ets': 'Directions: where are you? (segueix la ruta)',
+  'dir-quina-ruta': 'Directions: which route? (tria la descripció)',
+  'dir-completa': 'Directions: completa (left, right, past, along, across)',
+  'dir-on-es': 'Directions: where is it? (next to, opposite, between, on the corner of)',
+  'dir-completa-escrit': 'Directions: completa escrivint la paraula',
   problema: 'Problemes (del banc)',
   vocabulario: 'Vocabulari, triar (del banc)',
   'vocabulario-escrito': 'Vocabulari, escriure (del banc)',
@@ -184,6 +189,7 @@ export const GRUPOS_TIPOS = [
   { nombre: 'Català: accents', tipos: ['cat-tonica', 'cat-classifica', 'cat-sillabes', 'cat-diftong-hiat', 'cat-diftong-tipus', 'cat-escriptura', 'cat-obert-tancat', 'cat-per-que', 'cat-dieresi', 'cat-digrafs', 'cat-porta-accent'] },
   { nombre: 'Català: diacrítics', tipos: ['cat-diacritic-frase', 'cat-diacritic-significat', 'cat-diacritic-dos', 'cat-diacritic-troba', 'cat-diacritic-regles'] },
   { nombre: 'Anglès', tipos: ['there-be'] },
+  { nombre: 'Anglès: routes and directions', tipos: ['dir-on-ets', 'dir-quina-ruta', 'dir-completa', 'dir-on-es', 'dir-completa-escrit'] },
   { nombre: 'Del banc de preguntes', tipos: ['problema', 'vocabulario', 'vocabulario-escrito', 'gramatica', 'medi-pregunta'] },
 ]
 

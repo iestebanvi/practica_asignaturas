@@ -29,6 +29,7 @@ import FraccioDibuix from '../components/FraccioDibuix.jsx'
 import TextFraccions from '../components/TextFraccions.jsx'
 import EntradaFraccio from '../components/EntradaFraccio.jsx'
 import TaulaProporcio from '../components/TaulaProporcio.jsx'
+import MapaCiutat from '../components/MapaCiutat.jsx'
 import { TIPOS_RESPOSTA_FRACCIO } from '../logic/fraccions.js'
 
 const CELEBRACIONES = ['🎉', '🌟', '🦄', '🐉', '🚀', '🥳', '🌈', '🐬']
@@ -64,6 +65,11 @@ const TIPOS_SIN_ENUNCIADO = ['problema', 'hora', 'costat-quadrat', 'arrel-quadra
   'cat-diacritic-dos',
   'cat-diacritic-troba',
   'cat-diacritic-regles',
+  'dir-on-ets',
+  'dir-quina-ruta',
+  'dir-completa',
+  'dir-on-es',
+  'dir-completa-escrit',
 ]
 const TIPOS_OPCION_MULTIPLE = [
   'hora',
@@ -103,8 +109,12 @@ const TIPOS_OPCION_MULTIPLE = [
   'cat-diacritic-dos',
   'cat-diacritic-troba',
   'cat-diacritic-regles',
+  'dir-on-ets',
+  'dir-quina-ruta',
+  'dir-completa',
+  'dir-on-es',
 ]
-const TIPOS_ESCRITOS = ['vocabulario-escrito', 'there-be']
+const TIPOS_ESCRITOS = ['vocabulario-escrito', 'there-be', 'dir-completa-escrit']
 const TIPOS_ENUNCIADO_TEXTO = [
   'vocabulario',
   'gramatica',
@@ -144,6 +154,11 @@ const TIPOS_ENUNCIADO_TEXTO = [
   'cat-diacritic-dos',
   'cat-diacritic-troba',
   'cat-diacritic-regles',
+  'dir-on-ets',
+  'dir-quina-ruta',
+  'dir-completa',
+  'dir-on-es',
+  'dir-completa-escrit',
 ]
 const TIPOS_CON_REGISTRO_FALLOS = [...TIPOS_OPCION_MULTIPLE, ...TIPOS_ESCRITOS]
 // Tipos cuyo enunciado se cierra con "≈" (estimación aproximada) en vez de
@@ -610,7 +625,7 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
         )}
       </aside>
 
-      <section className="zona-exercici">
+      <section className={`zona-exercici${ejercicio.mapa ? ' amb-mapa' : ''}`}>
         {esHora && <Reloj hora={ejercicio.hora} minuto={ejercicio.minuto} />}
         {esMediImagen && ejercicio.diagrama === 'volcan' && (
           <>
@@ -622,8 +637,9 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
         {ejercicio.figura && <Figura figura={ejercicio.figura} />}
         {ejercicio.dibuix && <FraccioDibuix dibuix={ejercicio.dibuix} />}
         {ejercicio.taula && <TaulaProporcio taula={ejercicio.taula} />}
+        {ejercicio.mapa && <MapaCiutat {...ejercicio.mapa} />}
         {esEnunciadoTexto && (
-          <p className="enunciado enunciado-texto" data-enunciat={ejercicio.enunciado}>
+          <p className={`enunciado enunciado-texto${ejercicio.mapa ? ' enunciado-indicacions' : ''}`} data-enunciat={ejercicio.enunciado}>
             <Enunciat ejercicio={ejercicio} />
           </p>
         )}
@@ -633,7 +649,7 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
         )}
 
         {esOpcionMultiple ? (
-          <div className="opciones">
+          <div className={`opciones${ejercicio.opciones.some((o) => o.length > 40) ? ' opciones-llargues' : ''}`}>
             {ejercicio.opciones.map((opcion) => (
               <button key={opcion} onClick={() => procesarRespuesta(opcion)} disabled={feedback !== null}>
                 {opcion}
