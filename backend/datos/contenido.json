@@ -1206,7 +1206,9 @@
                     "dir-on-es",
                     "dir-on-ets",
                     "dir-quina-ruta",
-                    "dir-completa"
+                    "dir-completa",
+                    "dir-construeix",
+                    "dir-ordena"
                   ]
                 },
                 {
@@ -1219,7 +1221,9 @@
                     "dir-on-ets",
                     "dir-quina-ruta",
                     "dir-completa",
-                    "dir-completa-escrit"
+                    "dir-completa-escrit",
+                    "dir-construeix",
+                    "dir-ordena"
                   ]
                 }
               ],
