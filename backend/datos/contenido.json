@@ -1182,6 +1182,48 @@
               "params": {},
               "nivells": [],
               "activo": true
+            },
+            {
+              "id": "directions",
+              "nombre": "Routes and directions",
+              "color": "#26a69a",
+              "sombra": "#1b746c",
+              "operaciones": [
+                "vocabulario",
+                "vocabulario-escrito",
+                "dir-on-es"
+              ],
+              "banco": "directions-6",
+              "bloc": null,
+              "params": {},
+              "nivells": [
+                {
+                  "obert": true,
+                  "params": {},
+                  "operaciones": [
+                    "vocabulario",
+                    "vocabulario-escrito",
+                    "dir-on-es",
+                    "dir-on-ets",
+                    "dir-quina-ruta",
+                    "dir-completa"
+                  ]
+                },
+                {
+                  "obert": false,
+                  "params": {},
+                  "operaciones": [
+                    "vocabulario",
+                    "vocabulario-escrito",
+                    "dir-on-es",
+                    "dir-on-ets",
+                    "dir-quina-ruta",
+                    "dir-completa",
+                    "dir-completa-escrit"
+                  ]
+                }
+              ],
+              "activo": true
             }
           ]
         },
@@ -1789,6 +1831,397 @@
             "vós",
             "vos"
           ],
+          "alternativas": null,
+          "activo": true
+        }
+      ]
+    },
+    {
+      "slug": "directions-6",
+      "nombre": "Routes and directions (6è)",
+      "formato": "traduccio",
+      "preguntas": [
+        {
+          "orden": 1,
+          "enunciado": "GO STRAIGHT ON",
+          "respuesta": "seguir recte",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 2,
+          "enunciado": "GO AHEAD",
+          "respuesta": "seguir endavant",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 3,
+          "enunciado": "TURN LEFT",
+          "respuesta": "girar a l'esquerra",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 4,
+          "enunciado": "TURN RIGHT",
+          "respuesta": "girar a la dreta",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 5,
+          "enunciado": "GO ALONG",
+          "respuesta": "seguir per un carrer",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 6,
+          "enunciado": "GO ACROSS",
+          "respuesta": "creuar",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 7,
+          "enunciado": "GO THROUGH",
+          "respuesta": "travessar, passar a través",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 8,
+          "enunciado": "GO PAST",
+          "respuesta": "passar per davant",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 9,
+          "enunciado": "TAKE THE FIRST TURNING",
+          "respuesta": "agafar el primer carrer",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 10,
+          "enunciado": "ON YOUR LEFT",
+          "respuesta": "a la teva esquerra",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 11,
+          "enunciado": "ON YOUR RIGHT",
+          "respuesta": "a la teva dreta",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 12,
+          "enunciado": "TRAFFIC LIGHTS",
+          "respuesta": "semàfors",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 13,
+          "enunciado": "ROUNDABOUT",
+          "respuesta": "rotonda",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 14,
+          "enunciado": "CORNER",
+          "respuesta": "cantonada",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 15,
+          "enunciado": "STREET",
+          "respuesta": "carrer",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 16,
+          "enunciado": "AVENUE",
+          "respuesta": "avinguda",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 17,
+          "enunciado": "ROAD",
+          "respuesta": "carretera",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 18,
+          "enunciado": "SQUARE",
+          "respuesta": "plaça",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 19,
+          "enunciado": "BRIDGE",
+          "respuesta": "pont",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 20,
+          "enunciado": "TUNNEL",
+          "respuesta": "túnel",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 21,
+          "enunciado": "CAVE",
+          "respuesta": "cova",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 22,
+          "enunciado": "NEXT TO",
+          "respuesta": "al costat de",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 23,
+          "enunciado": "OPPOSITE",
+          "respuesta": "a l'altra banda de, davant per davant de",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 24,
+          "enunciado": "BETWEEN",
+          "respuesta": "entre",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 25,
+          "enunciado": "BEHIND",
+          "respuesta": "darrere de",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 26,
+          "enunciado": "IN FRONT OF",
+          "respuesta": "davant de",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 27,
+          "enunciado": "TOWN HALL",
+          "respuesta": "ajuntament",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 28,
+          "enunciado": "SWIMMING POOL",
+          "respuesta": "piscina",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 29,
+          "enunciado": "BOWLING ALLEY",
+          "respuesta": "bolera",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 30,
+          "enunciado": "ICE RINK",
+          "respuesta": "pista de gel",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 31,
+          "enunciado": "ART GALLERY",
+          "respuesta": "galeria d'art",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 32,
+          "enunciado": "SPORTS CENTRE",
+          "respuesta": "poliesportiu",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 33,
+          "enunciado": "FOOTBALL STADIUM",
+          "respuesta": "estadi de futbol",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 34,
+          "enunciado": "TAKEAWAY",
+          "respuesta": "menjar per emportar",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 35,
+          "enunciado": "INTERNET CAFÉ",
+          "respuesta": "cibercafè",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 36,
+          "enunciado": "CHEMIST",
+          "respuesta": "farmàcia",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 37,
+          "enunciado": "POST OFFICE",
+          "respuesta": "oficina de correus",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 38,
+          "enunciado": "LIBRARY",
+          "respuesta": "biblioteca",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 39,
+          "enunciado": "BUS STOP",
+          "respuesta": "parada d'autobús",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 40,
+          "enunciado": "POLICE STATION",
+          "respuesta": "comissaria",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 41,
+          "enunciado": "MUSEUM",
+          "respuesta": "museu",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 42,
+          "enunciado": "SUPERMARKET",
+          "respuesta": "supermercat",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 43,
+          "enunciado": "CHURCH",
+          "respuesta": "església",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 44,
+          "enunciado": "CAR PARK",
+          "respuesta": "aparcament",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 45,
+          "enunciado": "PET SHOP",
+          "respuesta": "botiga d'animals",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 46,
+          "enunciado": "SCHOOL",
+          "respuesta": "escola",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 47,
+          "enunciado": "BANK",
+          "respuesta": "banc",
+          "opciones": null,
+          "alternativas": null,
+          "activo": true
+        },
+        {
+          "orden": 48,
+          "enunciado": "THEATRE",
+          "respuesta": "teatre",
+          "opciones": null,
           "alternativas": null,
           "activo": true
         }
