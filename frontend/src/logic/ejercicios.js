@@ -108,6 +108,34 @@ import {
   rutaCorrecta,
   generarDirCompletaEscrit,
 } from './direccions.js'
+import {
+  generarCasCategoria,
+  generarCasNombreClase,
+  generarCasGeneroNumero,
+  generarCasGrado,
+  generarCasFormaAdjetivo,
+  generarCasIntensivo,
+  generarCasSubraya,
+  generarCasFormaAdjetivoEscrit,
+  generarCasIntensivoEscrit,
+} from './castellaNom.js'
+import {
+  generarCasDetTipo,
+  generarCasDetSignificat,
+  generarCasDetCompleta,
+  generarCasDetTabla,
+  generarCasDetIntrus,
+  generarCasDetTablaEscrit,
+} from './castellaDeterminants.js'
+import {
+  generarCasSnNucleo,
+  generarCasSnPart,
+  generarCasSnComplement,
+  generarCasSnNucliTipus,
+  generarCasSnRefereix,
+  generarCasSnCanvia,
+  generarCasSnCanviaEscrit,
+} from './castellaSintagma.js'
 
 const GENERADORES = {
   suma: generarSuma,
@@ -196,6 +224,28 @@ const GENERADORES = {
   'dir-on-es': generarDirOnEs,
   'dir-construeix': generarDirConstrueix,
   'dir-ordena': generarDirOrdena,
+  'cas-categoria': generarCasCategoria,
+  'cas-nombre-clase': generarCasNombreClase,
+  'cas-genero-numero': generarCasGeneroNumero,
+  'cas-grado': generarCasGrado,
+  'cas-forma-adjetivo': generarCasFormaAdjetivo,
+  'cas-intensivo': generarCasIntensivo,
+  'cas-subraya': generarCasSubraya,
+  'cas-det-tipo': generarCasDetTipo,
+  'cas-det-significat': generarCasDetSignificat,
+  'cas-det-completa': generarCasDetCompleta,
+  'cas-det-tabla': generarCasDetTabla,
+  'cas-det-intrus': generarCasDetIntrus,
+  'cas-sn-nucleo': generarCasSnNucleo,
+  'cas-sn-part': generarCasSnPart,
+  'cas-sn-complement': generarCasSnComplement,
+  'cas-sn-nucli-tipus': generarCasSnNucliTipus,
+  'cas-sn-refereix': generarCasSnRefereix,
+  'cas-sn-canvia': generarCasSnCanvia,
+  'cas-forma-adjetivo-escrit': generarCasFormaAdjetivoEscrit,
+  'cas-intensivo-escrit': generarCasIntensivoEscrit,
+  'cas-det-tabla-escrit': generarCasDetTablaEscrit,
+  'cas-sn-canvia-escrit': generarCasSnCanviaEscrit,
   'dir-completa-escrit': generarDirCompletaEscrit,
 }
 
@@ -243,6 +293,24 @@ const TIPOS_RESPUESTA_TEXTO = [
   'dir-quina-ruta',
   'dir-completa',
   'dir-on-es',
+  'cas-categoria',
+  'cas-nombre-clase',
+  'cas-genero-numero',
+  'cas-grado',
+  'cas-forma-adjetivo',
+  'cas-intensivo',
+  'cas-subraya',
+  'cas-det-tipo',
+  'cas-det-significat',
+  'cas-det-completa',
+  'cas-det-tabla',
+  'cas-det-intrus',
+  'cas-sn-nucleo',
+  'cas-sn-part',
+  'cas-sn-complement',
+  'cas-sn-nucli-tipus',
+  'cas-sn-refereix',
+  'cas-sn-canvia',
 ]
 
 // Parámetros de dificultad que entiende cada generador (los que puede poner un
@@ -302,8 +370,11 @@ export function generarEjercicioAleatorio(operaciones, nivel = 'facil') {
   return generarEjercicio(operacion, nivel)
 }
 
+// Castellà: formaciones escritas (sin mirar los acentos, como el vocabulario)
+const TIPOS_CASTELLA_ESCRITS = ['cas-forma-adjetivo-escrit', 'cas-intensivo-escrit', 'cas-det-tabla-escrit', 'cas-sn-canvia-escrit']
+
 export function comprobarRespuesta(ejercicio, respuestaUsuario) {
-  if (ejercicio.tipo === 'vocabulario-escrito' || ejercicio.tipo === 'dir-completa-escrit') {
+  if (ejercicio.tipo === 'vocabulario-escrito' || ejercicio.tipo === 'dir-completa-escrit' || TIPOS_CASTELLA_ESCRITS.includes(ejercicio.tipo)) {
     return respuestaCoincide(ejercicio.respuesta, respuestaUsuario)
   }
   if (ejercicio.tipo === 'dir-construeix' || ejercicio.tipo === 'dir-ordena') {
