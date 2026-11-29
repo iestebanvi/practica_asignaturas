@@ -1274,12 +1274,27 @@
               "color": "#ef5350",
               "sombra": "#a73a38",
               "operaciones": [
-                "gramatica"
+                "gramatica",
+                "cat-diacritic-frase",
+                "cat-diacritic-significat"
               ],
               "banco": "diacritics-6",
               "bloc": null,
               "params": {},
-              "nivells": [],
+              "nivells": [
+                {
+                  "obert": true,
+                  "params": {},
+                  "operaciones": [
+                    "gramatica",
+                    "cat-diacritic-frase",
+                    "cat-diacritic-significat",
+                    "cat-diacritic-dos",
+                    "cat-diacritic-troba",
+                    "cat-diacritic-regles"
+                  ]
+                }
+              ],
               "activo": true
             }
           ]
