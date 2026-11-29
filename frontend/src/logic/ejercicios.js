@@ -91,6 +91,13 @@ import {
   generarCatDigrafs,
   generarCatPortaAccent,
 } from './accents.js'
+import {
+  generarCatDiacriticFrase,
+  generarCatDiacriticSignificat,
+  generarCatDiacriticDos,
+  generarCatDiacriticTroba,
+  generarCatDiacriticRegles,
+} from './diacritics.js'
 
 const GENERADORES = {
   suma: generarSuma,
@@ -168,6 +175,11 @@ const GENERADORES = {
   'cat-dieresi': generarCatDieresi,
   'cat-digrafs': generarCatDigrafs,
   'cat-porta-accent': generarCatPortaAccent,
+  'cat-diacritic-frase': generarCatDiacriticFrase,
+  'cat-diacritic-significat': generarCatDiacriticSignificat,
+  'cat-diacritic-dos': generarCatDiacriticDos,
+  'cat-diacritic-troba': generarCatDiacriticTroba,
+  'cat-diacritic-regles': generarCatDiacriticRegles,
 }
 
 // Tipos cuya respuesta se compara como texto exacto (opción múltiple),
@@ -205,6 +217,11 @@ const TIPOS_RESPUESTA_TEXTO = [
   'cat-dieresi',
   'cat-digrafs',
   'cat-porta-accent',
+  'cat-diacritic-frase',
+  'cat-diacritic-significat',
+  'cat-diacritic-dos',
+  'cat-diacritic-troba',
+  'cat-diacritic-regles',
 ]
 
 // Parámetros de dificultad que entiende cada generador (los que puede poner un

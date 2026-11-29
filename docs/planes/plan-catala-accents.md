@@ -1,6 +1,6 @@
 # Plan: Català en 6è — accents (C1)
 
-> **Estado: vigente (hecho, 2026-11-24).** Asignatura nueva "Català" en 6è con dos modos: "Accents" (generado) y "Diacrítics" (banco). Pedido porque Nil está dando los acentos en clase.
+> **Estado: vigente (hecho, 2026-11-24).** Asignatura nueva "Català" en 6è con dos modos: "Accents" (generado) y "Diacrítics" (generado + banco). Revisado tema a tema con el dossier el 2026-11-29 (dígrafs, diftongs i hiats, agudes/planes/esdrúixoles, diacrítics). Pedido porque Nil está dando los acentos en clase.
 
 ## 1. Fuentes
 
@@ -35,9 +35,20 @@ Asignatura **Català** (6è), con:
 - **Separación**: los distractores son errores creíbles (dígrafo junto a la castellana, ny partido, una consonante que pasa a la sílaba siguiente), nunca sílabas que empiezan por vocal detrás de consonante ni qu/gu partidos.
 - **Niveles**: 1 (abierto) tónica, aguda/plana/esdrúixola, separar y dígrafs; 2 (abierto, por defecto) + cómo se escribe, completa la vocal tònica, diftongs i hiats, creixent/decreixent, porta accent? y per què (bajado del 3 el 2026-11-29: es lo que trabaja en clase); 3 (cerrado) + dièresi. (Respecto a la propuesta, el nivel 1 no lleva "com s'escriu", porque sus distractores mezclan è/é; va al 2.)
 
-### Modo "Diacrítics" (banco "Diacrítics (6è)", opción múltiple)
-- 44 frases con hueco, unas 3 por pareja: "El febrer és el ___ més curt de l'any." → mes / més. Fuente `docs/catala/diacritics-6e.csv` (formato de importación de la consola). **Editable desde la consola** (añadir frases).
-- Usa el tipo `gramatica` (opción múltiple de banco), el mismo que la gramática de inglés.
+### Modo "Diacrítics" (generado + banco; revisado 2026-11-29 con el dossier, pág. 24–28)
+Mismo enfoque que los acentos: el significado de cada palabra (el cuadro del dossier), las frases del dossier y las excepciones. `frontend/src/logic/diacritics.js`:
+- **Datos**: las 15 parejas oficiales (IEC 2016) con lo que quiere decir cada palabra; los plurales que conservan el acento (béns, déus, pèls, sís, sòls); ~65 frases con las palabras diacríticas entre corchetes (las de los ejercicios 1, 3, 4, 5 y 6 del dossier y otras para que salgan todas las formas: ma, mon, vos…). **Un test comprueba que cada frase marca todas sus palabras diacríticas** (ninguna sin marcar fuera de los corchetes) y que salen las 30 formas.
+
+| Tipo | Ejemplo | Opciones |
+|---|---|---|
+| `cat-diacritic-frase` | Tinc molta ___. | son / són |
+| `cat-diacritic-significat` | «sòl», amb accent, vol dir… · Quina paraula vol dir «el planeta»? | el terra / l'astre del cel… · món / mon |
+| `cat-diacritic-dos` | El ___ d'agost és quan fa ___ calor. | mes … més / més … mes / mes … mes |
+| `cat-diacritic-troba` | Quina paraula ha de portar accent? «Te tot l'abric mullat.» · «A les deu sortirà el correu.» | te / cap · deu / cap |
+| `cat-diacritic-regles` | El plural de «pèl» és… · Tot el dia camina, sembla un… · Des del 2016, «En Pau ___ un regal» s'escriu… | pèls / pels · rodamon / rodamón · dona / dóna |
+
+- **El banco** "Diacrítics (6è)" (44 frases, `docs/catala/diacritics-6e.csv`, tipo `gramatica`) sigue en el modo y **editable desde la consola**.
+- **Niveles**: 1 (abierto) banco + un forat + significat; 2 (abierto, por defecto) + dos forats, troba la paraula y regles i excepcions.
 
 ## 3. Pendiente / ideas
 - ❓ Escribir la palabra con su acento (respuesta escrita, no opción) cuando lo domine.

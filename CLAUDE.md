@@ -78,6 +78,7 @@ Web para que alumnos de primaria practiquen por curso y asignatura. React/Vite (
 | Divisibilidad: múltiplos, divisores, criterios, primos | `frontend/src/logic/divisibilitat.js`; plan M8 en `docs/planes/plan-matematiques-5e-6e.md` §14 |
 | Medida: conversiones (unidades como potencias de 10), tiempo, comparar, escalas; punto de miles en las respuestas | `frontend/src/logic/mesura.js` + `parseNumeroAmbMilers` en `common.js`; plan M8b en `docs/planes/plan-matematiques-5e-6e.md` §16 |
 | Accents: lista de palabras (sílabas + tónica, comprobada contra la norma por test), análisis (posición, diptongos/hiatos) y generadores | `frontend/src/logic/accentsParaules.js` + `accents.js` |
+| Diacrítics: las 15 parejas con su significado, frases marcadas (comprobadas por test) y generadores | `frontend/src/logic/diacritics.js` |
 | Parámetros de dificultad por modo (definición única; consola y validación) | `backend/src/catalogo/parametres.js`; formulario `frontend/src/pages/profesorat/CampsParams.jsx`; generadores en `frontend/src/logic/` (`PARAMETRES_ACCEPTATS`) |
 | Àlies de alumnos: API pública, PIN, sesiones por curso | `backend/src/routes/alumnes.js` + `backend/src/db/alumnes.js` + `backend/src/validacion/alies.js`; frontend `frontend/src/logic/alumne.js`, `components/AliesCapcalera.jsx`, `components/DialegAlies.jsx`; consola `pages/profesorat/LlistaAlies.jsx` |
 | Récords: consultas y pantalla | `backend/src/db/records.js`; `GET /api/alumnes/records` y `/records-curs`; `frontend/src/logic/records.js`, `pages/RecordsCurs.jsx` |

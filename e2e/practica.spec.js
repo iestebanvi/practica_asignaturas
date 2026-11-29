@@ -405,7 +405,8 @@ test.describe('Practica Assignatures', () => {
     // que cambie el enunciado: con selección aleatoria puede repetirse.
     await expect(page.locator('.feedback')).toHaveCount(0, { timeout: 3000 })
     await expect(page.locator('.anterior')).toHaveText(
-      `Anterior: ✗ la teva resposta (-1) — la correcta era ${respuesta}`,
+      // Las soluciones con decimales se muestran con coma (695,51)
+      `Anterior: ✗ la teva resposta (-1) — la correcta era ${String(respuesta).replace('.', ',')}`,
     )
   })
 
