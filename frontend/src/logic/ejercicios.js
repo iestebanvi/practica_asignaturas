@@ -103,6 +103,9 @@ import {
   generarDirQuinaRuta,
   generarDirCompleta,
   generarDirOnEs,
+  generarDirConstrueix,
+  generarDirOrdena,
+  rutaCorrecta,
   generarDirCompletaEscrit,
 } from './direccions.js'
 
@@ -191,6 +194,8 @@ const GENERADORES = {
   'dir-quina-ruta': generarDirQuinaRuta,
   'dir-completa': generarDirCompleta,
   'dir-on-es': generarDirOnEs,
+  'dir-construeix': generarDirConstrueix,
+  'dir-ordena': generarDirOrdena,
   'dir-completa-escrit': generarDirCompletaEscrit,
 }
 
@@ -300,6 +305,9 @@ export function generarEjercicioAleatorio(operaciones, nivel = 'facil') {
 export function comprobarRespuesta(ejercicio, respuestaUsuario) {
   if (ejercicio.tipo === 'vocabulario-escrito' || ejercicio.tipo === 'dir-completa-escrit') {
     return respuestaCoincide(ejercicio.respuesta, respuestaUsuario)
+  }
+  if (ejercicio.tipo === 'dir-construeix' || ejercicio.tipo === 'dir-ordena') {
+    return rutaCorrecta(ejercicio, respuestaUsuario)
   }
   if (ejercicio.tipo === 'there-be') {
     return respuestaThereBeCorrecta(ejercicio, respuestaUsuario)

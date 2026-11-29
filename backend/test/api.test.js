@@ -49,7 +49,7 @@ describe.skipIf(!process.env.DATABASE_URL)('API sobre la BD (esquema "test")', (
       const { status, body } = await get('/api/cursos/6-primaria')
       expect(status).toBe(200)
       expect(body).toMatchObject({ id: '6-primaria', nivel: 'medio', config: { majuscules: false, celebracio: false } })
-      expect(body.asignaturas.map((a) => a.id)).toEqual(['matematiques', 'angles', 'medi'])
+      expect(body.asignaturas.map((a) => a.id)).toEqual(['matematiques', 'angles', 'medi', 'catala'])
 
       const original = contenido.cursos.find((c) => c.id === '6-primaria')
       expect(original).toBeTruthy()

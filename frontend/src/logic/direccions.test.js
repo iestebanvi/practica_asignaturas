@@ -13,6 +13,13 @@ import {
   generarDirCompleta,
   generarDirCompletaEscrit,
   generarDirOnEs,
+  generarDirConstrueix,
+  generarDirOrdena,
+  rutaCorrecta,
+  passosPossibles,
+  estatRuta,
+  FRASE_INICI,
+  MAX_FRASES_RUTA,
 } from './direccions.js'
 
 const VECES = 300
@@ -45,6 +52,10 @@ describe('intérprete', () => {
     // Sin sentido en el mapa
     expect(seguirIndicacions('Go straight on along Queen Avenue. Turn left into Hill Road. The bank is on your right.')).toBeNull()
     expect(seguirIndicacions('Go straight on along Palm Street. The bank is on your right.')).toBeNull()
+    // "Go past" solo con un lugar del tramo por el que vas; "It's next to…" solo al final
+    expect(seguirIndicacions('Go straight on along Queen Avenue. Turn left. Go past the museum. The bank is on your right.')?.lloc.nom).toBe('bank')
+    expect(seguirIndicacions('Go straight on along Queen Avenue. Turn left. Go past the cinema. The bank is on your right.')).toBeNull()
+    expect(seguirIndicacions("Go straight on along Queen Avenue. It's next to the library. Turn left. The museum is on your right.")).toBeNull()
   })
 
   it('cada ruta generada lleva a su destino', () => {
@@ -109,6 +120,83 @@ describe('generadores', () => {
         expect(m, ej.enunciado).toBeTruthy()
         expect(llocDe(ej.respuesta)).toBeTruthy()
       }
+    }
+  })
+})
+
+describe('construir la ruta', () => {
+  const finals = (passos) => passos.filter((p) => / is on your /.test(p))
+
+  it('cada botón deja una ruta que el intérprete entiende (paseos al azar)', () => {
+    for (let i = 0; i < 400; i++) {
+      const desti = LLOCS[i % LLOCS.length].nom
+      const frases = [FRASE_INICI]
+      for (;;) {
+        const passos = passosPossibles(frases, desti)
+        expect(passos.length, frases.join(' ')).toBeGreaterThan(0)
+        const moviments = passos.filter((p) => !/ is on your /.test(p))
+        if (!moviments.length || Math.random() < 0.15 * (finals(passos).length > 0)) {
+          // Acabar: o llega a un lugar, o no (el destino no está a ese lado)
+          for (const f of finals(passos)) {
+            const t = [...frases, f].join(' ')
+            const r = seguirIndicacions(t)
+            if (r) expect(r.lloc.nom).toBe(desti)
+          }
+          break
+        }
+        frases.push(moviments[Math.floor(Math.random() * moviments.length)])
+        expect(estatRuta(frases), frases.join(' ')).toBeTruthy()
+        expect(frases.length).toBeLessThanOrEqual(MAX_FRASES_RUTA)
+      }
+    }
+  })
+
+  it('con los botones se llega a todos los lugares', () => {
+    for (const lloc of LLOCS) {
+      let cua = [[FRASE_INICI]]
+      let trobat = null
+      for (let prof = 0; prof < 6 && !trobat; prof++) {
+        const seguents = []
+        for (const frases of cua) {
+          for (const p of passosPossibles(frases, lloc.nom)) {
+            const t = [...frases, p]
+            if (/ is on your /.test(p)) {
+              if (seguirIndicacions(t.join(' '))?.lloc === lloc) trobat = t
+            } else seguents.push(t)
+          }
+        }
+        cua = seguents
+      }
+      expect(trobat, lloc.nom).toBeTruthy()
+    }
+  })
+
+  it('al principio no se puede acabar, y no salen giros que saquen del mapa', () => {
+    const passos = passosPossibles([FRASE_INICI], 'bank')
+    expect(passos).toEqual(['Go across Station Road.', 'Turn left into Station Road.', 'Turn right into Station Road.'])
+    // Por Park Avenue hacia el norte, en Lane Street: solo derecha o acabar
+    const alFinal = passosPossibles([FRASE_INICI, 'Turn left into Station Road.', 'Turn right into Park Avenue.', 'Go across Palm Street.'], 'park')
+    expect(alFinal).toEqual(['Turn right into Lane Street.', 'The park is on your left.', 'The park is on your right.'])
+  })
+
+  it('Describe the route: vale cualquier ruta que llegue', () => {
+    for (const ej of repetir(generarDirConstrueix)) {
+      expect(rutaCorrecta(ej, ej.respuesta), ej.respuesta).toBe(true)
+      expect(ej.ruta.model).toEqual(seguirIndicacions(ej.respuesta).recorregut)
+    }
+    const ej = { tipo: 'dir-construeix', ruta: { desti: 'bank' } }
+    expect(rutaCorrecta(ej, `${FRASE_INICI} Turn left into Station Road. The bank is on your right.`)).toBe(true)
+    // Más larga, pero llega
+    expect(rutaCorrecta(ej, `${FRASE_INICI} Go across Station Road. Turn left into Palm Street. Turn left into Park Avenue. Turn left into Station Road. The bank is on your left.`)).toBe(true)
+    expect(rutaCorrecta(ej, `${FRASE_INICI} Turn left into Station Road. The bank is on your left.`)).toBe(false)
+  })
+
+  it('Put in order: el orden bueno vale y el desordenado no', () => {
+    for (const ej of repetir(generarDirOrdena)) {
+      expect([...ej.frases].sort()).toEqual(ej.respuesta.match(/[^.]+\./g).map((f) => f.trim()).sort())
+      expect(ej.frases.join(' ')).not.toBe(ej.respuesta)
+      expect(rutaCorrecta(ej, ej.respuesta)).toBe(true)
+      expect(rutaCorrecta(ej, ej.frases.join(' ')), ej.frases.join(' | ')).toBe(false)
     }
   })
 })

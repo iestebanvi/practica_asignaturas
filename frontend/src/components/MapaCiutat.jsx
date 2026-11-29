@@ -1,7 +1,9 @@
 import { LLOCS, CARRERS_H, CARRERS_V, AMPLADA, ALTURA, INICI, SEMAFORS, ROTONDA } from '../logic/direccions.js'
 
 // Mapa de la ciudad de "Routes and directions" (SVG). Si llega un recorrido
-// (lista de tramos, en orden), lo dibuja en azul desde START hasta el destino.
+// (lista de tramos, en orden), lo dibuja en azul desde START hasta el lugar
+// "fins" (por defecto, el destino). Una ruta a medias acaba en el cruce donde
+// estás, con un trozo de flecha hacia donde vas ("cap").
 
 const X = (x) => 80 + x * 260
 const Y = (y) => 70 + (ALTURA - 1 - y) * 180
@@ -27,7 +29,7 @@ function posicio(lloc) {
 }
 
 // Puntos del recorrido: START, los cruces y el punto de la calle frente al destino
-function punts(recorregut, desti) {
+function punts(recorregut, desti, cap) {
   const p = [{ x: X(INICI.x), y: Y(INICI.y) + 62 }]
   let actual = { x: INICI.x, y: INICI.y }
   p.push({ x: X(actual.x), y: Y(actual.y) })
@@ -42,6 +44,10 @@ function punts(recorregut, desti) {
       actual = seg
     }
   })
+  if (cap) {
+    const [dx, dy] = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] }[cap.rumb]
+    p.push({ x: X(cap.x) + dx * 70, y: Y(cap.y) + dy * 55 })
+  }
   return p
 }
 
@@ -60,13 +66,19 @@ function Etiqueta({ nom, cx, cy, destacat }) {
   )
 }
 
-export default function MapaCiutat({ recorregut, desti }) {
+export default function MapaCiutat({ recorregut, desti, fins = desti, cap = null }) {
   const amplada = X(AMPLADA - 1) + 110
   const altura = Y(0) + 100
-  const ruta = recorregut ? punts(recorregut, desti) : null
+  const ruta = recorregut ? punts(recorregut, fins, cap) : null
   const [rx, ry] = ROTONDA.split(',').map(Number)
   return (
-    <svg className="mapa-ciutat" viewBox={`0 0 ${amplada} ${altura}`} role="img" aria-label="Town map">
+    <svg
+      className="mapa-ciutat"
+      viewBox={`0 0 ${amplada} ${altura}`}
+      role="img"
+      aria-label="Town map"
+      data-recorregut={recorregut?.join(' ')}
+    >
       <defs>
         <marker id="fletxa-ruta" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
           <path d="M 0 0 L 10 5 L 0 10 z" className="mapa-ruta-fletxa" />

@@ -1,6 +1,6 @@
 # Plan: Anglès 6è — Routes and directions (E1)
 
-> **Estado: vigente (fase A hecha, 2026-11-29).** Pedido para el examen de la "Unit 3: routes and directions" (la semana del 2026-11-30). Fase B (construir la ruta paso a paso) pendiente.
+> **Estado: vigente (fases A y B hechas, 2026-11-29).** Pedido para el examen de la "Unit 3: routes and directions" (la semana del 2026-11-30).
 
 ## 1. Fuentes
 
@@ -32,7 +32,48 @@ Más los tipos de vocabulario que ya existían, con el banco nuevo: `vocabulario
 
 **Pantalla**: el mapa arriba, a todo el ancho; el texto y las opciones debajo (las descripciones largas, en columnas).
 
-## 3. Fase B (pendiente)
+## 3. Fase B (hecha, 2026-11-29)
 
-- ❓ **Build the route**: "Describe the route to the swimming pool" construyendo la ruta paso a paso con botones (Go straight on / Turn left / Turn right / It's on your left…); la web comprueba con el intérprete que llega y, al final, la muestra escrita entera. Necesita una pantalla nueva (varias respuestas por pregunta).
-- Ideas: "go through" (parque o túnel) y "go across the square" en el mapa; un segundo mapa.
+La idea: que Nil **construya** la ruta, frase a frase, sin tener que teclear; la web escribe cada frase en inglés correcto y el intérprete comprueba que llega.
+
+### 3.1 Tipo `dir-construeix` — "Describe the route from START to the swimming pool"
+
+- **Pantalla**: el mapa con el destino resaltado (sin ruta) y debajo:
+  - la ruta escrita hasta ahora (una frase por línea), que crece con cada botón;
+  - en el mapa, la línea azul **se va dibujando** a medida que se añaden frases;
+  - botones de lo que se puede hacer **en el cruce donde estás** (los que te sacarían del mapa no salen):
+    - `Go across <calle>` / `Go straight on at the traffic lights` (o roundabout) cuando toca;
+    - `Turn left into <calle>` / `Turn right into <calle>` (y `at the traffic lights` si hay semáforo);
+    - `The swimming pool is on your left` / `…on your right` (termina la ruta);
+  - `Esborra l'última` (deshacer) y `Comprova`.
+- **Comprobación**: el texto completo pasa por `seguirIndicacions`; es correcta si llega al destino. **Vale cualquier ruta** que llegue (no solo la más corta), como en clase.
+- **Al fallar**: se dice adónde has llegado ("You are at the bank") y se enseña una ruta buena, escrita y dibujada.
+- **Al acertar**: se enseña la ruta entera escrita (para copiarla en el examen, si quiere), con la frase final que lo sitúa ("It's next to the library").
+- Puntos: como las rutas (15).
+
+### 3.2 Tipo `dir-ordena` — "Put the directions in order"
+
+- La ruta dibujada en el mapa y sus frases **desordenadas** como botones; se pulsan en orden y van pasando a la lista (con deshacer).
+- Correcta si el orden elegido, por el intérprete, hace el mismo recorrido y llega al mismo sitio (así, si dos frases se pueden intercambiar, valen las dos).
+- Usa la misma pantalla que 3.1 (lista que crece + botones + deshacer), así que salen juntos.
+
+### 3.3 Cómo encaja
+
+- Componente nuevo `components/ConstruirRuta.jsx`; `Practica.jsx` lo muestra para estos dos tipos y le pasa el texto final a `comprobarRespuesta` (que para ellos usa el intérprete).
+- Lógica pura en `direccions.js`: `passosPossibles(estat)` (qué botones salen en cada cruce) y `estatDe(frases)`; tests: desde cada cruce, cada botón deja una ruta que el intérprete acepta, y desde START se puede llegar a todos los lugares.
+- `MapaCiutat` ya dibuja un recorrido: se le pasa el parcial.
+- **Niveles**: los dos en el **nivel 2** (el de por defecto, ya abierto) y en el 3.
+- Tests: unitarios de la lógica, e2e que construye una ruta con los botones y que ordena una; prueba en producción.
+
+### 3.4 Cómo quedó (diferencias con la propuesta)
+
+- La ruta empieza ya con "Go straight on along Queen Avenue." (no se puede borrar). Como mucho 12 frases; luego solo salen los botones de acabar.
+- Los botones de acabar ("The X is on your left / right") salen siempre que vas por una calle, también los del lado equivocado: elegir el lado es parte del ejercicio.
+- Estos dos tipos no pasan solos al siguiente: con el resultado se ve la ruta (la del alumno con la frase que sitúa el lugar, o una buena si ha fallado) y el botón **Següent**. No van a "Per repassar".
+- El intérprete se ha hecho más estricto para que el orden importe: "Go past X" solo vale si X está en el tramo por el que vas, y "It's next to / between / on the corner of" solo después de la frase final.
+- "Put in order" se baraja hasta que el orden de salida no sea ya uno bueno (algunas frases se pueden intercambiar y siguen valiendo).
+- El mapa lleva `data-recorregut` (lo usa el e2e para ordenar).
+
+### 3.5 Ideas para después
+
+- "go through" (parque o túnel) y "go across the square" en el mapa; un segundo mapa.

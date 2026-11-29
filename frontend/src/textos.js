@@ -78,6 +78,14 @@ export const T = {
 
   // Práctica
   comprova: 'Comprova',
+  // Routes and directions: construir u ordenar la ruta
+  rutaTeva: 'La teva ruta',
+  esborraUltima: "↩ Esborra l'última",
+  seguent: 'Següent →',
+  rutaNoArriba: (lloc) => `Aquesta ruta no arriba a: ${lloc}.`,
+  ordreNoBo: 'Aquest ordre no és el de la ruta del mapa.',
+  rutaBona: 'Una ruta bona:',
+  anteriorRuta: (ok) => (ok ? 'Anterior: ✓ ruta correcta' : 'Anterior: ✗ la ruta no era bona'),
   finalitza: 'Finalitza',
   carregant: 'Carregant…',
   errorCarrega: "No s'han pogut carregar les dades.",

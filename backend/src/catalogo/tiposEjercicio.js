@@ -89,6 +89,8 @@ export const TIPOS_EJERCICIO = {
   'dir-completa': null,
   'dir-on-es': null,
   'dir-completa-escrit': null,
+  'dir-construeix': null,
+  'dir-ordena': null,
   problema: 'numerica',
   vocabulario: 'traduccio',
   'vocabulario-escrito': 'traduccio',

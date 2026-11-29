@@ -1871,3 +1871,46 @@ button:active,
   line-height: 1.4;
   padding: 0.7rem 1rem;
 }
+
+/* Routes and directions: construir u ordenar la ruta con botones */
+.construir-ruta {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.ruta-frases {
+  text-align: left;
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3rem);
+  line-height: 1.5;
+  margin: 0.25rem 0 0.75rem;
+  padding-left: 2rem;
+  min-height: 1.5em;
+}
+.ruta-frases li::marker {
+  color: #1e88e5;
+  font-weight: 700;
+}
+.ruta-accions,
+.ruta-resultat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+.ruta-resultat {
+  flex-direction: column;
+}
+.ruta-model-titol {
+  margin: 0;
+  font-weight: 700;
+}
+.ruta-model {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: #e3f2fd;
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  line-height: 1.5;
+}

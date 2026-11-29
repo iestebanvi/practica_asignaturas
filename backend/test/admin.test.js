@@ -181,7 +181,7 @@ describe.skipIf(!process.env.DATABASE_URL)('consola del profesorado: /api/admin'
         const { body } = await getAdmin('/api/admin/contingut')
         const potencies = body.cursos.find((c) => c.slug === '6-primaria').asignaturas[0].modos.find((m) => m.slug === 'potencies')
         expect(potencies.activo).toBe(false)
-        expect(body.bancos.find((b) => b.slug === 'problemes-6')).toMatchObject({ preguntas: 62, preguntasActivas: 60 })
+        expect(body.bancos.find((b) => b.slug === 'problemes-6')).toMatchObject({ preguntas: 76, preguntasActivas: 74 })
       } finally {
         await pool.query('UPDATE modos SET activo = true WHERE id = ANY($1)', [modos.map((r) => r.id)])
         await pool.query('UPDATE preguntas SET activo = true WHERE id = ANY($1)', [preguntas.map((r) => r.id)])

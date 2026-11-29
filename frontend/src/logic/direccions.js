@@ -214,10 +214,18 @@ export function descriure(ruta, { amagarDesti = false } = {}) {
 export const text = (frases) => frases.map((f) => f.text).join(' ')
 
 // ---- El intérprete: sigue unas indicaciones sobre el mapa ----
-// Devuelve el lugar donde acabas (o null si las frases no tienen sentido en
-// el mapa) y los tramos recorridos.
+// Devuelve el lugar donde acabas y los tramos recorridos (o null si las
+// frases no acaban en un lugar o no tienen sentido en el mapa).
 export function seguirIndicacions(indicacions) {
-  const frases = indicacions.match(/[^.]+\./g)?.map((f) => f.trim()) ?? []
+  return interpretar(partirFrases(indicacions)).final ?? null
+}
+
+const partirFrases = (indicacions) => indicacions.match(/[^.]+\./g)?.map((f) => f.trim()) ?? []
+
+// Sigue las frases una a una. Devuelve { final: { lloc, recorregut } } si
+// acaban en un lugar; { estat } si aún no han acabado (dónde estás, hacia
+// dónde vas y por dónde has pasado); o {} si no tienen sentido en el mapa.
+function interpretar(frases) {
   let node = { x: INICI.x, y: INICI.y } // el próximo cruce al que llegas
   let rumb = INICI.rumb
   let alNode = false // ¿ya estás en el cruce "node" (y sales de él en "rumb")?
@@ -244,24 +252,27 @@ export function seguirIndicacions(indicacions) {
     return true
   }
   let m
-  for (const f of frases) {
+  for (const [i, f] of frases.entries()) {
     if (f === 'Go straight on.') continue
     // "Go along X" / "Go straight on along X": X tiene que ser la calle por la que vas
     if ((m = f.match(/^Go (?:straight on )?along (.+)\.$/))) {
-      if (carrerPerOnVas(node, rumb) !== m[1]) return null
+      if (carrerPerOnVas(node, rumb) !== m[1]) return {}
       continue
     }
+    // "Go past X": X tiene que estar en el tramo por el que vas
     if ((m = f.match(/^Go past the (.+)\.$/))) {
-      if (!LLOCS.some((l) => l.nom === m[1])) return null
+      if (!alNode) return {}
+      const tram = tramEntre(node, seguent(node, rumb))
+      if (!LLOCS.some((l) => l.nom === m[1] && l.tram === tram)) return {}
       continue
     }
     if ((m = f.match(/^Go across (.+)\.$/))) {
-      if (!avanca((n) => carrerCreuat(n, rumb) === m[1])) return null
+      if (!avanca((n) => carrerCreuat(n, rumb) === m[1])) return {}
       continue
     }
     if ((m = f.match(/^Go straight on at the (traffic lights|roundabout)\.$/))) {
       const es = (n) => (m[1] === 'roundabout' ? clau(n.x, n.y) === ROTONDA : SEMAFORS.includes(clau(n.x, n.y)))
-      if (!avanca(es)) return null
+      if (!avanca(es)) return {}
       continue
     }
     if ((m = f.match(/^Turn (left|right)(?: (into|at) (.+))?\.$/))) {
@@ -271,7 +282,7 @@ export function seguirIndicacions(indicacions) {
       else if (que === 'the traffic lights') condicio = (n) => SEMAFORS.includes(clau(n.x, n.y))
       else if (que === 'the roundabout') condicio = (n) => clau(n.x, n.y) === ROTONDA
       else if (que) condicio = (n) => llocsALaCantonada(n, rumb).some((l) => `the ${l.nom}` === que)
-      if (!avanca(condicio) || !giraA(cap)) return null
+      if (!avanca(condicio) || !giraA(cap)) return {}
       continue
     }
     if ((m = f.match(/^Take the (first|second) turning on the (left|right)\.$/))) {
@@ -281,30 +292,30 @@ export function seguirIndicacions(indicacions) {
         const s = seguent(n, girar(rumb, cap))
         return existeix(s.x, s.y) && --falten === 0
       }
-      if (!avanca(condicio) || !giraA(cap)) return null
+      if (!avanca(condicio) || !giraA(cap)) return {}
       continue
     }
     // Final: "The X is on your left." / "It's on your left." (+ "It's next to…")
     if ((m = f.match(/^(?:The (.+) is|It's) on your (left|right)\.$/))) {
       if (!alNode) avanca(() => true)
       const n = seguent(node, rumb)
-      if (!existeix(n.x, n.y)) return null
+      if (!existeix(n.x, n.y)) return {}
       const tram = tramEntre(node, n)
       recorregut.push(tram)
       const candidats = LLOCS.filter((l) => l.tram === tram && costatRelatiu(l, rumb) === m[2])
-      const resta = frases.slice(frases.indexOf(f) + 1).join(' ')
+      const resta = frases.slice(i + 1).join(' ')
       const encaixa = (l) => {
         if (m[1] && l.nom !== m[1]) return false
         if (!resta) return true
         return desambiguacio(l) === resta
       }
       const trobats = candidats.filter(encaixa)
-      return trobats.length === 1 ? { lloc: trobats[0], recorregut } : null
+      return trobats.length === 1 ? { final: { lloc: trobats[0], recorregut } } : {}
     }
-    if (/^It's (on the corner of|between|next to) /.test(f)) continue
-    return null
+    // ("It's next to…" solo después de la frase final)
+    return {}
   }
-  return null
+  return { estat: { node, rumb, alNode, recorregut } }
 }
 
 // ---- Generadores ----
@@ -436,6 +447,93 @@ export function generarDirOnEs() {
   const propers = LLOCS.filter((l) => l.tram === rel.a.tram && !rel.b.includes(l))
   const altres = otrosLlocs(rel.a, 4, propers).filter((n) => !rel.b.some((b) => b.nom === n)).slice(0, 2)
   return ex(`Look at the map. What is ${rel.prep} ${objecte(rel)}?`, rel.a.nom, mezclar([rel.a.nom, ...altres]))
+}
+
+// ---- Construir la ruta (fase B) ----
+
+export const FRASE_INICI = `Go straight on along ${CARRERS_V[INICI.x]}.`
+export const MAX_FRASES_RUTA = 12
+
+// Dónde te dejan unas frases a medio camino: { recorregut, cap } (cap = el
+// cruce donde estás y hacia dónde vas, para dibujar la flecha) o null.
+export function estatRuta(frases) {
+  const { estat } = interpretar(frases)
+  if (!estat) return null
+  const { node, rumb, alNode, recorregut } = estat
+  return { recorregut, cap: alNode ? { ...node, rumb } : null }
+}
+
+// Los botones que salen en el cruce al que llegas: seguir recto (cruzando la
+// calle o en el semáforo / la rotonda), girar a un lado o al otro (si no te
+// sales del mapa) y, si ya vas por una calle, acabar: "The X is on your left".
+export function passosPossibles(frases, desti) {
+  const { estat } = interpretar(frases)
+  if (!estat) return []
+  const { node, rumb, alNode } = estat
+  const final = alNode ? ['left', 'right'].map((c) => `The ${desti} is on your ${c}.`) : []
+  if (frases.length >= MAX_FRASES_RUTA) return final
+  const cruce = alNode ? seguent(node, rumb) : node
+  const k = clau(cruce.x, cruce.y)
+  const especial = SEMAFORS.includes(k) ? 'the traffic lights' : k === ROTONDA ? 'the roundabout' : null
+  const passos = []
+  const recte = seguent(cruce, rumb)
+  if (existeix(recte.x, recte.y)) passos.push(especial ? `Go straight on at ${especial}.` : `Go across ${carrerCreuat(cruce, rumb)}.`)
+  for (const c of ['left', 'right']) {
+    const nou = girar(rumb, c)
+    const s = seguent(cruce, nou)
+    if (existeix(s.x, s.y)) passos.push(especial ? `Turn ${c} at ${especial}.` : `Turn ${c} into ${carrerPerOnVas(cruce, nou)}.`)
+  }
+  return [...passos, ...final]
+}
+
+// La ruta del alumno, con la frase que sitúa el lugar ("It's next to…") si
+// hace falta: para enseñarla entera al acertar.
+export function rutaAmbDesambiguacio(indicacions, nom) {
+  const extra = desambiguacio(LLOCS.find((l) => l.nom === nom))
+  return extra ? `${indicacions} ${extra}` : indicacions
+}
+
+// "Describe the route from START to the swimming pool": vale cualquier ruta que llegue
+export function generarDirConstrueix() {
+  const lloc = triar(DESTINS)
+  const model = text(descriure(rutaFins(lloc)))
+  return {
+    tipo: 'dir-construeix',
+    enunciado: `Describe the route from START to the ${lloc.nom}.`,
+    respuesta: model,
+    ruta: { desti: lloc.nom, model: seguirIndicacions(model).recorregut },
+    puntos: PUNTS_RUTA,
+  }
+}
+
+// La ruta dibujada y sus frases desordenadas → ponerlas en orden
+export function generarDirOrdena() {
+  for (;;) {
+    const lloc = triar(DESTINS)
+    const frases = descriure(rutaFins(lloc)).map((f) => f.text)
+    const bona = frases.join(' ')
+    const seguida = seguirIndicacions(bona)
+    if (seguida?.lloc !== lloc || frases.length < 3) continue
+    const ruta = { desti: lloc.nom, model: seguida.recorregut }
+    // Desordenadas de verdad: que el orden de salida no sea ya uno bueno
+    let barrejades = mezclar(frases)
+    while (rutaCorrecta({ tipo: 'dir-ordena', ruta }, barrejades.join(' '))) barrejades = mezclar(frases)
+    return {
+      tipo: 'dir-ordena',
+      enunciado: `Put the directions in order: from START to the ${lloc.nom}.`,
+      respuesta: bona,
+      frases: barrejades,
+      ruta,
+      puntos: PUNTS_RUTA,
+    }
+  }
+}
+
+// Construir: llega al destino. Ordenar: además, por el mismo camino.
+export function rutaCorrecta(ejercicio, indicacions) {
+  const r = seguirIndicacions(indicacions)
+  if (r?.lloc.nom !== ejercicio.ruta.desti) return false
+  return ejercicio.tipo !== 'dir-ordena' || r.recorregut.join() === ejercicio.ruta.model.join()
 }
 
 export { NOMS }

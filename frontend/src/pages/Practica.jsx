@@ -28,6 +28,7 @@ import Figura from '../components/Figura.jsx'
 import FraccioDibuix from '../components/FraccioDibuix.jsx'
 import TextFraccions from '../components/TextFraccions.jsx'
 import EntradaFraccio from '../components/EntradaFraccio.jsx'
+import ConstruirRuta from '../components/ConstruirRuta.jsx'
 import TaulaProporcio from '../components/TaulaProporcio.jsx'
 import MapaCiutat from '../components/MapaCiutat.jsx'
 import { TIPOS_RESPOSTA_FRACCIO } from '../logic/fraccions.js'
@@ -114,6 +115,9 @@ const TIPOS_OPCION_MULTIPLE = [
   'dir-completa',
   'dir-on-es',
 ]
+// Routes and directions: la ruta se construye con botones (ConstruirRuta) y no
+// se pasa sola a la siguiente: el alumno lee la ruta buena y pulsa "Següent".
+const TIPOS_RUTA = ['dir-construeix', 'dir-ordena']
 const TIPOS_ESCRITOS = ['vocabulario-escrito', 'there-be', 'dir-completa-escrit']
 const TIPOS_ENUNCIADO_TEXTO = [
   'vocabulario',
@@ -401,6 +405,7 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
   const [fallos, setFallos] = useState(0)
   const [blocs, setBlocs] = useState(estadoInicial)
   const [avisBloc, setAvisBloc] = useState(null) // { text, record }
+  const [numEjercicio, setNumEjercicio] = useState(0)
   const inputRef = useRef(null)
 
   // Al completar un bloque: aviso breve (y, con àlies, se guarda).
@@ -488,12 +493,15 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
       }
     }
 
-    setTimeout(() => {
-      setEjercicio(generarEjercicioParaPerfil({ operaciones, nivel, params: modo.params }, banco))
-      setRespuesta('')
-      setFeedback(null)
-      setCelebracion(null)
-    }, 900)
+    if (!TIPOS_RUTA.includes(ejercicio.tipo)) setTimeout(seguentEjercicio, 900)
+  }
+
+  function seguentEjercicio() {
+    setEjercicio(generarEjercicioParaPerfil({ operaciones, nivel, params: modo.params }, banco))
+    setNumEjercicio((n) => n + 1)
+    setRespuesta('')
+    setFeedback(null)
+    setCelebracion(null)
   }
 
   function comprobar(evento) {
@@ -575,6 +583,7 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
   const esEscrito = TIPOS_ESCRITOS.includes(ejercicio.tipo)
   const esEnunciadoTexto = TIPOS_ENUNCIADO_TEXTO.includes(ejercicio.tipo)
   const sinEnunciado = TIPOS_SIN_ENUNCIADO.includes(ultimoIntento?.tipo)
+  const esRuta = TIPOS_RUTA.includes(ejercicio.tipo)
 
   return (
     <div className="practica">
@@ -605,7 +614,9 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
 
         {ultimoIntento && (
           <p className={`anterior ${ultimoIntento.esCorrecta ? 'correcto' : 'incorrecto'}`}>
-            {ultimoIntento.esCorrecta
+            {TIPOS_RUTA.includes(ultimoIntento.tipo)
+              ? T.anteriorRuta(ultimoIntento.esCorrecta)
+              : ultimoIntento.esCorrecta
               ? sinEnunciado
                 ? T.anteriorCorrecte
                 : T.anteriorOk(
@@ -625,7 +636,7 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
         )}
       </aside>
 
-      <section className={`zona-exercici${ejercicio.mapa ? ' amb-mapa' : ''}`}>
+      <section className={`zona-exercici${ejercicio.mapa || esRuta ? ' amb-mapa' : ''}`}>
         {esHora && <Reloj hora={ejercicio.hora} minuto={ejercicio.minuto} />}
         {esMediImagen && ejercicio.diagrama === 'volcan' && (
           <>
@@ -648,7 +659,9 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
           <p className="instruccion">{ejercicio.instruccion ?? T.escriuParaula(ejercicio.direccion)}</p>
         )}
 
-        {esOpcionMultiple ? (
+        {esRuta ? (
+          <ConstruirRuta key={numEjercicio} ejercicio={ejercicio} feedback={feedback} onRespon={procesarRespuesta} onSeguent={seguentEjercicio} />
+        ) : esOpcionMultiple ? (
           <div className={`opciones${ejercicio.opciones.some((o) => o.length > 40) ? ' opciones-llargues' : ''}`}>
             {ejercicio.opciones.map((opcion) => (
               <button key={opcion} onClick={() => procesarRespuesta(opcion)} disabled={feedback !== null}>
@@ -715,8 +728,8 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
               {celebracion}
             </p>
           )}
-          {feedback === 'correcto' && <p className="feedback correcto">{T.correcte}</p>}
-          {feedback === 'incorrecto' && <p className="feedback incorrecto">{T.gairebe(mostrar(ejercicio.respuesta))}</p>}
+          {feedback === 'correcto' && !esRuta && <p className="feedback correcto">{T.correcte}</p>}
+          {feedback === 'incorrecto' && !esRuta && <p className="feedback incorrecto">{T.gairebe(mostrar(ejercicio.respuesta))}</p>}
         </div>
       </section>
 
