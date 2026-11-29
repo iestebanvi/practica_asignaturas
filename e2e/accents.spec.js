@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { PASSWORD_E2E } from './entorno.js'
-import { analitzar, posicio, diftongsIHiats, RAONS, DIGRAFS_ES_SEPAREN, DIGRAFS_NO_ES_SEPAREN } from '../frontend/src/logic/accents.js'
+import { analitzar, posicio, parellesVocals, QUE_FORMEN, REGLES_DIFTONGS, RAONS, DIGRAFS_ES_SEPAREN, DIGRAFS_NO_ES_SEPAREN } from '../frontend/src/logic/accents.js'
 import { PARAULES, DIERESI } from '../frontend/src/logic/accentsParaules.js'
 
 // Accents (Català): un profesor crea la asignatura y el modo (por la API de
@@ -35,9 +35,21 @@ test.describe('Català: accents', () => {
     }
     if (t.includes("Fixa't en el dígraf")) return { tipo: 'digrafs', resposta: a.sillabes.join('-') }
     if (t.startsWith('Quina és la síl·laba tònica')) return { tipo: 'tonica', resposta: a.sillabes[a.tonica] }
+    if (t.includes("Fixa't en les vocals")) return { tipo: 'diftong-hiat', resposta: a.sillabes.join('-') }
     if (t.startsWith('Com se separa')) return { tipo: 'sillabes', resposta: a.sillabes.join('-') }
-    if (t.startsWith('El diftong')) return { tipo: 'diftong-tipus', resposta: diftongsIHiats(a).diftongs[0] }
-    if (t.includes('hi ha…')) return { tipo: 'diftong-hiat', resposta: diftongsIHiats(a).hiats ? 'un hiat' : 'un diftong' }
+    if ((m = t.match(/^El diftong «(.+?)» de «(.+?)»/))) {
+      return { tipo: 'diftong-tipus', resposta: parellesVocals(PER_PARAULA.get(m[2])).find((p) => p.vocals === m[1] && p.classe).classe }
+    }
+    if ((m = t.match(/les vocals «(.+?)» formen…$/))) {
+      const tipus = parellesVocals(a).filter((p) => p.vocals === m[1]).map((p) => QUE_FORMEN[p.tipus])
+      return { tipo: 'diftong-hiat', resposta: opcions.find((o) => tipus.includes(o)) }
+    }
+    const regla = REGLES_DIFTONGS.find(([e]) => e === t)
+    if (regla) return { tipo: 'diftong-hiat', resposta: regla[1] }
+    if ((m = t.match(/^Quina d'aquestes paraules té (un hiat|un diftong)\?$/))) {
+      const tipus = m[1] === 'un hiat' ? 'hiat' : 'diftong'
+      return { tipo: 'diftong-hiat', resposta: opcions.find((o) => parellesVocals(PER_PARAULA.get(o)).every((p) => p.tipus === tipus)) }
+    }
     if (t.endsWith('és…')) return { tipo: 'classifica', resposta: posicio(a) }
     if (t.startsWith('Quin accent porta?')) {
       const buit = t.split(' ').at(-1)

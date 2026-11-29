@@ -71,7 +71,7 @@ export const NOMBRES_TIPOS = {
   'cat-tonica': 'Accents: síl·laba tònica',
   'cat-classifica': 'Accents: aguda, plana o esdrúixola',
   'cat-sillabes': 'Accents: separar en síl·labes',
-  'cat-diftong-hiat': 'Accents: diftong o hiat',
+  'cat-diftong-hiat': 'Accents: diftongs i hiats (regles i excepcions)',
   'cat-diftong-tipus': 'Accents: diftong creixent o decreixent',
   'cat-escriptura': 'Accents: com s’escriu?',
   'cat-obert-tancat': 'Accents: obert o tancat (è/é, ò/ó)',

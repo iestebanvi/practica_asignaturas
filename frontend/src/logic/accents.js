@@ -56,27 +56,55 @@ export function portaAccent(a) {
   return p === 'aguda' ? acabaEnTerminacio(a) : !acabaEnTerminacio(a)
 }
 
-// Diptongos e hiatos. Diptongo: dos vocales en la misma sílaba (sin la u
-// muda); creciente si es gu/qu + vocal (qua, güe), decreciente si la segunda
-// es una i/u (ai, eu, oi). Hiato: dos vocales seguidas en sílabas distintas.
-export function diftongsIHiats({ sillabes: originals }) {
-  // La i del dígrafo ix no suena (això, coixí): fuera.
-  const sillabes = originals.map((s, i) => {
-    const seguent = originals[i + 1] ?? ''
-    let net = s.replace(/([aeiouàèéíòóú])ix/g, '$1x')
-    if (/[aeiouàèéíòóú]i$/.test(net) && seguent.startsWith('x')) net = net.slice(0, -1)
-    if (net.startsWith('ix') && i > 0 && VOCAL.test(originals[i - 1].at(-1))) net = net.slice(1)
-    return net
-  })
-  const diftongs = []
-  let hiats = 0
+// Diptongos e hiatos, como en el dossier (pág. 12–15). Cada pareja de vocales
+// seguidas de la palabra es:
+//   - diptongo (las dos en la misma sílaba): decreciente si la segunda es una
+//     i/u (ai-re, cui-na, duu); creciente solo en 3 casos: gu/qu + vocal (qua-tre,
+//     pin-güí), tres vocales con la i/u en medio (no-ies, mo-uen) y a principio de
+//     palabra (io-gurt, ia-ia);
+//   - hiato (en sílabas distintas): pa-e-lla, ve-ï-na, Nú-ri-a;
+//   - "muda": la u de gue/gui/que/qui no suena (guitarra, quilo).
+// La i del dígrafo ix no suena (caixa, això): esa pareja no cuenta.
+const FEBLES = 'iu'
+export function parellesVocals({ sillabes }) {
+  const parelles = []
   sillabes.forEach((s, i) => {
-    const net = senseUMuda(s)
-    if (/[gq][uü][aeiouàèéíòóú]/.test(net)) diftongs.push('creixent')
-    else if (/[aeiouàèéíòóú][iu]/.test(net)) diftongs.push('decreixent')
-    if (i > 0 && VOCAL.test(sillabes[i - 1].at(-1)) && VOCAL.test(s[0])) hiats++
+    const anterior = sillabes[i - 1]
+    // Entre dos sílabas
+    if (anterior && VOCAL.test(anterior.at(-1)) && VOCAL.test(s[0])) {
+      const iDeIx = s.startsWith('ix')
+      const tresVocals = FEBLES.includes(s[0]) && VOCAL.test(s[1] ?? '')
+      if (!iDeIx && !tresVocals) parelles.push({ vocals: anterior.at(-1) + s[0], tipus: 'hiat' })
+    }
+    // Dentro de la sílaba
+    for (let j = 0; j < s.length - 1; j++) {
+      const [c1, c2] = [s[j], s[j + 1]]
+      if (!VOCAL.test(c1) || !VOCAL.test(c2)) continue
+      const vocals = c1 + c2
+      const despresGQ = j > 0 && /[gq]/.test(s[j - 1])
+      if (c1 === 'u' && despresGQ && /[eiéèí]/.test(c2)) {
+        parelles.push({ vocals, tipus: 'muda' })
+        continue
+      }
+      const iDeIx = c2 === 'i' && (s[j + 2] === 'x' || (j + 2 === s.length && sillabes[i + 1]?.startsWith('x')))
+      if (iDeIx) continue
+      const alPrincipi = j === 0 && (i === 0 || VOCAL.test(anterior.at(-1)))
+      let classe = null
+      if ('uü'.includes(c1) && despresGQ) classe = 'creixent'
+      else if (FEBLES.includes(c1) && alPrincipi) classe = 'creixent'
+      else if (FEBLES.includes(c2)) classe = 'decreixent'
+      if (classe) parelles.push({ vocals, tipus: 'diftong', classe })
+    }
   })
-  return { diftongs, hiats }
+  return parelles
+}
+
+export function diftongsIHiats(a) {
+  const parelles = parellesVocals(a)
+  return {
+    diftongs: parelles.filter((p) => p.tipus === 'diftong').map((p) => p.classe),
+    hiats: parelles.filter((p) => p.tipus === 'hiat').length,
+  }
 }
 
 // Vocal que forma el núcleo de una sílaba (donde iría el acento): la primera
@@ -240,31 +268,84 @@ export function generarCatDigrafs() {
   return ex(`Quin d'aquests dígrafs ${separa ? 'es separa' : 'no es separa'}?`, intrus, mezclar([intrus, ...altres]))
 }
 
-// "A «teatre» hi ha…" → un diftong / un hiat (palabras con uno solo de los dos)
-export function generarCatDiftongHiat() {
-  const candidates = POLISSIL_LABES.filter((a) => {
-    const { diftongs, hiats } = diftongsIHiats(a)
-    return diftongs.length + hiats === 1
-  })
-  const a = triar(candidates)
-  const { hiats } = diftongsIHiats(a)
-  return {
-    tipo: 'cat-diftong-hiat',
-    enunciado: `A «${a.paraula}» hi ha…`,
-    respuesta: hiats ? 'un hiat' : 'un diftong',
-    opciones: ['un diftong', 'un hiat'],
-    puntos: PUNTS,
+// ---- Diftongs i hiats ----
+// Cuatro variantes, centradas en las reglas y las excepciones del dossier:
+// las vocales señaladas, separar fijándose solo en ellas, la regla y el intruso.
+export const QUE_FORMEN = { diftong: 'un diftong', hiat: 'un hiat', muda: 'res: la u no sona' }
+export const REGLES_DIFTONGS = [
+  ['Dues vocals fortes (a, e, o) juntes formen…', 'un hiat', ['un diftong', 'un hiat']],
+  ['En un diftong, les dues vocals van…', 'a la mateixa síl·laba', ['a la mateixa síl·laba', 'en síl·labes diferents']],
+  ['En un hiat, les dues vocals van…', 'en síl·labes diferents', ['a la mateixa síl·laba', 'en síl·labes diferents']],
+  ['La ï amb dièresi (veïna, raïm) indica que hi ha…', 'un hiat', ['un diftong', 'un hiat']],
+  ['En un diftong decreixent (ai-re, tau-la), al davant hi va…', 'la vocal forta', ['la vocal forta', 'la vocal feble']],
+  ['En «guitarra» i «quilo», la u…', 'no sona', ['no sona', 'forma diftong amb la i']],
+  [
+    'Els diftongs creixents només es formen…',
+    'amb gu/qu, amb tres vocals o a principi de paraula',
+    ['amb gu/qu, amb tres vocals o a principi de paraula', 'sempre que hi ha una i o una u', 'només amb la i'],
+  ],
+]
+
+const AMB_PARELLES = ANALISI.map((a) => ({ a, parelles: parellesVocals(a) })).filter((x) => x.parelles.length)
+// Palabras con un solo tipo de pareja (para "quina té hiat?")
+const NOMES = (tipus) => AMB_PARELLES.filter(({ parelles }) => parelles.every((p) => p.tipus === tipus)).map(({ a }) => a)
+
+// "Com se separa «poeta»? Fixa't en «oe»." → po-e-ta / poe-ta · cui-na / cu-i-na
+function separacioVocals(a, parella) {
+  const correcta = a.sillabes.join('-')
+  const s = a.sillabes
+  if (parella.tipus === 'hiat') {
+    // Juntas (mal): las dos sílabas del hiato en una
+    for (let i = 1; i < s.length; i++) {
+      if (s[i - 1].at(-1) + s[i][0] === parella.vocals) return { correcta, erronia: [...s.slice(0, i - 1), s[i - 1] + s[i], ...s.slice(i + 1)].join('-') }
+    }
+  } else if (parella.tipus === 'diftong') {
+    // Separadas (mal): el diptongo partido
+    for (let i = 0; i < s.length; i++) {
+      const j = s[i].indexOf(parella.vocals)
+      if (j >= 0) return { correcta, erronia: [...s.slice(0, i), s[i].slice(0, j + 1), s[i].slice(j + 1), ...s.slice(i + 1)].join('-') }
+    }
   }
+  return null
 }
 
-// "El diftong de «quadre» és…" → creixent / decreixent
+export function generarCatDiftongHiat() {
+  const ex = (enunciado, respuesta, opciones) => ({ tipo: 'cat-diftong-hiat', enunciado, respuesta, opciones, puntos: PUNTS })
+  const variant = randomInt(0, 3)
+  if (variant === 0) {
+    // Primero el tipo de respuesta (así las tres salen igual), luego la palabra
+    const tipus = triar(Object.keys(QUE_FORMEN))
+    const { a, parelles } = triar(AMB_PARELLES.filter((x) => x.parelles.some((p) => p.tipus === tipus)))
+    const p = triar(parelles.filter((x) => x.tipus === tipus))
+    return ex(`A «${a.paraula}», les vocals «${p.vocals}» formen…`, QUE_FORMEN[tipus], Object.values(QUE_FORMEN))
+  }
+  if (variant === 1) {
+    const { a, parelles } = triar(AMB_PARELLES.filter((x) => x.parelles.some((p) => p.tipus !== 'muda')))
+    const p = triar(parelles.filter((x) => x.tipus !== 'muda'))
+    const { correcta, erronia } = separacioVocals(a, p)
+    return ex(`Com se separa «${a.paraula}»? Fixa't en les vocals «${p.vocals}».`, correcta, mezclar([correcta, erronia]))
+  }
+  if (variant === 2) {
+    const [enunciado, respuesta, opciones] = triar(REGLES_DIFTONGS)
+    return ex(enunciado, respuesta, [...opciones])
+  }
+  const hiat = Math.random() < 0.5
+  const [un, dos] = hiat ? [NOMES('hiat'), NOMES('diftong')] : [NOMES('diftong'), NOMES('hiat')]
+  const intrus = triar(un).paraula
+  const altres = mezclar(dos).slice(0, 2).map((a) => a.paraula)
+  return ex(`Quina d'aquestes paraules té ${hiat ? 'un hiat' : 'un diftong'}?`, intrus, mezclar([intrus, ...altres]))
+}
+
+// "El diftong «io» de «iogurt» és…" → creixent / decreixent (los tres casos de
+// creciente: gu/qu, tres vocales y principio de palabra)
 export function generarCatDiftongTipus() {
-  const candidates = ANALISI.filter((a) => diftongsIHiats(a).diftongs.length === 1)
-  const a = triar(candidates)
+  const classe = Math.random() < 0.5 ? 'creixent' : 'decreixent'
+  const { a, parelles } = triar(AMB_PARELLES.filter((x) => x.parelles.some((p) => p.classe === classe)))
+  const p = triar(parelles.filter((x) => x.classe === classe))
   return {
     tipo: 'cat-diftong-tipus',
-    enunciado: `El diftong de «${a.paraula}» és…`,
-    respuesta: diftongsIHiats(a).diftongs[0],
+    enunciado: `El diftong «${p.vocals}» de «${a.paraula}» és…`,
+    respuesta: classe,
     opciones: ['creixent', 'decreixent'],
     puntos: PUNTS,
   }

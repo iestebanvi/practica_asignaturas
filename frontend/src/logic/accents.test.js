@@ -16,6 +16,9 @@ import {
   generarCatDieresi,
   generarCatDigrafs,
   digrafsDe,
+  parellesVocals,
+  QUE_FORMEN,
+  REGLES_DIFTONGS,
   DIGRAFS_ES_SEPAREN,
   DIGRAFS_NO_ES_SEPAREN,
 } from './accents.js'
@@ -80,6 +83,18 @@ describe('análisis', () => {
     expect(dh('*es-quí')).toEqual({ diftongs: [], hiats: 0 }) // la u de qui no suena
   })
 
+  it('diptongos crecientes: los tres casos del dossier', () => {
+    const p = (x) => parellesVocals(analitzar(x)).map((q) => [q.vocals, q.tipus, q.classe ?? null])
+    expect(p('*qua-tre')).toEqual([['ua', 'diftong', 'creixent']])
+    expect(p('*no-ies')).toEqual([['ie', 'diftong', 'creixent']]) // tres vocals: no és hiat
+    expect(p('*mo-uen')).toEqual([['ue', 'diftong', 'creixent']])
+    expect(p('io-*gurt')).toEqual([['io', 'diftong', 'creixent']]) // a principi de paraula
+    expect(p('hau-*ri-a')).toEqual([['au', 'diftong', 'decreixent'], ['ia', 'hiat', null]])
+    expect(p('gui-*tar-ra')).toEqual([['ui', 'muda', null]])
+    expect(p('*cai-xa')).toEqual([])
+    expect(p('ve-*ï-na')).toEqual([['eï', 'hiat', null]])
+  })
+
   it('agudas acabadas en diptongo decreciente: sin acento', () => {
     for (const p of ['a-*vui', 're-*mei', 'di-*jous', 'es-*tiu']) expect(portaAccent(analitzar(p))).toBe(false)
   })
@@ -115,11 +130,51 @@ describe('generadores', () => {
     if (carretera) expect(carretera.opciones).toContain('ca-rre-te-ra')
   })
 
-  it('diftong o hiat, creixent o decreixent', () => {
-    const r = new Set(repetir(generarCatDiftongHiat).map((ej) => (opcionsBones(ej), ej.respuesta)))
-    expect(r).toEqual(new Set(['un diftong', 'un hiat']))
-    const t = new Set(repetir(generarCatDiftongTipus).map((ej) => (opcionsBones(ej), ej.respuesta)))
-    expect(t).toEqual(new Set(['creixent', 'decreixent']))
+  it('diftongs i hiats: las cuatro variantes, siempre bien resueltas', () => {
+    const vistes = new Set()
+    const respostesVocals = new Set()
+    const entrada = (p) => analitzar(PARAULES.find((x) => analitzar(x).paraula === p))
+    for (const ej of repetir(generarCatDiftongHiat)) {
+      opcionsBones(ej)
+      let m
+      if ((m = ej.enunciado.match(/^A «(.+?)», les vocals «(.+?)» formen…$/))) {
+        vistes.add('vocals')
+        const p = parellesVocals(entrada(m[1])).find((x) => x.vocals === m[2] && QUE_FORMEN[x.tipus] === ej.respuesta)
+        expect(p, ej.enunciado).toBeTruthy()
+        respostesVocals.add(ej.respuesta)
+      } else if ((m = ej.enunciado.match(/^Com se separa «(.+?)»\? Fixa't en les vocals «(.+?)»\.$/))) {
+        vistes.add('separa')
+        expect(ej.opciones).toHaveLength(2)
+        expect(ej.respuesta).toBe(entrada(m[1]).sillabes.join('-'))
+      } else if (ej.enunciado.startsWith("Quina d'aquestes paraules")) {
+        vistes.add('intrus')
+        const tipus = ej.enunciado.includes('hiat') ? 'hiat' : 'diftong'
+        for (const o of ej.opciones) {
+          const ps = parellesVocals(entrada(o))
+          expect(ps.every((p) => p.tipus === (o === ej.respuesta ? tipus : tipus === 'hiat' ? 'diftong' : 'hiat')), o).toBe(true)
+        }
+      } else {
+        vistes.add('regla')
+        expect(REGLES_DIFTONGS.find(([e]) => e === ej.enunciado)[1]).toBe(ej.respuesta)
+      }
+    }
+    expect(vistes.size).toBe(4)
+    expect(respostesVocals).toEqual(new Set(Object.values(QUE_FORMEN)))
+  })
+
+  it('creixent o decreixent: salen los tres casos de creixent', () => {
+    const paraules = new Set()
+    for (const ej of repetir(generarCatDiftongTipus)) {
+      opcionsBones(ej)
+      const [, vocals, p] = ej.enunciado.match(/^El diftong «(.+?)» de «(.+?)» és…$/)
+      const entradaP = PARAULES.find((x) => analitzar(x).paraula === p)
+      expect(parellesVocals(analitzar(entradaP)).some((x) => x.vocals === vocals && x.classe === ej.respuesta)).toBe(true)
+      if (ej.respuesta === 'creixent') paraules.add(p)
+    }
+    // gu/qu, tres vocals, a principi de paraula
+    expect([...paraules].some((p) => /[gq][uü]/.test(p))).toBe(true)
+    expect([...paraules].some((p) => ['noies', 'mouen', 'noia', 'iaia'].includes(p))).toBe(true)
+    expect([...paraules].some((p) => ['iogurt', 'ianqui', 'iaia'].includes(p))).toBe(true)
   })
 
   it('com s’escriu: la correcta es de la lista y las otras no', () => {

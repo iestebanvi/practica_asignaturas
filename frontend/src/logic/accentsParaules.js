@@ -34,6 +34,12 @@ export const PARAULES = [
   'im-*mens', 'con-nec-*tar', 'in-no-*cent', '*bas-sa', '*tas-sa',
   // ---- Dígrafs que no es separen (ny, ll, gu, qu) ----
   'ga-*lli-na', 'u-*lle-res', 'ga-*nyo-ta', 'a-*quell', 'pa-*quet', 'for-*mi-gues', '*guer-ra',
+  // ---- Diftongs i hiats (dossier, pàg. 12–15) ----
+  // creixents: tres vocals i a principi de paraula; decreixents; amb gu/qu
+  '*no-ies', '*no-ia', '*mo-uen', 'io-*gurt', '*ian-qui', '*ia-ia', '*ai-re', '*fei-na', 'xiu-*let', '*mou-re', 'tro-*feu', '*rei-na', '*cui-na', 'hau-*ri-a',
+  '*qua-tre', 'pa-*rai-gües', 'a-qüí-fers',
+  // hiats (a, e, o juntes) i la u o la i que no sonen (gui, qui, ix)
+  'po-*e-ta', '*ca-os', 'i-*de-a', '*zo-o', 'cre-*en-ça', 'llo-*a-ble', 'gui-*tar-ra', '*qui-lo', '*cai-xa', 'pei-xa-*ter',
   // ---- Planes amb accent ----
   'fà-cil', 'ú-til', 'lò-gic', 'àl-bum', 'ca-ràc-ter', 'òr-gan', 'mò-bil', 'pòs-ter', 'tò-rax', 'dè-bil', 'àn-gel', 'pèn-dol', 'es-tò-mac',
   'cér-vol', 'créi-xer', 'néi-xer', 'té-mer', 'mà-nec', 'bà-sic', 'ú-nic', 'te-lè-fon', 'plà-tan', 'àn-ec', 'cà-non', 'cò-mic', 'cór-rer',
