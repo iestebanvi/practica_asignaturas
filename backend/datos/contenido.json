@@ -1344,6 +1344,142 @@
               "activo": true
             }
           ]
+        },
+        {
+          "id": "castella",
+          "nombre": "Castellà",
+          "icono": "📘",
+          "color": "#ef5350",
+          "sombra": "#a73a38",
+          "activo": true,
+          "modos": [
+            {
+              "id": "nom-adjectiu",
+              "nombre": "El nombre y el adjetivo",
+              "color": "#ef5350",
+              "sombra": "#a73a38",
+              "operaciones": [
+                "cas-categoria",
+                "cas-nombre-clase",
+                "cas-subraya"
+              ],
+              "banco": null,
+              "bloc": null,
+              "params": {},
+              "nivells": [
+                {
+                  "obert": true,
+                  "params": {},
+                  "operaciones": [
+                    "cas-categoria",
+                    "cas-nombre-clase",
+                    "cas-subraya",
+                    "cas-genero-numero",
+                    "cas-grado",
+                    "cas-forma-adjetivo",
+                    "cas-intensivo"
+                  ]
+                },
+                {
+                  "obert": false,
+                  "params": {},
+                  "operaciones": [
+                    "cas-categoria",
+                    "cas-nombre-clase",
+                    "cas-subraya",
+                    "cas-genero-numero",
+                    "cas-grado",
+                    "cas-forma-adjetivo",
+                    "cas-intensivo",
+                    "cas-forma-adjetivo-escrit",
+                    "cas-intensivo-escrit"
+                  ]
+                }
+              ],
+              "activo": true
+            },
+            {
+              "id": "determinants",
+              "nombre": "Los determinantes",
+              "color": "#ab47bc",
+              "sombra": "#783284",
+              "operaciones": [
+                "cas-det-tipo",
+                "cas-det-significat"
+              ],
+              "banco": null,
+              "bloc": null,
+              "params": {},
+              "nivells": [
+                {
+                  "obert": true,
+                  "params": {},
+                  "operaciones": [
+                    "cas-det-tipo",
+                    "cas-det-significat",
+                    "cas-det-completa",
+                    "cas-det-tabla",
+                    "cas-det-intrus"
+                  ]
+                },
+                {
+                  "obert": false,
+                  "params": {},
+                  "operaciones": [
+                    "cas-det-tipo",
+                    "cas-det-significat",
+                    "cas-det-completa",
+                    "cas-det-tabla",
+                    "cas-det-intrus",
+                    "cas-det-tabla-escrit"
+                  ]
+                }
+              ],
+              "activo": true
+            },
+            {
+              "id": "sintagma-nominal",
+              "nombre": "El sintagma nominal",
+              "color": "#26a69a",
+              "sombra": "#1b746c",
+              "operaciones": [
+                "cas-sn-nucleo",
+                "cas-sn-nucli-tipus",
+                "cas-sn-complement"
+              ],
+              "banco": null,
+              "bloc": null,
+              "params": {},
+              "nivells": [
+                {
+                  "obert": true,
+                  "params": {},
+                  "operaciones": [
+                    "cas-sn-nucleo",
+                    "cas-sn-nucli-tipus",
+                    "cas-sn-complement",
+                    "cas-sn-part",
+                    "cas-sn-refereix",
+                    "cas-sn-canvia"
+                  ]
+                },
+                {
+                  "obert": false,
+                  "params": {},
+                  "operaciones": [
+                    "cas-sn-nucleo",
+                    "cas-sn-nucli-tipus",
+                    "cas-sn-complement",
+                    "cas-sn-part",
+                    "cas-sn-refereix",
+                    "cas-sn-canvia",
+                    "cas-sn-canvia-escrit"
+                  ]
+                }
+              ],
+              "activo": true
+            }
+          ]
         }
       ]
     }
