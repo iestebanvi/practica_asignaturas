@@ -480,8 +480,9 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
     }
     setAvisBloc({ text: base, record: false })
     try {
-      const { nouRecord, millor } = await entorno.guardarBloc(bloc)
-      setAvisBloc({ text: `${base} · ${nouRecord ? T.nouRecord : T.elTeuRecord(millor)}`, record: nouRecord })
+      const { nouRecord, compta, millor } = await entorno.guardarBloc(bloc)
+      const text = `${base} · ${nouRecord ? T.nouRecord : T.elTeuRecord(millor)}`
+      setAvisBloc({ text: compta === false ? `${text} · ${T.blocNoCompta}` : text, record: nouRecord })
     } catch {
       setAvisBloc({ text: `${base} ${T.noSHaGuardat}`, record: false })
     }

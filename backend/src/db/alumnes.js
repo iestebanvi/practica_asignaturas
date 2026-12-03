@@ -2,6 +2,7 @@ import { createHash, randomBytes } from 'node:crypto'
 import { pool } from './cliente.js'
 import { normalizarAlies, generarPin, hashPin } from '../validacion/alies.js'
 import { BLOC_PER_DEFECTE } from '../validacion/estructura.js'
+import { BLOC_VALID } from './records.js'
 
 export const DURACION_SESION_ALUMNE_MS = 365 * 24 * 60 * 60 * 1000
 
@@ -121,7 +122,8 @@ export async function modoConBloc(cursoId, asignaturaSlug, modoSlug) {
 
 // Guarda un bloque y dice si es nuevo récord (más puntos que cualquier bloque
 // anterior de ese alumno en ese modo y nivel; el primero siempre lo es).
-// Devuelve también el mejor bloque.
+// Devuelve también si cuenta para el ranking (al menos la mitad de aciertos) y
+// el mejor bloque con los bloques válidos que lleva (blocs).
 export async function guardarBloc(alumneId, modoId, { puntos, aciertos, preguntas, nivell = 1 }) {
   const { rows: antes } = await pool.query(
     'SELECT max(puntos)::int AS max FROM blocs WHERE alumne_id = $1 AND modo_id = $2 AND nivell = $3',
@@ -132,9 +134,11 @@ export async function guardarBloc(alumneId, modoId, { puntos, aciertos, pregunta
     [alumneId, modoId, puntos, aciertos, preguntas, nivell],
   )
   const { rows: millor } = await pool.query(
-    `SELECT puntos, aciertos, preguntas FROM blocs WHERE alumne_id = $1 AND modo_id = $2 AND nivell = $3
+    `SELECT puntos, aciertos, preguntas,
+            (SELECT count(*)::int FROM blocs b WHERE b.alumne_id = $1 AND b.modo_id = $2 AND b.nivell = $3 AND ${BLOC_VALID}) AS blocs
+       FROM blocs WHERE alumne_id = $1 AND modo_id = $2 AND nivell = $3
       ORDER BY puntos DESC, aciertos DESC, creat_en ASC LIMIT 1`,
     [alumneId, modoId, nivell],
   )
-  return { nouRecord: antes[0].max === null || puntos > antes[0].max, millor: millor[0] }
+  return { nouRecord: antes[0].max === null || puntos > antes[0].max, compta: aciertos * 2 >= preguntas, millor: millor[0] }
 }

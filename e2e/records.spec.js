@@ -46,12 +46,12 @@ test.describe('Rècords', () => {
     await aliesAmbBloc(page, 'Primera', 330, 25)
 
     await page.goto('/6-primaria/matematiques')
-    await expect(page.getByRole('link', { name: /Estimacions/ })).toContainText('⭐ 330')
+    await expect(page.getByRole('link', { name: /Estimacions/ })).toContainText('⭐ 330 · 1 bloc')
     // Un modo sin bloques no enseña récord
     await expect(page.getByRole('link', { name: /Successions/ })).not.toContainText('⭐')
 
     await page.goto('/6-primaria/matematiques/estimacions')
-    await expect(page.locator('.record-panell')).toHaveText('El teu rècord: 330 punts · 25/30')
+    await expect(page.locator('.record-panell')).toHaveText('El teu rècord: 330 punts · 25/30 · Blocs fets: 1')
     await page.goto('/6-primaria/matematiques/successions')
     await expect(page.locator('.record-panell')).toHaveText('El teu rècord: encara cap bloc complet.')
   })
@@ -64,12 +64,23 @@ test.describe('Rècords', () => {
   })
 
   test('rècords del curs: ordenados, con medallas y el àlies propio resaltado', async ({ page }) => {
-    await aliesAmbBloc(page, 'Tercera', 100, 8)
+    // Tercera: sus dos bloques válidos (350) superan el mejor bloque de Primera (330); uno con menos de la mitad no cuenta
+    await aliesAmbBloc(page, 'Tercera', 200, 16)
+    for (const [puntos, aciertos] of [[150, 15], [500, 10]]) {
+      const res = await page.request.post('/api/alumnes/blocs', {
+        data: { curs: '6-primaria', assignatura: 'matematiques', mode: 'estimacions', puntos, aciertos, preguntas: 30 },
+      })
+      expect(res.status()).toBe(201)
+    }
     await page.goto('/6-primaria')
     await page.getByRole('link', { name: '🏆 Rècords del curs' }).click()
     await expect(page).toHaveURL(/\/6-primaria\/records$/)
     const mode = page.getByRole('article', { name: 'Estimacions' })
-    await expect(mode.locator('tbody tr')).toHaveText([/🥇\s*Primera\s*330\s*25\/30/, /🥈\s*Segona\s*300\s*22\/30/, /🥉\s*Tercera \(tu\)\s*100\s*8\/30/])
+    await expect(mode.locator('tbody tr')).toHaveText([
+      /🥇\s*Tercera \(tu\)\s*350\s*200 punts · 16\/30\s*2/,
+      /🥈\s*Primera\s*330\s*330 punts · 25\/30\s*1/,
+      /🥉\s*Segona\s*300\s*300 punts · 22\/30\s*1/,
+    ])
     await expect(mode.locator('tr.es-meu')).toContainText('Tercera')
     await expect(page.getByRole('article', { name: 'Problemes de repàs', exact: true })).toContainText('Encara no hi ha rècords')
   })

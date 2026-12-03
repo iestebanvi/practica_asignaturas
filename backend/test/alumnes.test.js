@@ -176,11 +176,14 @@ describe.skipIf(!process.env.DATABASE_URL)('alumnos: /api/alumnes', () => {
     it('el primer bloque es récord; uno peor no; uno mejor sí', async () => {
       const primero = await bloc({ puntos: 240, aciertos: 20, preguntas: 30 })
       expect(primero.status).toBe(201)
-      expect(primero.body).toEqual({ nouRecord: true, millor: { puntos: 240, aciertos: 20, preguntas: 30 } })
+      expect(primero.body).toEqual({ nouRecord: true, compta: true, millor: { puntos: 240, aciertos: 20, preguntas: 30, blocs: 1 } })
       expect((await bloc({ puntos: 200, aciertos: 18, preguntas: 30 })).body).toEqual({
         nouRecord: false,
-        millor: { puntos: 240, aciertos: 20, preguntas: 30 },
+        compta: true,
+        millor: { puntos: 240, aciertos: 20, preguntas: 30, blocs: 2 },
       })
+      // Con menos de la mitad de aciertos se guarda, pero no cuenta para el ranking ni para los blocs fets
+      expect((await bloc({ puntos: 50, aciertos: 14, preguntas: 30 })).body).toMatchObject({ compta: false, millor: { blocs: 2 } })
       expect((await bloc({ puntos: 240, aciertos: 21, preguntas: 30 })).body.nouRecord).toBe(false)
       expect((await bloc({ puntos: 330, aciertos: 26, preguntas: 30 })).body.nouRecord).toBe(true)
     })
@@ -239,40 +242,48 @@ describe.skipIf(!process.env.DATABASE_URL)('alumnos: /api/alumnes', () => {
     const bloc = (cookie, puntos, aciertos) =>
       pedir('POST', '/api/alumnes/blocs', { curs: '6-primaria', assignatura: 'matematiques', mode: 'estimacions', puntos, aciertos, preguntas: 30 }, cookie)
     const nou = async (alies) => (await pedir('POST', '/api/alumnes/crea', { curs: '6-primaria', alies })).cookie
-    let ana, biel, carla
+    let ana, biel, carla, dani
 
     beforeAll(async () => {
       ana = await nou('Ana')
       biel = await nou('Biel')
       carla = await nou('Carla')
+      dani = await nou('Dani')
       await bloc(ana, 300, 20)
-      await bloc(ana, 200, 15) // peor: no cuenta
-      await bloc(biel, 300, 22) // empata en puntos con Ana, pero más aciertos
-      await bloc(carla, 150, 10)
+      await bloc(ana, 200, 15) // justo la mitad de aciertos: cuenta
+      await bloc(biel, 300, 22)
+      await bloc(biel, 200, 16) // misma suma que Ana (500), con el mismo mejor bloque, pero más aciertos
+      await bloc(carla, 400, 25)
+      await bloc(carla, 500, 14) // menos de la mitad de aciertos: no cuenta para el curso
+      for (const p of [100, 90, 80, 70]) await bloc(dani, p, 20) // solo suman los 3 mejores: 270
     })
 
-    it('records: el mejor bloque del alumno identificado, por asignatura/modo; sin àlies, vacío', async () => {
+    it('records: el mejor bloque del alumno identificado, con sus blocs fets y la suma; sin àlies, vacío', async () => {
       const { body } = await pedir('GET', '/api/alumnes/records?curs=6-primaria', null, ana)
-      expect(body.records['matematiques/estimacions']).toEqual({ puntos: 300, aciertos: 20, preguntas: 30 })
+      expect(body.records['matematiques/estimacions']).toEqual({ puntos: 300, aciertos: 20, preguntas: 30, blocs: 2, suma: 500 })
+      // El récord personal es el mejor bloque aunque no cuente; blocs y suma, solo los válidos
+      const deCarla = (await pedir('GET', '/api/alumnes/records?curs=6-primaria', null, carla)).body.records
+      expect(deCarla['matematiques/estimacions']).toEqual({ puntos: 500, aciertos: 14, preguntas: 30, blocs: 1, suma: 400 })
       expect((await pedir('GET', '/api/alumnes/records?curs=6-primaria')).body).toEqual({ records: {} })
     })
 
-    it('records-curs: ordenados por puntos, después aciertos; cada àlies una vez', async () => {
+    it('records-curs: por la suma de los 3 mejores bloques válidos; desempata el mejor bloque y los aciertos', async () => {
       const { status, body } = await pedir('GET', '/api/alumnes/records-curs?curs=6-primaria')
       expect(status).toBe(200)
       expect(body.records['matematiques/estimacions']).toEqual([
-        { posicio: 1, alies: 'Biel', puntos: 300, aciertos: 22, preguntas: 30 },
-        { posicio: 2, alies: 'Ana', puntos: 300, aciertos: 20, preguntas: 30 },
-        { posicio: 3, alies: 'Carla', puntos: 150, aciertos: 10, preguntas: 30 },
+        { posicio: 1, alies: 'Biel', puntos: 500, millor: 300, aciertos: 22, preguntas: 30, blocs: 2 },
+        { posicio: 2, alies: 'Ana', puntos: 500, millor: 300, aciertos: 20, preguntas: 30, blocs: 2 },
+        { posicio: 3, alies: 'Carla', puntos: 400, millor: 400, aciertos: 25, preguntas: 30, blocs: 1 },
+        { posicio: 4, alies: 'Dani', puntos: 270, millor: 100, aciertos: 20, preguntas: 30, blocs: 4 },
       ])
     })
 
     it('máximo 10 por modo', async () => {
-      for (let i = 0; i < 11; i++) await bloc(await nou(`Massiu ${i}`), 400 + i, 25)
+      for (let i = 0; i < 11; i++) await bloc(await nou(`Massiu ${i}`), 500 + i, 25)
       const { body } = await pedir('GET', '/api/alumnes/records-curs?curs=6-primaria')
       const llista = body.records['matematiques/estimacions']
       expect(llista).toHaveLength(10)
-      expect(llista[0]).toMatchObject({ posicio: 1, alies: 'Massiu 10', puntos: 410 })
+      expect(llista[0]).toMatchObject({ posicio: 1, alies: 'Massiu 10', puntos: 510 })
     })
 
     it('un modo inactivo no sale; un àlies borrado tampoco', async () => {
@@ -307,7 +318,7 @@ describe.skipIf(!process.env.DATABASE_URL)('alumnos: /api/alumnes', () => {
       pedir(
         'POST',
         '/api/alumnes/blocs',
-        { curs: '6-primaria', assignatura: 'matematiques', mode: 'successions', puntos, aciertos: 10, preguntas: 30, ...(nivell ? { nivell } : {}) },
+        { curs: '6-primaria', assignatura: 'matematiques', mode: 'successions', puntos, aciertos: 20, preguntas: 30, ...(nivell ? { nivell } : {}) },
         cookie,
       )
     let cookie
@@ -348,12 +359,14 @@ describe.skipIf(!process.env.DATABASE_URL)('alumnos: /api/alumnes', () => {
 
     it('cada nivel tiene su récord: uno de 50 en el nivel 2 es récord aunque en el 1 haya 100', async () => {
       const r = await bloc(cookie, 60, 2)
-      expect(r.body).toEqual({ nouRecord: true, millor: { puntos: 60, aciertos: 10, preguntas: 30 } })
+      expect(r.body).toEqual({ nouRecord: true, compta: true, millor: { puntos: 60, aciertos: 20, preguntas: 30, blocs: 2 } })
       const { body } = await pedir('GET', '/api/alumnes/records?curs=6-primaria', null, cookie)
-      expect(body.records['matematiques/successions']).toEqual({ puntos: 100, aciertos: 10, preguntas: 30 })
-      expect(body.records['matematiques/successions/2']).toEqual({ puntos: 60, aciertos: 10, preguntas: 30 })
+      expect(body.records['matematiques/successions']).toEqual({ puntos: 100, aciertos: 20, preguntas: 30, blocs: 1, suma: 100 })
+      expect(body.records['matematiques/successions/2']).toEqual({ puntos: 60, aciertos: 20, preguntas: 30, blocs: 2, suma: 110 })
       const curs = await pedir('GET', '/api/alumnes/records-curs?curs=6-primaria')
-      expect(curs.body.records['matematiques/successions/2']).toEqual([{ posicio: 1, alies: 'Nivellista', puntos: 60, aciertos: 10, preguntas: 30 }])
+      expect(curs.body.records['matematiques/successions/2']).toEqual([
+        { posicio: 1, alies: 'Nivellista', puntos: 110, millor: 60, aciertos: 20, preguntas: 30, blocs: 2 },
+      ])
     })
   })
 

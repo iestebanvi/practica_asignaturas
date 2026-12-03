@@ -191,6 +191,9 @@ Con B, el modelo añadiría `alumnes (id, curs_id, alies, pin_hash, creat_en)`, 
 - **Récords personales + récords del curso** (los mejores àlies de cada modo), activados por defecto con una casilla por curso para desactivarlos, y moderación de àlies en la consola.
 - Ver el diseño por subfases en el §17.
 
+### Cambiado (2026-12-03)
+- El **ranking del curso** deja de ser el mejor bloque: ahora es la **suma de los 3 mejores bloques** con al menos la mitad de aciertos, y se muestran los **blocs fets**. El récord personal sigue siendo el mejor bloque. Detalle en `plan-puntuacio-constancia.md`.
+
 ## 12. Detalle de la fase 1 (diseño de pantallas) ✅ hecha
 
 Sin BD todavía: los datos siguen en el código, pero ya con la estructura final.

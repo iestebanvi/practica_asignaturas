@@ -11,8 +11,8 @@ import { estiloColor } from '../logic/cursos.js'
 import { nivellsDe } from '../logic/nivells.js'
 import { T } from '../textos.js'
 
-// "🏆 Rècords del curs": para cada asignatura y modo, los 10 mejores àlies
-// (su mejor bloque). El àlies propio se resalta. Cada modo (y cada nivel, si
+// "🏆 Rècords del curs": para cada asignatura y modo, los 10 mejores àlies por
+// la suma de sus 3 mejores bloques válidos (con su mejor bloque y los blocs fets). El àlies propio se resalta. Cada modo (y cada nivel, si
 // tiene más de uno abierto) tiene su tabla y un ancla (#asignatura-modo, o
 // #asignatura-modo-2) para enlazarlo desde el resumen de una partida.
 export default function RecordsCurs() {
@@ -76,8 +76,9 @@ export default function RecordsCurs() {
                                   <tr>
                                     <th>{T.posicio}</th>
                                     <th>{T.alies}</th>
-                                    <th>{T.punts}</th>
-                                    <th>{T.encerts}</th>
+                                    <th>{T.puntsSuma}</th>
+                                    <th>{T.millorBloc}</th>
+                                    <th>{T.blocs}</th>
                                   </tr>
                                 </thead>
                                 <tbody>
@@ -90,9 +91,8 @@ export default function RecordsCurs() {
                                           {r.alies} {meu && T.tu}
                                         </td>
                                         <td>{r.puntos}</td>
-                                        <td>
-                                          {r.aciertos}/{r.preguntas}
-                                        </td>
+                                        <td>{T.blocResultat({ puntos: r.millor, aciertos: r.aciertos, preguntas: r.preguntas })}</td>
+                                        <td>{r.blocs}</td>
                                       </tr>
                                     )
                                   })}
