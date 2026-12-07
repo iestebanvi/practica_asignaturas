@@ -1,7 +1,7 @@
 import { AMPLE, ALT, TERRA, PAISOS } from '../logic/mapaMonGeo.js'
 import { vista } from '../logic/mapaMon.js'
 
-// Mapa del mundo de Reptes (SVG, Natural Earth). Puede llevar puntos (con
+// Mapa del mundo de Medi (Expedient 1492) (SVG, Natural Earth). Puede llevar puntos (con
 // número, o uno solo "destacat" sin número) y una ruta dibujada con flecha.
 // Nunca escribe nombres: adivinarlos es la pregunta.
 export default function MapaMon({ punts = [], ruta = null }) {

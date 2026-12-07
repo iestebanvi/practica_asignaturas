@@ -9,7 +9,7 @@ import { generarGramatica } from './gramatica.js'
 import { generarSucesion } from './sucesiones.js'
 import { generarEstimacion } from './estimaciones.js'
 import { generarMedi } from './medi.js'
-import { generarReptesPregunta } from './reptes.js'
+import { generarMediTest } from './mediTest.js'
 import { generarMapaPunt, generarMapaNumero, generarMapaTaula, generarMapaRuta } from './mapaMon.js'
 import { generarPerimetre, generarArea, generarPerimetreArea, generarCostatQuadrat } from './geometria.js'
 import {
@@ -263,7 +263,7 @@ const TIPOS_RESPUESTA_TEXTO = [
   'gramatica',
   'medi-pregunta',
   'medi-imatge',
-  'reptes-pregunta',
+  'medi-test',
   'mapa-punt',
   'mapa-numero',
   'mapa-taula',
@@ -366,7 +366,7 @@ export const PARAMETRES_ACCEPTATS = {
   'mesura-volum': ['decimals', 'salts'],
   'mesura-comparar': ['decimals', 'salts'],
   'mesura-temps': ['decimals'],
-  'reptes-pregunta': ['temes'],
+  'medi-test': ['temes'],
   'mapa-punt': ['temes'],
   'mapa-numero': ['temes'],
   'mapa-taula': ['temes'],
@@ -424,7 +424,7 @@ const GENERADORES_DESDE_BANCO = {
   'vocabulario-escrito': generarVocabularioEscrito,
   gramatica: generarGramatica,
   'medi-pregunta': generarMedi,
-  'reptes-pregunta': generarReptesPregunta,
+  'medi-test': generarMediTest,
 }
 
 // El árbol de modos llega de la BD (y lo podrá editar un profesor): un tipo
@@ -443,7 +443,7 @@ export function usaBanco(operaciones) {
   return operaciones.some((op) => op in GENERADORES_DESDE_BANCO)
 }
 
-// Reptes: cuando un modo mezcla preguntas y ejercicios de mapa, el mapa sale 1
+// Medi: cuando un modo mezcla preguntas y ejercicios de mapa, el mapa sale 1
 // de cada 4 veces (sea cual sea el número de tipos de mapa marcados), como en
 // el examen: casi todo son preguntas tipo test y hay una actividad de mapa.
 const TIPOS_MAPA_MON = ['mapa-punt', 'mapa-numero', 'mapa-taula', 'mapa-ruta']

@@ -39,7 +39,7 @@ function esTerra({ x, y }) {
 
 const N = 200
 
-describe('Reptes: el mapa del món', () => {
+describe('Medi: el mapa del món', () => {
   it('cada lugar cae dentro del mapa; países, ciudades y continentes en tierra; los océanos en el mar', () => {
     for (const lloc of LLOCS) {
       const p = projectar(lloc.lon, lloc.lat)
@@ -108,7 +108,7 @@ describe('Reptes: el mapa del món', () => {
   })
 
   it('mezclado con preguntas del banco, el mapa sale más o menos 1 de cada 4 veces', () => {
-    const ops = ['reptes-pregunta', 'mapa-numero', 'mapa-taula', 'mapa-ruta']
+    const ops = ['medi-test', 'mapa-numero', 'mapa-taula', 'mapa-ruta']
     let mapes = 0
     for (let i = 0; i < 4000; i++) if (elegirTipoOperacion(ops, [{}]).startsWith('mapa-')) mapes++
     expect(mapes / 4000).toBeGreaterThan(0.2)
@@ -125,7 +125,7 @@ describe('Reptes: el mapa del món', () => {
   })
 })
 
-describe('Reptes: la parte del mapa que se enseña', () => {
+describe('Medi: la parte del mapa que se enseña', () => {
   it('se acerca a los puntos sin cortarlos y mantiene la proporción del mapa', () => {
     for (let i = 0; i < 100; i++) {
       for (const ej of [generarMapaNumero('dificil', {}), generarMapaTaula('dificil', {}), generarMapaPunt('dificil', {}), generarMapaRuta('dificil', {})]) {

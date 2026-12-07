@@ -1,7 +1,7 @@
 import { randomInt, mezclar } from './common.js'
 import { AMPLE, ALT, LON0, LON1, LAT0, LAT1 } from './mapaMonGeo.js'
 
-// Reptes "Expedient 1492": ejercicios sobre un mapa del mundo (como la
+// Medi "Expedient 1492": ejercicios sobre un mapa del mundo (como la
 // actividad de localización del examen). Cuatro formas de preguntar:
 //   - mapa-punt: un punto marcado; ¿qué lugar es? (5 nombres)
 //   - mapa-numero: 5 puntos numerados; ¿qué número es tal lugar?

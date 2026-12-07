@@ -1,7 +1,8 @@
-# Plan: Reptes 6è · "Expedient 1492" (Colom i el descobriment d'Amèrica)
+# Plan: Medi 6è · "Expedient 1492" (Colom i el descobriment d'Amèrica)
 
-> **Estado: vigente** · 2026-12-07. R1–R6 hechas y desplegadas (2026-12-07). Queda la revisión de las preguntas por el usuario (§8).
-> Temario transcrito: `docs/reptes/temari-expedient-1492.md`.
+> **Estado: vigente** · 2026-12-07. R1–R6 hechas y desplegadas (2026-12-07). El mismo día el modo pasó de Reptes a **Medi** (§9). Queda la revisión de las preguntas por el usuario (§8).
+> Los apartados 1–8 se escribieron cuando el tema iba en Reptes: donde dicen Reptes, `reptes-pregunta` o `reptes-expedient-1492-6`, ahora es Medi, `medi-test` y `medi-expedient-1492-6` (§9).
+> Temario transcrito: `docs/medi/temari-expedient-1492.md`.
 
 ## 1. Objetivo
 Preparar el examen de Reptes de 6è sobre la Edat Moderna, los grandes viajes y el descubrimiento de América. El examen será **tipo test con 3 respuestas posibles**, así que la web practicará exactamente eso: preguntas de opción múltiple con 3 opciones, en catalán.
@@ -41,7 +42,7 @@ Criterios para las preguntas:
 - Describir los niveles en **todas** las asignaturas queda apuntado para más adelante en `docs/pendiente.md` §4.
 
 ### Examen de ejemplo (recibido el 2026-12-07)
-Transcrito en `docs/reptes/examen-exemple-america.md`. Lo que cambia respecto a lo previsto:
+Transcrito en `docs/medi/examen-exemple-america.md`. Lo que cambia respecto a lo previsto:
 - Tiene **5 opciones (A–E)**, no 3.
 - Distractores mezclados: unos **muy cercanos** (fechas con las cifras cambiadas, otro conquistador, otro imperio) y otros **absurdos o anacrónicos** (petróleo, GPS, turismo).
 - Alguna pregunta en **negativo** ("Quins productes **no** eren…") y el mismo dato preguntado de varias maneras.
@@ -73,9 +74,9 @@ Hoy un nivel solo cambia los **tipos de ejercicio y la dificultad** (`operacione
    - **Niveles**: nivel 1 → a) con lugares de la Ruta de la Seda y Marco Polo; nivel 2 → a) y b) con lugares de Colom, Vasco da Gama, Mèxic y Perú; nivel 3 → b), c) y d) con todo, mezclado con las preguntas del banco.
 
 ## 6. Fases
-- **R1** (hecha): transcribir el temario → `docs/reptes/temari-expedient-1492.md`.
-- **R2** (hecha, pendiente de revisión del usuario): 105 preguntas en `docs/reptes/preguntes-expedient-1492.csv` (columna `tema` 1–8 = bloques A–H del §3). Antes:
-  redactar las ~80 preguntas en `docs/reptes/preguntes-expedient-1492.csv` (formato de importación `;`, con su tema A–G) para revisarlas antes de cargarlas. Ajustar al examen de ejemplo cuando llegue.
+- **R1** (hecha): transcribir el temario → `docs/medi/temari-expedient-1492.md`.
+- **R2** (hecha, pendiente de revisión del usuario): 105 preguntas en `docs/medi/preguntes-expedient-1492.csv` (columna `tema` 1–8 = bloques A–H del §3). Antes:
+  redactar las ~80 preguntas en `docs/medi/preguntes-expedient-1492.csv` (formato de importación `;`, con su tema A–G) para revisarlas antes de cargarlas. Ajustar al examen de ejemplo cuando llegue.
 - **R3** (hecha): descripción de los niveles (§5.1), con tests.
 - **R4** (hecha): tema de la pregunta y filtro por nivel (§5.2), con tests.
 - **R4b** (hecha): mapa del mundo: lista de lugares, dibujo SVG, tipos a)–d) y tests (§5.3).
@@ -125,3 +126,15 @@ Hoy un nivel solo cambia los **tipos de ejercicio y la dificultad** (`operacione
 - En el móvil, con puntos repartidos por todo el mundo, los números del mapa quedan pequeños (el mapa se acerca a la zona de la pregunta cuando puede).
 - **Despliegue (R6), hecho el 2026-12-07** (migración 008, commit 6a745f0, seed: 1 asignatura, 1 modo, 1 banco, 105 preguntas; `make test-e2e-prod` en verde), en este orden porque dev y prod comparten la BD: `make migrate` (columnas nuevas, compatibles con el código desplegado) → push a `main` → `make seed` (crea la asignatura, el modo y el banco; no toca lo existente) → `make test-e2e-prod`.
 
+
+## 9. "Expedient 1492" pasa de Reptes a Medi (hecho, 2026-12-07)
+El tema es de **Medi**, no de Reptes (corrección del usuario, 2026-12-07; sustituye la decisión 1 de §4).
+
+**Confirmadas (2026-12-07)**
+- Mover el modo (no borrarlo y crearlo): conserva niveles, descripciones, banco, los **bloques jugados y sus récords** (cuelgan de `modo_id`) y "Per repassar". URL nueva: `/6-primaria/medi/expedient-1492`.
+- Reptes, vacía, se **desactiva** (no se borra), por si algún día hay reptes de verdad.
+- **Nombres internos también cambian**: tipo `reptes-pregunta` → `medi-test`; `logic/reptes.js` → `logic/mediTest.js` (`generarMediTest`); banco `reptes-expedient-1492-6` → `medi-expedient-1492-6` ("Medi: Expedient 1492 (6è)"); textos de la consola "Reptes, mapa…" → "Medi, mapa…"; `e2e/reptes.spec.js` → `e2e/expedient-1492.spec.js`; `docs/reptes/` → `docs/medi/`; este plan → `plan-medi-expedient-1492.md`. Los tipos de mapa (`mapa-*`) no llevaban "reptes" y no cambian.
+
+**Cómo se hizo**
+- Script de una vez `backend/scripts/expedient-1492-a-medi.js` (una transacción; sin `--aplica` hace ROLLBACK): mueve el modo a Medi (al final), cambia el tipo en `operaciones`, `params` y `nivells`, renombra el banco y los fallos de "Per repassar" (`fallos_alumnes.tipo`; si un alumno ya tuviera el mismo fallo con el tipo nuevo, los suma) y desactiva Reptes. Comprueba al final que no queda ningún `reptes-pregunta`. Prueba en seco antes de aplicar: 7 bloques jugados y 10 fallos.
+- Orden (BD compartida): tests en local → push → en cuanto Railway sirve el código nuevo, `--aplica` (unos minutos con el modo roto entre el despliegue y el script) → `make export-contenido` (debe salir igual que el `contenido.json` ya editado) → `make test-e2e-prod`.

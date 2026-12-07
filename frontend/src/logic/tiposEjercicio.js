@@ -113,16 +113,16 @@ export const NOMBRES_TIPOS = {
   'cas-sn-canvia-escrit': 'Castellà: cambia el complemento por un adjetivo escribiendo',
   'dir-construeix': 'Directions: describe the route (construeix-la amb botons)',
   'dir-ordena': 'Directions: put the directions in order',
-  'mapa-punt': 'Reptes, mapa: quin lloc està marcat?',
-  'mapa-numero': 'Reptes, mapa: quin número és un lloc?',
-  'mapa-taula': 'Reptes, mapa: completa la taula (com a l’examen)',
-  'mapa-ruta': 'Reptes, mapa: quina ruta està dibuixada?',
+  'mapa-punt': 'Medi, mapa: quin lloc està marcat?',
+  'mapa-numero': 'Medi, mapa: quin número és un lloc?',
+  'mapa-taula': 'Medi, mapa: completa la taula (com a l’examen)',
+  'mapa-ruta': 'Medi, mapa: quina ruta està dibuixada?',
   problema: 'Problemes (del banc)',
   vocabulario: 'Vocabulari, triar (del banc)',
   'vocabulario-escrito': 'Vocabulari, escriure (del banc)',
   gramatica: 'Gramàtica (del banc)',
   'medi-pregunta': 'Preguntes de Medi (del banc + diagrames)',
-  'reptes-pregunta': 'Reptes: preguntes tipus test (del banc, per temes)',
+  'medi-test': 'Medi: preguntes tipus test (del banc, per temes)',
 }
 
 export const NOMBRES_FORMATOS = {
@@ -140,7 +140,7 @@ export const FORMATO_BANCO_TIPO = {
   'vocabulario-escrito': 'traduccio',
   gramatica: 'opcio_multiple',
   'medi-pregunta': 'opcio_multiple',
-  'reptes-pregunta': 'opcio_multiple',
+  'medi-test': 'opcio_multiple',
 }
 
 // Agrupación para las casillas del formulario de modo.
@@ -223,8 +223,8 @@ export const GRUPOS_TIPOS = [
   { nombre: 'Castellà: el nombre y el adjetivo', tipos: ['cas-categoria', 'cas-nombre-clase', 'cas-genero-numero', 'cas-grado', 'cas-forma-adjetivo', 'cas-intensivo', 'cas-subraya', 'cas-forma-adjetivo-escrit', 'cas-intensivo-escrit'] },
   { nombre: 'Castellà: los determinantes', tipos: ['cas-det-tipo', 'cas-det-significat', 'cas-det-completa', 'cas-det-tabla', 'cas-det-intrus', 'cas-det-tabla-escrit'] },
   { nombre: 'Castellà: el sintagma nominal', tipos: ['cas-sn-nucleo', 'cas-sn-part', 'cas-sn-complement', 'cas-sn-nucli-tipus', 'cas-sn-refereix', 'cas-sn-canvia', 'cas-sn-canvia-escrit'] },
-  { nombre: 'Reptes: mapa del món', tipos: ['mapa-punt', 'mapa-numero', 'mapa-taula', 'mapa-ruta'] },
-  { nombre: 'Del banc de preguntes', tipos: ['problema', 'vocabulario', 'vocabulario-escrito', 'gramatica', 'medi-pregunta', 'reptes-pregunta'] },
+  { nombre: 'Medi: mapa del món', tipos: ['mapa-punt', 'mapa-numero', 'mapa-taula', 'mapa-ruta'] },
+  { nombre: 'Del banc de preguntes', tipos: ['problema', 'vocabulario', 'vocabulario-escrito', 'gramatica', 'medi-pregunta', 'medi-test'] },
 ]
 
 // Formatos de banco que piden los tipos elegidos (0, 1 o —si se mezclan

@@ -1,7 +1,7 @@
 # Temario "Expedient 1492" (Reptes, 6è)
 
 > Transcripción del cuaderno de clase *Expedient 1492 · Quadern d'investigació. L'Edat Moderna i les descobertes geogràfiques* (18 fotos recibidas el 2026-12-07). Solo se recoge el **contenido** que da el cuaderno (textos impresos), no las respuestas escritas a mano del alumno, que pueden tener errores.
-> Fuente de las preguntas: `docs/planes/plan-reptes-expedient-1492.md`.
+> Fuente de las preguntas: `docs/planes/plan-medi-expedient-1492.md`.
 
 Páginas (cuaderno completo, 18): portada, Missió 1 (2 págs.), Cronologia, Missió 2, Missió 3 (3 págs.), Missió 4, 5, 6, 7, 8, 9, 10 (2 págs.), "Repassem el que hem après" y autoavaluació. Algunos números de página quedan tapados por las grapas.
 

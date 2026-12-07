@@ -118,7 +118,7 @@ export const TIPOS_EJERCICIO = {
   'vocabulario-escrito': 'traduccio',
   gramatica: 'opcio_multiple',
   'medi-pregunta': 'opcio_multiple',
-  'reptes-pregunta': 'opcio_multiple',
+  'medi-test': 'opcio_multiple',
   'mapa-punt': null,
   'mapa-numero': null,
   'mapa-taula': null,

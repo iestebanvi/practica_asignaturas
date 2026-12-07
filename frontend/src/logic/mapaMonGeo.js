@@ -1,5 +1,5 @@
 // FICHERO GENERADO: no editar a mano.
-// Contorno del mundo para los ejercicios de mapa de Reptes (mapaMon.js).
+// Contorno del mundo para los ejercicios de mapa de Medi (mapaMon.js).
 // Fuente: Natural Earth 1:110m (dominio público), vía el paquete npm
 // world-atlas@2.0.2 (land-110m y countries-110m). Proyección equirectangular,
 // recortada sin la Antártida. Se genera con frontend/scripts/mapa-mon-topo2svg.py.

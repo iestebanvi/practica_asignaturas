@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test'
 import { PASSWORD_E2E } from './entorno.js'
 
-// Reptes 6è, "Expedient 1492": preguntas tipo test por niveles (cada nivel dice
+// Medi 6è, "Expedient 1492": preguntas tipo test por niveles (cada nivel dice
 // qué incluye) y ejercicios sobre un mapa del mundo.
-test.describe('Reptes: Expedient 1492', () => {
-  const RUTA = '/6-primaria/reptes/expedient-1492'
+test.describe('Medi: Expedient 1492', () => {
+  const RUTA = '/6-primaria/medi/expedient-1492'
 
   test('cada nivel explica qué incluye; por defecto se juega el 3', async ({ page }) => {
     await page.goto(RUTA)
@@ -29,7 +29,7 @@ test.describe('Reptes: Expedient 1492', () => {
   })
 })
 
-test.describe('Reptes: completar la taula del mapa', () => {
+test.describe('Medi: completar la taula del mapa', () => {
   test.skip(({ baseURL }) => !/localhost|127\.0\.0\.1/.test(baseURL), 'crea datos: solo contra el entorno e2e local')
   test.describe.configure({ mode: 'serial', timeout: 120_000 })
 
@@ -39,16 +39,16 @@ test.describe('Reptes: completar la taula del mapa', () => {
     await page.getByRole('button', { name: 'Entra' }).click()
     await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
     const contingut = await (await page.request.get('/api/admin/contingut')).json()
-    const reptes = contingut.cursos.find((c) => c.slug === '6-primaria').asignaturas.find((a) => a.slug === 'reptes')
-    const existent = reptes.modos.find((m) => m.slug === 'taula-e2e')
+    const medi = contingut.cursos.find((c) => c.slug === '6-primaria').asignaturas.find((a) => a.slug === 'medi')
+    const existent = medi.modos.find((m) => m.slug === 'taula-e2e')
     if (!existent) {
-      const res = await page.request.post(`/api/admin/assignatures/${reptes.id}/modes`, {
+      const res = await page.request.post(`/api/admin/assignatures/${medi.id}/modes`, {
         data: { nombre: 'Taula', slug: 'taula-e2e', operaciones: ['mapa-taula'], activo: true },
       })
       expect(res.ok()).toBe(true)
     }
 
-    await page.goto('/6-primaria/reptes/taula-e2e')
+    await page.goto('/6-primaria/medi/taula-e2e')
     await expect(page.locator('.mapa-mon .mapa-mon-numerat')).toHaveCount(6)
     const files = page.locator('.taula-mapa-files tr')
     await expect(files).toHaveCount(6)

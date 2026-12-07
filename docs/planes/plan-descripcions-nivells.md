@@ -1,7 +1,7 @@
 # Plan: descripción de los niveles en todas las asignaturas
 
 > **Estado: hecho** · 2026-12-07. Textos aplicados a los 20 modos con niveles de 6è (en producción).
-> Origen: `docs/pendiente.md` §4 ("Explicar qué significa cada nivel"). El campo ya existe desde Reptes (`docs/planes/plan-reptes-expedient-1492.md` §8): el nivel 1 en `modos.descripcio` y los niveles 2 y 3 en `modos.nivells[].descripcio`. **No hace falta programar nada**: solo escribir los textos.
+> Origen: `docs/pendiente.md` §4 ("Explicar qué significa cada nivel"). El campo ya existe desde Reptes (`docs/planes/plan-medi-expedient-1492.md` §8): el nivel 1 en `modos.descripcio` y los niveles 2 y 3 en `modos.nivells[].descripcio`. **No hace falta programar nada**: solo escribir los textos.
 
 ## 1. Criterios
 - Una frase corta (≤ 200 caracteres, mejor ≤ 120), dirigida al alumno, en el idioma de la interfaz (catalán).
@@ -50,8 +50,8 @@ Idioma: **en castellano**, como los ejercicios de la asignatura (confirmado 2026
 | Los determinantes | Tipo de determinante y qué indica. | Además: completar con un determinante, tablas de demostrativos y posesivos y el intruso. | Además: completar las tablas escribiendo. |
 | El sintagma nominal | El núcleo (y si es nombre común, propio o pronombre) y los complementos del nombre. | Además: partes del sintagma, a qué nombre se refiere el complemento y cambiarlo por un adjetivo. | Además: cambiar el complemento escribiendo. |
 
-### Reptes
-Ya tiene las tres descripciones (hechas con el modo).
+### Medi (Expedient 1492)
+Ya tiene las tres descripciones (hechas con el modo, cuando estaba en Reptes).
 
 ## 3. Modos sin niveles (confirmado 2026-12-07: no se pone descripción)
 Problemes, Problemes de repàs, Vocabulari, Vocabulari escrit, Gramàtica, There is/are, Canvis en el relleu (y los de 1r). Con una descripción, se enseña debajo del título del modo. Propuesta: **no ponerla de momento** (el nombre ya lo dice); si se quiere, solo en los que no se entienden solos, p. ej. "Problemes de repàs: problemes de cursos anteriors, en català".

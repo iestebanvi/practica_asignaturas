@@ -1,6 +1,6 @@
 import { randomInt, mezclar } from './common.js'
 
-const PUNTOS_REPTES = 10
+const PUNTOS_MEDI_TEST = 10
 
 // Preguntas del banco que entran en un nivel: si el nivel pide unos temas
 // ("temes": [1, 2, 3]), solo las de esos temas; si no, todas. Si ninguna
@@ -11,16 +11,16 @@ export function preguntesDelsTemes(banco, temes) {
   return filtrades.length ? filtrades : banco
 }
 
-// Pregunta tipo test del banco del modo (Reptes): las opciones (con la
+// Pregunta tipo test del banco del modo (Medi): las opciones (con la
 // correcta) vienen escritas en el banco y se barajan.
-export function generarReptesPregunta(banco, params = {}) {
+export function generarMediTest(banco, params = {}) {
   const candidates = preguntesDelsTemes(banco, params.temes)
   const item = candidates[randomInt(0, candidates.length - 1)]
   return {
-    tipo: 'reptes-pregunta',
+    tipo: 'medi-test',
     enunciado: item.enunciado,
     respuesta: item.respuesta,
     opciones: mezclar(item.opciones),
-    puntos: PUNTOS_REPTES,
+    puntos: PUNTOS_MEDI_TEST,
   }
 }

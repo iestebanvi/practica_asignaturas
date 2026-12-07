@@ -101,7 +101,7 @@ export const PARAMETRES = {
   'mesura-volum': MESURA,
   'mesura-comparar': MESURA,
   'mesura-temps': { decimals: MESURA_DECIMALS },
-  'reptes-pregunta': { temes: TEMES },
+  'medi-test': { temes: TEMES },
   'mapa-punt': { temes: TEMES },
   'mapa-numero': { temes: TEMES },
   'mapa-taula': { temes: TEMES },
@@ -147,11 +147,11 @@ const NOMS_TIPUS = {
   'mesura-volum': 'Mesura (volum)',
   'mesura-temps': 'Mesura (temps)',
   'mesura-comparar': 'Mesura (comparar)',
-  'reptes-pregunta': 'Reptes (preguntes del banc)',
-  'mapa-punt': 'Reptes, mapa (lloc marcat)',
-  'mapa-numero': 'Reptes, mapa (quin número)',
-  'mapa-taula': 'Reptes, mapa (completa la taula)',
-  'mapa-ruta': 'Reptes, mapa (quina ruta)',
+  'medi-test': 'Medi (preguntes tipus test)',
+  'mapa-punt': 'Medi, mapa (lloc marcat)',
+  'mapa-numero': 'Medi, mapa (quin número)',
+  'mapa-taula': 'Medi, mapa (completa la taula)',
+  'mapa-ruta': 'Medi, mapa (quina ruta)',
 }
 
 function valorValid(spec, valor) {

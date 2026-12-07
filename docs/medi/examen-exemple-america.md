@@ -1,6 +1,6 @@
 # Examen de ejemplo "Medi social — Amèrica" (Escola Jungfrau)
 
-> Transcripción de las 4 fotos recibidas el 2026-12-07. Sirve de modelo de estilo para las preguntas de `docs/planes/plan-reptes-expedient-1492.md`. La respuesta correcta (en **negrita**) la he deducido yo: el examen está en blanco.
+> Transcripción de las 4 fotos recibidas el 2026-12-07. Sirve de modelo de estilo para las preguntas de `docs/planes/plan-medi-expedient-1492.md`. La respuesta correcta (en **negrita**) la he deducido yo: el examen está en blanco.
 
 Instrucción: *Tria una sola resposta a cada pregunta. Llegeix bé totes les opcions abans de marcar-la.* 22 preguntas con **5 opciones (A–E)** y una actividad de localización en un mapa.
 

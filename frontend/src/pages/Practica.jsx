@@ -102,7 +102,7 @@ const TIPOS_OPCION_MULTIPLE = [
   'gramatica',
   'medi-pregunta',
   'medi-imatge',
-  'reptes-pregunta',
+  'medi-test',
   'mapa-punt',
   'mapa-numero',
   'mapa-ruta',
@@ -172,7 +172,7 @@ const TIPOS_ENUNCIADO_TEXTO = [
   'there-be',
   'medi-pregunta',
   'medi-imatge',
-  'reptes-pregunta',
+  'medi-test',
   'mapa-punt',
   'mapa-numero',
   'mapa-ruta',
@@ -236,7 +236,7 @@ const TIPOS_ENUNCIADO_TEXTO = [
   'cas-det-tabla-escrit',
   'cas-sn-canvia-escrit',
 ]
-// Reptes: los del mapa no se apuntan en "Per repassar" (sin el mapa, "Quin
+// Medi: los del mapa no se apuntan en "Per repassar" (sin el mapa, "Quin
 // número és el Perú? → 3" no se entiende).
 const TIPOS_MAPA_MON = ['mapa-punt', 'mapa-numero', 'mapa-taula', 'mapa-ruta']
 const TIPOS_CON_REGISTRO_FALLOS = [...TIPOS_OPCION_MULTIPLE, ...TIPOS_ESCRITOS].filter((t) => !TIPOS_MAPA_MON.includes(t))

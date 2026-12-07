@@ -1304,6 +1304,84 @@
               "nivells": [],
               "descripcio": null,
               "activo": true
+            },
+            {
+              "id": "expedient-1492",
+              "nombre": "Expedient 1492",
+              "color": "#5c6bc0",
+              "sombra": "#283593",
+              "operaciones": [
+                "medi-test",
+                "mapa-punt"
+              ],
+              "banco": "medi-expedient-1492-6",
+              "bloc": null,
+              "params": {
+                "mapa-punt": {
+                  "temes": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "medi-test": {
+                  "temes": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              "nivells": [
+                {
+                  "obert": true,
+                  "params": {
+                    "mapa-punt": {
+                      "temes": [
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    },
+                    "mapa-numero": {
+                      "temes": [
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    },
+                    "medi-test": {
+                      "temes": [
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  },
+                  "descripcio": "Colom i la conquesta: les noves rutes de Portugal i Castella, el viatge de Colom, la conquesta de Mèxic i del Perú i les conseqüències.",
+                  "operaciones": [
+                    "medi-test",
+                    "mapa-punt",
+                    "mapa-numero"
+                  ]
+                },
+                {
+                  "obert": true,
+                  "params": {},
+                  "descripcio": "Com l'examen: preguntes de tot el tema barrejades (també dels Reis Catòlics i altres dades de l'examen) i el mapa per completar.",
+                  "operaciones": [
+                    "medi-test",
+                    "mapa-numero",
+                    "mapa-taula",
+                    "mapa-ruta"
+                  ]
+                }
+              ],
+              "descripcio": "Abans de Colom: les etapes de la història i els segles, els invents per navegar, la Ruta de la Seda i Marco Polo.",
+              "activo": true
             }
           ]
         },
@@ -1553,87 +1631,8 @@
           "icono": "🧭",
           "color": "#26a69a",
           "sombra": "#00796b",
-          "activo": true,
-          "modos": [
-            {
-              "id": "expedient-1492",
-              "nombre": "Expedient 1492",
-              "color": "#5c6bc0",
-              "sombra": "#283593",
-              "operaciones": [
-                "reptes-pregunta",
-                "mapa-punt"
-              ],
-              "banco": "reptes-expedient-1492-6",
-              "bloc": null,
-              "params": {
-                "mapa-punt": {
-                  "temes": [
-                    1,
-                    2,
-                    3
-                  ]
-                },
-                "reptes-pregunta": {
-                  "temes": [
-                    1,
-                    2,
-                    3
-                  ]
-                }
-              },
-              "nivells": [
-                {
-                  "obert": true,
-                  "params": {
-                    "mapa-punt": {
-                      "temes": [
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    },
-                    "mapa-numero": {
-                      "temes": [
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    },
-                    "reptes-pregunta": {
-                      "temes": [
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  },
-                  "descripcio": "Colom i la conquesta: les noves rutes de Portugal i Castella, el viatge de Colom, la conquesta de Mèxic i del Perú i les conseqüències.",
-                  "operaciones": [
-                    "reptes-pregunta",
-                    "mapa-punt",
-                    "mapa-numero"
-                  ]
-                },
-                {
-                  "obert": true,
-                  "params": {},
-                  "descripcio": "Com l'examen: preguntes de tot el tema barrejades (també dels Reis Catòlics i altres dades de l'examen) i el mapa per completar.",
-                  "operaciones": [
-                    "reptes-pregunta",
-                    "mapa-numero",
-                    "mapa-taula",
-                    "mapa-ruta"
-                  ]
-                }
-              ],
-              "descripcio": "Abans de Colom: les etapes de la història i els segles, els invents per navegar, la Ruta de la Seda i Marco Polo.",
-              "activo": true
-            }
-          ]
+          "activo": false,
+          "modos": []
         }
       ]
     }
@@ -3327,1399 +3326,8 @@
       ]
     },
     {
-      "slug": "problemes-6",
-      "nombre": "Problemes bàsics",
-      "formato": "numerica",
-      "preguntas": [
-        {
-          "orden": 1,
-          "enunciado": "La Maria té 24 caramels i els vol repartir a parts iguals entre les seves 4 amigues. Quants caramels rep cadascuna?",
-          "respuesta": "6",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 2,
-          "enunciado": "En un autobús hi ha 3 files de 8 seients i en un altre autobús hi ha 5 files de 6 seients. Si tots dos van plens, quants passatgers hi ha en total?",
-          "respuesta": "54",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 3,
-          "enunciado": "En Pere estalvia 15 euros cada setmana. Quant haurà estalviat al cap de 6 setmanes?",
-          "respuesta": "90",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 4,
-          "enunciado": "Una botiga tenia 150 llapis. En va vendre 45 dilluns i 38 dimarts. Quants llapis li queden?",
-          "respuesta": "67",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 5,
-          "enunciado": "Un equip de futbol ha marcat 4 gols en cadascun dels 7 partits que ha jugat. Quants gols ha marcat en total?",
-          "respuesta": "28",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 6,
-          "enunciado": "La Laura compra 3 paquets de galetes amb 12 galetes cadascun i les reparteix a parts iguals entre els seus 6 cosins. Quantes galetes rep cada cosí?",
-          "respuesta": "6",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 7,
-          "enunciado": "Un tren surt de l'estació amb 120 passatgers. A la primera parada en baixen 35 i en pugen 20. Quants passatgers hi ha al tren després de la parada?",
-          "respuesta": "105",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 8,
-          "enunciado": "L'Anna té 3 capses amb 25 bales cadascuna. Si en regala 40 al seu germà, quantes bales li queden?",
-          "respuesta": "35",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 9,
-          "enunciado": "Un cinema té 18 files amb 15 butaques cadascuna. Si s'han venut 200 entrades, quantes butaques queden lliures?",
-          "respuesta": "70",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 10,
-          "enunciado": "En Carles reparteix 96 cromos a parts iguals entre ell i els seus 3 germans. Quants cromos rep cadascun?",
-          "respuesta": "24",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 11,
-          "enunciado": "En una biblioteca hi ha 12 prestatges amb 30 llibres cadascun. Si en retiren 85 per donar-los, quants llibres queden?",
-          "respuesta": "275",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 12,
-          "enunciado": "Un forner fa 8 fornades de 24 pans cadascuna. Si en ven 150, quants pans li queden?",
-          "respuesta": "42",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 13,
-          "enunciado": "Un jardiner planta 6 files de 9 rosers cadascuna. Quants rosers ha plantat en total?",
-          "respuesta": "54",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 14,
-          "enunciado": "La Maria té 245 cromos i la seva amiga n'hi regala 78 més. Si després en reparteix 60 entre els seus cosins, quants cromos li queden?",
-          "respuesta": "263",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 15,
-          "enunciado": "Un ascensor puja 8 pisos i després en baixa 3. Si ha començat a la planta baixa (pis 0), a quin pis és ara?",
-          "respuesta": "5",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 16,
-          "enunciado": "Un pagès té 7 capses amb 48 ous cadascuna. Quants ous té en total?",
-          "respuesta": "336",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 17,
-          "enunciado": "En un teatre hi ha 25 files amb 20 butaques cadascuna. Si avui hi han vingut 420 persones, quantes butaques han quedat buides?",
-          "respuesta": "80",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 18,
-          "enunciado": "La Sara estalvia 8 euros a la setmana. Quantes setmanes necessita per estalviar 96 euros?",
-          "respuesta": "12",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 19,
-          "enunciado": "Un tren recorre 60 quilòmetres cada hora. Quants quilòmetres recorrerà en 5 hores?",
-          "respuesta": "300",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 20,
-          "enunciado": "Un cuiner necessita 3 ous per a cada pastís. Si té 84 ous, quants pastissos pot fer?",
-          "respuesta": "28",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 21,
-          "enunciado": "Un equip de bàsquet ha fet 82 punts en el primer partit i 15 punts menys en el segon. Quants punts va fer en el segon partit?",
-          "respuesta": "67",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 22,
-          "enunciado": "Una fàbrica produeix 144 joguines al dia repartides en 4 torns iguals. Quantes joguines produeix cada torn?",
-          "respuesta": "36",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 23,
-          "enunciado": "En Xavier té 3 àlbums amb 60 cromos cadascun. Si li falten 45 cromos per completar-los tots, quants cromos té enganxats?",
-          "respuesta": "135",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 24,
-          "enunciado": "Un supermercat rep 18 caixes de pomes amb 25 pomes cadascuna. Si en ven 300, quantes li'n queden?",
-          "respuesta": "150",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 25,
-          "enunciado": "Un ciclista recorre 15 quilòmetres cada dia. Quants quilòmetres recorrerà en 2 setmanes (14 dies)?",
-          "respuesta": "210",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 26,
-          "enunciado": "En una classe de 28 alumnes, 16 són noies. Quants nois hi ha?",
-          "respuesta": "12",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 27,
-          "enunciado": "Un forner reparteix 360 panets a parts iguals entre 8 botigues. Quants panets rep cada botiga?",
-          "respuesta": "45",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 28,
-          "enunciado": "La Lucía compra un llibre de 12 euros i una llibreta de 3 euros. Si paga amb un bitllet de 20 euros, quant li tornen?",
-          "respuesta": "5",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 29,
-          "enunciado": "Un estadi té 40 files amb 35 seients cadascuna. Quants seients té en total?",
-          "respuesta": "1400",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 30,
-          "enunciado": "Un camió de repartiment porta 250 paquets. Si en lliura 90 al matí i 85 a la tarda, quants paquets li queden per lliurar?",
-          "respuesta": "75",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 31,
-          "enunciado": "Cada capsa de retoladors porta 24 unitats. Si una escola compra 15 capses, quants retoladors té en total?",
-          "respuesta": "360",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 32,
-          "enunciado": "Un cinema reparteix 168 entrades gratuïtes a parts iguals entre 7 escoles. Quantes entrades rep cada escola?",
-          "respuesta": "24",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 33,
-          "enunciado": "La Marta té 9 anys més que el seu germà. Si el seu germà té 6 anys, quants anys té la Marta?",
-          "respuesta": "15",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 34,
-          "enunciado": "Un hort té 12 files de tomaqueres amb 14 plantes cada fila. Quantes tomaqueres hi ha en total?",
-          "respuesta": "168",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 35,
-          "enunciado": "En una biblioteca presten 235 llibres dilluns i 187 dimarts. Quants llibres han prestat entre els dos dies?",
-          "respuesta": "422",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 36,
-          "enunciado": "Un autobús escolar fa 4 viatges al dia i porta 42 alumnes a cada viatge. Quants alumnes transporta en total cada dia?",
-          "respuesta": "168",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 37,
-          "enunciado": "En Pere tenia 500 euros estalviats. Es compra una bicicleta de 180 euros i un casc de 45 euros. Quants diners li queden?",
-          "respuesta": "275",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 38,
-          "enunciado": "Un magatzem posa les rajoles de xocolata en caixes de 6 unitats. Si té 132 rajoles, quantes caixes omple?",
-          "respuesta": "22",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 39,
-          "enunciado": "Una piscina municipal rep 85 visitants el dissabte i el doble el diumenge. Quants visitants va rebre el diumenge?",
-          "respuesta": "170",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 40,
-          "enunciado": "Un tren porta 6 vagons amb 64 seients cadascun. Si hi viatgen 350 passatgers, quants seients queden lliures?",
-          "respuesta": "34",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 41,
-          "enunciado": "L'Anna reparteix 96 globus a parts iguals entre 4 festes d'aniversari. Quants globus hi ha a cada festa?",
-          "respuesta": "24",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 42,
-          "enunciado": "Un fruiter compra 8 caixes de taronges amb 30 taronges cadascuna. Si se n'espatllen 45, quantes taronges pot vendre?",
-          "respuesta": "195",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 43,
-          "enunciado": "Un equip de futbol ha jugat 34 partits: n'ha guanyat 20 i n'ha empatat 8. Quants partits ha perdut?",
-          "respuesta": "6",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 44,
-          "enunciado": "Una botiga d'esports té 15 prestatges amb 24 pilotes cadascun. Quantes pilotes té en total?",
-          "respuesta": "360",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 45,
-          "enunciado": "Un forner fa 9 fornades de 45 magdalenes cadascuna. Si en regala 60, quantes magdalenes li queden per vendre?",
-          "respuesta": "345",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 46,
-          "enunciado": "En un zoo hi ha 3 vegades més ocells que lleons. Si hi ha 8 lleons, quants ocells hi ha?",
-          "respuesta": "24",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 47,
-          "enunciado": "Una empresa d'autobusos té 12 autobusos amb 52 places cadascun. Quantes places té en total la flota?",
-          "respuesta": "624",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 48,
-          "enunciado": "En Diego té 3 capses amb 84 bales cadascuna. Les reparteix a parts iguals entre els seus 4 amics. Quantes bales rep cada amic?",
-          "respuesta": "63",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 49,
-          "enunciado": "Una granja produeix 540 litres de llet al dia repartits en 9 bidons iguals. Quants litres porta cada bidó?",
-          "respuesta": "60",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 50,
-          "enunciado": "Una escola organitza una excursió amb 210 alumnes en autobusos de 35 places cadascun. Quants autobusos necessiten?",
-          "respuesta": "6",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 51,
-          "enunciado": "Un fuster talla una fusta de 240 cm en trossos de 15 cm. Quants trossos n'obté?",
-          "respuesta": "16",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 52,
-          "enunciado": "La Rosa compra 4 samarretes a 12 euros cadascuna i li fan un descompte total de 8 euros. Quant paga en total?",
-          "respuesta": "40",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 53,
-          "enunciado": "Un estadi d'atletisme té una pista de 400 metres. Un corredor fa 6 voltes senceres. Quants metres ha recorregut?",
-          "respuesta": "2400",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 54,
-          "enunciado": "Una cooperativa recull 1250 quilos de pomes i els reparteix en caixes de 25 quilos. Quantes caixes necessita?",
-          "respuesta": "50",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 55,
-          "enunciado": "Un cinema té 3 sales. Cada sala té 18 files de 12 butaques. Quantes butaques té el cinema en total?",
-          "respuesta": "648",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 56,
-          "enunciado": "En una granja hi ha 45 vaques i el doble d'ovelles que de vaques. Quantes ovelles hi ha?",
-          "respuesta": "90",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 57,
-          "enunciado": "Un tren surt amb 480 passatgers. A la primera estació en baixen 125 i en pugen 60. Quants passatgers hi ha ara?",
-          "respuesta": "415",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 58,
-          "enunciado": "Una fàbrica de galetes envasa 18 galetes per paquet. Si en produeix 900, quants paquets complets pot fer?",
-          "respuesta": "50",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 59,
-          "enunciado": "En Carles ha llegit 45 pàgines cada dia durant 6 dies. Si el llibre té 300 pàgines, quantes pàgines li queden per llegir?",
-          "respuesta": "30",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 60,
-          "enunciado": "Un parc d'atraccions ven 3 vegades més entrades el dissabte que el divendres. Si el divendres en va vendre 140, quantes en va vendre el dissabte?",
-          "respuesta": "420",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 61,
-          "enunciado": "Un pagès reparteix 720 quilos de patates a parts iguals entre 8 camions. Quants quilos porta cada camió?",
-          "respuesta": "90",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 62,
-          "enunciado": "Una editorial posa 25 llibres a cada caixa. Si ha d'enviar 675 llibres, quantes caixes completes pot omplir?",
-          "respuesta": "27",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 63,
-          "enunciado": "En una ampolla hi havia 1,5 litres d'aigua. Se n'han begut 0,75 litres. Quants litres queden?",
-          "respuesta": "0.75",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 64,
-          "enunciado": "En Pol s'ha comprat una bicicleta de 245,80 € i encara li queden 154,20 €. Quants diners tenia abans de comprar-la?",
-          "respuesta": "400",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 65,
-          "enunciado": "Aquest any la biblioteca de l'escola ha comprat 1250 llibres i ara en té 8430. Quants llibres tenia abans?",
-          "respuesta": "7180",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 66,
-          "enunciado": "La família Puig ha recorregut 1340 km en 4 dies de vacances. El primer dia van fer 415 km i el segon, 380 km. Quants quilòmetres van fer entre el tercer i el quart dia?",
-          "respuesta": "545",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 67,
-          "enunciado": "La Martina ingressa 375,60 € al seu compte del banc. Ara hi té 1920 €. Quants diners tenia abans de l'ingrés?",
-          "respuesta": "1544.4",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 68,
-          "enunciado": "Un dipòsit tenia 2500 litres d'aigua. Se n'han gastat 875,5 litres per regar. Quants litres queden?",
-          "respuesta": "1624.5",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 69,
-          "enunciado": "L'any passat en Jan pesava 38,6 kg i ara pesa 42,25 kg. Quants quilos ha augmentat?",
-          "respuesta": "3.65",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 70,
-          "enunciado": "Una cursa solidària ha recaptat 6250 €, que es reparteixen a parts iguals entre 5 entitats. Quants diners rep cada entitat?",
-          "respuesta": "1250",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 71,
-          "enunciado": "En Marc va repartir tots els seus cromos a parts iguals entre ell i 3 amics, i cadascun en va rebre 145. Quants cromos tenia en Marc?",
-          "respuesta": "580",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 72,
-          "enunciado": "Un tren surt amb 512 passatgers. A la primera parada en baixen 148 i en pugen 96. Quants passatgers hi ha ara al tren?",
-          "respuesta": "460",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 73,
-          "enunciado": "Una ampolla de suc té 1,25 litres. Quants litres de suc hi ha en una capsa de 6 ampolles?",
-          "respuesta": "7.5",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 74,
-          "enunciado": "Una impremta ha d'imprimir 7500 fullets. Al matí n'ha imprès 2840 i a la tarda, 3175. Quants fullets li falten?",
-          "respuesta": "1485",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 75,
-          "enunciado": "Un corredor ha fet 3,75 km el dilluns, 4,5 km el dimecres i 5,25 km el divendres. Quants quilòmetres ha corregut en total?",
-          "respuesta": "13.5",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 76,
-          "enunciado": "Una botiga ven tauletes a 349 € cadascuna. Quant ingressa si en ven 12?",
-          "respuesta": "4188",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        }
-      ]
-    },
-    {
-      "slug": "problemes-6e",
-      "nombre": "Problemes 6è",
-      "formato": "numerica",
-      "preguntas": [
-        {
-          "orden": 1,
-          "enunciado": "Una entrada de cinema costa 8 euros i unes crispetes 4 euros. Quant paguen 5 amics si cadascun compra una entrada i unes crispetes?",
-          "respuesta": "60",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 2,
-          "enunciado": "La Júlia té 50 euros. Es compra 3 llibres de 12 euros cadascun. Quants euros li queden?",
-          "respuesta": "14",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 3,
-          "enunciado": "En Marc cobra 15 euros per cada hora de classes de repàs. Si en fa 3 hores cada setmana, quant cobra en 8 setmanes?",
-          "respuesta": "360",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 4,
-          "enunciado": "Tres amics compren una pizza de 18 euros i dues begudes de 3 euros cadascuna, i paguen a parts iguals. Quant paga cadascun?",
-          "respuesta": "8",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 5,
-          "enunciado": "Les colònies costen 145 euros per alumne. Si hi van 24 alumnes, quant costen en total?",
-          "respuesta": "3480",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 6,
-          "enunciado": "Una botiga compra 40 pilotes a 9 euros cadascuna i les ven a 15 euros. Quant guanya si les ven totes?",
-          "respuesta": "240",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 7,
-          "enunciado": "La Clara rep 6 euros de paga cada setmana. Vol comprar un llibre de 45 euros i ja té 9 euros estalviats. Quantes setmanes ha d'estalviar encara?",
-          "respuesta": "6",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 8,
-          "enunciado": "Una família paga 1200 euros de lloguer cada mes. Quant paga en un any?",
-          "respuesta": "14400",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 9,
-          "enunciado": "Si 6 entrades del museu costen 54 euros, quant costen 10 entrades?",
-          "respuesta": "90",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 10,
-          "enunciado": "Una pastisseria fa 15 pastissos al dia i ven cada pastís a 18 euros. Quant ingressa en una setmana en què obre 6 dies?",
-          "respuesta": "1620",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 11,
-          "enunciado": "Una samarreta costa 20 euros i té un descompte del 25 %. Quant costa amb el descompte?",
-          "respuesta": "15",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 12,
-          "enunciado": "Una bicicleta costa 240 euros. Si en fan un descompte del 10 %, quants euros es paga?",
-          "respuesta": "216",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 13,
-          "enunciado": "Un abric costa 80 euros i el rebaixen un 50 %. Quant costa ara?",
-          "respuesta": "40",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 14,
-          "enunciado": "Un joc de taula valia 36 euros i ara costa un 25 % menys. Quants euros s'estalvia qui el compra ara?",
-          "respuesta": "9",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 15,
-          "enunciado": "Una motxilla valia 70 euros i ha pujat un 10 %. Quant costa ara?",
-          "respuesta": "77",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 16,
-          "enunciado": "El 20 % dels 150 alumnes d'una escola hi van en bicicleta. Quants alumnes hi van en bicicleta?",
-          "respuesta": "30",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 17,
-          "enunciado": "En una classe de 25 alumnes, el 40 % juguen a bàsquet. Quants alumnes juguen a bàsquet?",
-          "respuesta": "10",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 18,
-          "enunciado": "Un club té 180 socis. El 30 % són menors de 12 anys. Quants socis tenen 12 anys o més?",
-          "respuesta": "126",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 19,
-          "enunciado": "Si 3 quilos de pomes costen 6 euros, quant costen 8 quilos?",
-          "respuesta": "16",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 20,
-          "enunciado": "Una màquina fa 120 galetes en 4 minuts. Quantes galetes fa en 15 minuts?",
-          "respuesta": "450",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 21,
-          "enunciado": "Per fer un pastís per a 4 persones calen 200 grams de farina. Quants grams calen per fer-ne un per a 10 persones?",
-          "respuesta": "500",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 22,
-          "enunciado": "Un cotxe gasta 6 litres de benzina cada 100 quilòmetres. Quants litres gasta en 450 quilòmetres?",
-          "respuesta": "27",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 23,
-          "enunciado": "Una aixeta omple 30 litres en 5 minuts. Quants minuts tarda a omplir una banyera de 180 litres?",
-          "respuesta": "30",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 24,
-          "enunciado": "Un ciclista fa 18 quilòmetres en una hora. Quants quilòmetres fa en tres hores i mitja?",
-          "respuesta": "63",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 25,
-          "enunciado": "Una impressora fa 25 pàgines per minut. Quants minuts necessita per imprimir 30 còpies d'un document de 15 pàgines?",
-          "respuesta": "18",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 26,
-          "enunciado": "En un mapa, 1 cm correspon a 5 km de la realitat. Si dos pobles són a 12 cm al mapa, quants quilòmetres els separen?",
-          "respuesta": "60",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 27,
-          "enunciado": "En un plànol, 1 cm correspon a 2 metres. Una habitació fa 8 metres de llarg. Quants centímetres fa al plànol?",
-          "respuesta": "4",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 28,
-          "enunciado": "En un mapa, 1 cm correspon a 25 km. Una carretera fa 175 km. Quants centímetres fa al mapa?",
-          "respuesta": "7",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 29,
-          "enunciado": "Una corda fa 3 metres. Quants trossos de 25 centímetres se'n poden tallar?",
-          "respuesta": "12",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 30,
-          "enunciado": "Una ampolla té 1,5 litres d'aigua. Quants gots de 250 mil·lilitres es poden omplir?",
-          "respuesta": "6",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 31,
-          "enunciado": "Una caixa pesa dos quilos i mig. Quants grams pesa?",
-          "respuesta": "2500",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 32,
-          "enunciado": "Un camió porta 4 tones de sorra en sacs de 50 quilos. Quants sacs porta?",
-          "respuesta": "80",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 33,
-          "enunciado": "Una pel·lícula dura 2 hores i 15 minuts. Quants minuts dura?",
-          "respuesta": "135",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 34,
-          "enunciado": "Un tren surt a les 9:40 i arriba a les 11:10. Quants minuts dura el viatge?",
-          "respuesta": "90",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 35,
-          "enunciado": "Una piscina fa 25 metres de llarg. En Pau neda 1 quilòmetre. Quants llargs fa?",
-          "respuesta": "40",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 36,
-          "enunciado": "Un rellotge s'avança 3 minuts cada dia. Quants minuts s'haurà avançat en 4 setmanes?",
-          "respuesta": "84",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 37,
-          "enunciado": "Un camp rectangular fa 60 metres de llarg i 40 d'ample. Quants metres de tanca calen per envoltar-lo?",
-          "respuesta": "200",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 38,
-          "enunciado": "Un jardí rectangular fa 12 metres per 8. Si cada metre quadrat de gespa costa 4 euros, quant costa cobrir-lo tot?",
-          "respuesta": "384",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 39,
-          "enunciado": "Una caixa en forma de cub fa 4 cm d'aresta. Quants cubets d'1 cm d'aresta hi caben?",
-          "respuesta": "64",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 40,
-          "enunciado": "Una paret fa 6 metres de llarg i 3 d'alt. Si un pot de pintura serveix per a 9 metres quadrats, quants pots calen per pintar-la?",
-          "respuesta": "2",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 41,
-          "enunciado": "Un hort rectangular fa 15 metres per 8. Es planta una tomaquera cada 2 metres quadrats. Quantes tomaqueres hi caben?",
-          "respuesta": "60",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 42,
-          "enunciado": "Un quadrat té un perímetre de 36 cm. Quants centímetres quadrats fa la seva àrea?",
-          "respuesta": "81",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 43,
-          "enunciado": "En Joan ha tret un 7, un 8 i un 9 en tres exàmens. Quina és la seva nota mitjana?",
-          "respuesta": "8",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 44,
-          "enunciado": "Un equip ha marcat 3, 5, 2 i 6 gols en quatre partits. Quants gols ha marcat de mitjana per partit?",
-          "respuesta": "4",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 45,
-          "enunciado": "Les temperatures màximes de tres dies han estat 18, 21 i 24 graus. Quina és la temperatura mitjana?",
-          "respuesta": "21",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 46,
-          "enunciado": "En una botiga han venut 120, 150, 90, 140 i 100 entrepans en cinc dies. Quants entrepans han venut de mitjana cada dia?",
-          "respuesta": "120",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 47,
-          "enunciado": "Un llibre té 240 pàgines. En Hugo n'ha llegit la quarta part. Quantes pàgines li queden per llegir?",
-          "respuesta": "180",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 48,
-          "enunciado": "Una classe té 30 alumnes. Dos terços han anat a la biblioteca. Quants alumnes hi han anat?",
-          "respuesta": "20",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 49,
-          "enunciado": "Un teatre té 24 files de 30 butaques. Si s'han venut les tres quartes parts de les entrades, quantes butaques queden lliures?",
-          "respuesta": "180",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 50,
-          "enunciado": "En un concurs reparteixen 1500 euros entre 3 guanyadors: el primer en rep la meitat i els altres dos es reparteixen la resta a parts iguals. Quant rep el segon?",
-          "respuesta": "375",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 51,
-          "enunciado": "Un autobús surt amb 52 passatgers. A la primera parada en baixa la quarta part i en pugen 9. Quants passatgers hi ha ara?",
-          "respuesta": "48",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 52,
-          "enunciado": "Una escola té 6 classes de 25 alumnes i van d'excursió en autobusos de 55 places. Quants autobusos necessiten com a mínim?",
-          "respuesta": "3",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 53,
-          "enunciado": "Es volen posar 500 ous en capses de 12. Quantes capses es poden omplir del tot?",
-          "respuesta": "41",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 54,
-          "enunciado": "Es volen posar 500 ous en capses de 12. Quants ous sobren després d'omplir totes les capses que es pugui?",
-          "respuesta": "8",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 55,
-          "enunciado": "Una granja té 36 gallines que ponen 5 ous a la setmana cadascuna. Quants ous ponen en 4 setmanes?",
-          "respuesta": "720",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 56,
-          "enunciado": "La Núria té el triple d'anys que el seu germà, que en té 4. Quants anys tindrà la Núria d'aquí a 5 anys?",
-          "respuesta": "17",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 57,
-          "enunciado": "Un dipòsit té 1000 litres d'aigua. Cada dia se'n gasten 85. Quants litres quedaran al cap d'una setmana?",
-          "respuesta": "405",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 58,
-          "enunciado": "En una botiga hi ha 3 prestatges amb 48 llibres i 2 prestatges amb 36 llibres. Quants llibres hi ha en total?",
-          "respuesta": "216",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 59,
-          "enunciado": "Una família recorre 1240 quilòmetres en 4 dies, la mateixa distància cada dia. Quants quilòmetres fa cada dia?",
-          "respuesta": "310",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 60,
-          "enunciado": "Si multipliquem un nombre per 7 i hi sumem 15, obtenim 106. Quin és el nombre?",
-          "respuesta": "13",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 61,
-          "enunciado": "A una excursió hi van 4 mestres i 92 alumnes. Si es fan grups de 12 persones, quants grups surten?",
-          "respuesta": "8",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 62,
-          "enunciado": "Una escola vol comprar ordinadors que costen 4860 €. Ja té 2375 € de la festa de fi de curs i 1290 € d'una rifa. Quants diners li falten?",
-          "respuesta": "1195",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 63,
-          "enunciado": "La Laia rep 12,50 € de paga cada setmana. Després de 4 setmanes es gasta 18,75 € en un llibre. Quants diners li queden?",
-          "respuesta": "31.25",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 64,
-          "enunciado": "Un camió buit pesa 2750 kg. Carrega 3 palets de 485 kg cadascun. Quant pesa el camió carregat?",
-          "respuesta": "4205",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 65,
-          "enunciado": "Unes sabatilles costen 59,95 € i uns mitjons, 4,30 €. Si pagues amb un bitllet de 100 €, quant et tornen?",
-          "respuesta": "35.75",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 66,
-          "enunciado": "Durant 6 mesos, l'Àlex ha posat 85 € cada mes a la guardiola. Ara hi té 1310 €. Quants diners hi tenia fa 6 mesos?",
-          "respuesta": "800",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 67,
-          "enunciado": "Una botiga ha venut 145 samarretes cada dia durant 5 dies i encara en té 1275. Quantes samarretes tenia al principi?",
-          "respuesta": "2000",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 68,
-          "enunciado": "En una garrafa hi ha 5 litres d'oli. S'omplen 4 ampolles de 0,75 litres cadascuna. Quants litres d'oli queden a la garrafa?",
-          "respuesta": "2",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 69,
-          "enunciado": "Un cinema ha venut 1245 entrades el dissabte i 980 el diumenge. Cada entrada costa 7 €. Quants diners ha recaptat el cap de setmana?",
-          "respuesta": "15575",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 70,
-          "enunciado": "Un club té 3480 € per comprar equipacions. Cada equipació costa 29 €. Si en compra 95, quants diners li sobren?",
-          "respuesta": "725",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 71,
-          "enunciado": "Una família cobra 2350 € al mes. Aquest mes paga 685,40 € de lloguer i 124,75 € de llum. Quants diners li queden per a la resta de despeses?",
-          "respuesta": "1539.85",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 72,
-          "enunciado": "L'Anna ha gastat 1275 € en un viatge i 349,90 € en roba, i encara li queden 875,10 €. Quants diners tenia al principi?",
-          "respuesta": "2500",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 73,
-          "enunciado": "La Núria compra 2 kg de pomes a 1,85 € el quilo i un meló de 3,40 €. Quant paga en total?",
-          "respuesta": "7.1",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 74,
-          "enunciado": "Un parc d'atraccions ha rebut 4372 visitants el dissabte. El diumenge n'hi han anat 1185 més que el dissabte. Quants visitants ha rebut en total el cap de setmana?",
-          "respuesta": "9929",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 75,
-          "enunciado": "En Pau té 1000 € estalviats. Es compra un mòbil de 289,99 € i una funda de 14,50 €. Quants diners li queden?",
-          "respuesta": "695.51",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 76,
-          "enunciado": "Una piscina perd 125 litres d'aigua cada dia. Al cap de 8 dies hi queden 48900 litres. Quants litres tenia al principi?",
-          "respuesta": "49900",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        },
-        {
-          "orden": 77,
-          "enunciado": "La Carla ha comprat 3 llibres de 15,90 € cadascun i li han tornat 2,30 €. Amb quin bitllet ha pagat?",
-          "respuesta": "50",
-          "opciones": null,
-          "alternativas": null,
-          "tema": null,
-          "activo": true
-        }
-      ]
-    },
-    {
-      "slug": "reptes-expedient-1492-6",
-      "nombre": "Reptes: Expedient 1492 (6è)",
+      "slug": "medi-expedient-1492-6",
+      "nombre": "Medi: Expedient 1492 (6è)",
       "formato": "opcio_multiple",
       "preguntas": [
         {
@@ -6295,6 +4903,1397 @@
           ],
           "alternativas": null,
           "tema": 8,
+          "activo": true
+        }
+      ]
+    },
+    {
+      "slug": "problemes-6",
+      "nombre": "Problemes bàsics",
+      "formato": "numerica",
+      "preguntas": [
+        {
+          "orden": 1,
+          "enunciado": "La Maria té 24 caramels i els vol repartir a parts iguals entre les seves 4 amigues. Quants caramels rep cadascuna?",
+          "respuesta": "6",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 2,
+          "enunciado": "En un autobús hi ha 3 files de 8 seients i en un altre autobús hi ha 5 files de 6 seients. Si tots dos van plens, quants passatgers hi ha en total?",
+          "respuesta": "54",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 3,
+          "enunciado": "En Pere estalvia 15 euros cada setmana. Quant haurà estalviat al cap de 6 setmanes?",
+          "respuesta": "90",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 4,
+          "enunciado": "Una botiga tenia 150 llapis. En va vendre 45 dilluns i 38 dimarts. Quants llapis li queden?",
+          "respuesta": "67",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 5,
+          "enunciado": "Un equip de futbol ha marcat 4 gols en cadascun dels 7 partits que ha jugat. Quants gols ha marcat en total?",
+          "respuesta": "28",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 6,
+          "enunciado": "La Laura compra 3 paquets de galetes amb 12 galetes cadascun i les reparteix a parts iguals entre els seus 6 cosins. Quantes galetes rep cada cosí?",
+          "respuesta": "6",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 7,
+          "enunciado": "Un tren surt de l'estació amb 120 passatgers. A la primera parada en baixen 35 i en pugen 20. Quants passatgers hi ha al tren després de la parada?",
+          "respuesta": "105",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 8,
+          "enunciado": "L'Anna té 3 capses amb 25 bales cadascuna. Si en regala 40 al seu germà, quantes bales li queden?",
+          "respuesta": "35",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 9,
+          "enunciado": "Un cinema té 18 files amb 15 butaques cadascuna. Si s'han venut 200 entrades, quantes butaques queden lliures?",
+          "respuesta": "70",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 10,
+          "enunciado": "En Carles reparteix 96 cromos a parts iguals entre ell i els seus 3 germans. Quants cromos rep cadascun?",
+          "respuesta": "24",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 11,
+          "enunciado": "En una biblioteca hi ha 12 prestatges amb 30 llibres cadascun. Si en retiren 85 per donar-los, quants llibres queden?",
+          "respuesta": "275",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 12,
+          "enunciado": "Un forner fa 8 fornades de 24 pans cadascuna. Si en ven 150, quants pans li queden?",
+          "respuesta": "42",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 13,
+          "enunciado": "Un jardiner planta 6 files de 9 rosers cadascuna. Quants rosers ha plantat en total?",
+          "respuesta": "54",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 14,
+          "enunciado": "La Maria té 245 cromos i la seva amiga n'hi regala 78 més. Si després en reparteix 60 entre els seus cosins, quants cromos li queden?",
+          "respuesta": "263",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 15,
+          "enunciado": "Un ascensor puja 8 pisos i després en baixa 3. Si ha començat a la planta baixa (pis 0), a quin pis és ara?",
+          "respuesta": "5",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 16,
+          "enunciado": "Un pagès té 7 capses amb 48 ous cadascuna. Quants ous té en total?",
+          "respuesta": "336",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 17,
+          "enunciado": "En un teatre hi ha 25 files amb 20 butaques cadascuna. Si avui hi han vingut 420 persones, quantes butaques han quedat buides?",
+          "respuesta": "80",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 18,
+          "enunciado": "La Sara estalvia 8 euros a la setmana. Quantes setmanes necessita per estalviar 96 euros?",
+          "respuesta": "12",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 19,
+          "enunciado": "Un tren recorre 60 quilòmetres cada hora. Quants quilòmetres recorrerà en 5 hores?",
+          "respuesta": "300",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 20,
+          "enunciado": "Un cuiner necessita 3 ous per a cada pastís. Si té 84 ous, quants pastissos pot fer?",
+          "respuesta": "28",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 21,
+          "enunciado": "Un equip de bàsquet ha fet 82 punts en el primer partit i 15 punts menys en el segon. Quants punts va fer en el segon partit?",
+          "respuesta": "67",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 22,
+          "enunciado": "Una fàbrica produeix 144 joguines al dia repartides en 4 torns iguals. Quantes joguines produeix cada torn?",
+          "respuesta": "36",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 23,
+          "enunciado": "En Xavier té 3 àlbums amb 60 cromos cadascun. Si li falten 45 cromos per completar-los tots, quants cromos té enganxats?",
+          "respuesta": "135",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 24,
+          "enunciado": "Un supermercat rep 18 caixes de pomes amb 25 pomes cadascuna. Si en ven 300, quantes li'n queden?",
+          "respuesta": "150",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 25,
+          "enunciado": "Un ciclista recorre 15 quilòmetres cada dia. Quants quilòmetres recorrerà en 2 setmanes (14 dies)?",
+          "respuesta": "210",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 26,
+          "enunciado": "En una classe de 28 alumnes, 16 són noies. Quants nois hi ha?",
+          "respuesta": "12",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 27,
+          "enunciado": "Un forner reparteix 360 panets a parts iguals entre 8 botigues. Quants panets rep cada botiga?",
+          "respuesta": "45",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 28,
+          "enunciado": "La Lucía compra un llibre de 12 euros i una llibreta de 3 euros. Si paga amb un bitllet de 20 euros, quant li tornen?",
+          "respuesta": "5",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 29,
+          "enunciado": "Un estadi té 40 files amb 35 seients cadascuna. Quants seients té en total?",
+          "respuesta": "1400",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 30,
+          "enunciado": "Un camió de repartiment porta 250 paquets. Si en lliura 90 al matí i 85 a la tarda, quants paquets li queden per lliurar?",
+          "respuesta": "75",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 31,
+          "enunciado": "Cada capsa de retoladors porta 24 unitats. Si una escola compra 15 capses, quants retoladors té en total?",
+          "respuesta": "360",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 32,
+          "enunciado": "Un cinema reparteix 168 entrades gratuïtes a parts iguals entre 7 escoles. Quantes entrades rep cada escola?",
+          "respuesta": "24",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 33,
+          "enunciado": "La Marta té 9 anys més que el seu germà. Si el seu germà té 6 anys, quants anys té la Marta?",
+          "respuesta": "15",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 34,
+          "enunciado": "Un hort té 12 files de tomaqueres amb 14 plantes cada fila. Quantes tomaqueres hi ha en total?",
+          "respuesta": "168",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 35,
+          "enunciado": "En una biblioteca presten 235 llibres dilluns i 187 dimarts. Quants llibres han prestat entre els dos dies?",
+          "respuesta": "422",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 36,
+          "enunciado": "Un autobús escolar fa 4 viatges al dia i porta 42 alumnes a cada viatge. Quants alumnes transporta en total cada dia?",
+          "respuesta": "168",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 37,
+          "enunciado": "En Pere tenia 500 euros estalviats. Es compra una bicicleta de 180 euros i un casc de 45 euros. Quants diners li queden?",
+          "respuesta": "275",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 38,
+          "enunciado": "Un magatzem posa les rajoles de xocolata en caixes de 6 unitats. Si té 132 rajoles, quantes caixes omple?",
+          "respuesta": "22",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 39,
+          "enunciado": "Una piscina municipal rep 85 visitants el dissabte i el doble el diumenge. Quants visitants va rebre el diumenge?",
+          "respuesta": "170",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 40,
+          "enunciado": "Un tren porta 6 vagons amb 64 seients cadascun. Si hi viatgen 350 passatgers, quants seients queden lliures?",
+          "respuesta": "34",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 41,
+          "enunciado": "L'Anna reparteix 96 globus a parts iguals entre 4 festes d'aniversari. Quants globus hi ha a cada festa?",
+          "respuesta": "24",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 42,
+          "enunciado": "Un fruiter compra 8 caixes de taronges amb 30 taronges cadascuna. Si se n'espatllen 45, quantes taronges pot vendre?",
+          "respuesta": "195",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 43,
+          "enunciado": "Un equip de futbol ha jugat 34 partits: n'ha guanyat 20 i n'ha empatat 8. Quants partits ha perdut?",
+          "respuesta": "6",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 44,
+          "enunciado": "Una botiga d'esports té 15 prestatges amb 24 pilotes cadascun. Quantes pilotes té en total?",
+          "respuesta": "360",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 45,
+          "enunciado": "Un forner fa 9 fornades de 45 magdalenes cadascuna. Si en regala 60, quantes magdalenes li queden per vendre?",
+          "respuesta": "345",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 46,
+          "enunciado": "En un zoo hi ha 3 vegades més ocells que lleons. Si hi ha 8 lleons, quants ocells hi ha?",
+          "respuesta": "24",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 47,
+          "enunciado": "Una empresa d'autobusos té 12 autobusos amb 52 places cadascun. Quantes places té en total la flota?",
+          "respuesta": "624",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 48,
+          "enunciado": "En Diego té 3 capses amb 84 bales cadascuna. Les reparteix a parts iguals entre els seus 4 amics. Quantes bales rep cada amic?",
+          "respuesta": "63",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 49,
+          "enunciado": "Una granja produeix 540 litres de llet al dia repartits en 9 bidons iguals. Quants litres porta cada bidó?",
+          "respuesta": "60",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 50,
+          "enunciado": "Una escola organitza una excursió amb 210 alumnes en autobusos de 35 places cadascun. Quants autobusos necessiten?",
+          "respuesta": "6",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 51,
+          "enunciado": "Un fuster talla una fusta de 240 cm en trossos de 15 cm. Quants trossos n'obté?",
+          "respuesta": "16",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 52,
+          "enunciado": "La Rosa compra 4 samarretes a 12 euros cadascuna i li fan un descompte total de 8 euros. Quant paga en total?",
+          "respuesta": "40",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 53,
+          "enunciado": "Un estadi d'atletisme té una pista de 400 metres. Un corredor fa 6 voltes senceres. Quants metres ha recorregut?",
+          "respuesta": "2400",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 54,
+          "enunciado": "Una cooperativa recull 1250 quilos de pomes i els reparteix en caixes de 25 quilos. Quantes caixes necessita?",
+          "respuesta": "50",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 55,
+          "enunciado": "Un cinema té 3 sales. Cada sala té 18 files de 12 butaques. Quantes butaques té el cinema en total?",
+          "respuesta": "648",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 56,
+          "enunciado": "En una granja hi ha 45 vaques i el doble d'ovelles que de vaques. Quantes ovelles hi ha?",
+          "respuesta": "90",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 57,
+          "enunciado": "Un tren surt amb 480 passatgers. A la primera estació en baixen 125 i en pugen 60. Quants passatgers hi ha ara?",
+          "respuesta": "415",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 58,
+          "enunciado": "Una fàbrica de galetes envasa 18 galetes per paquet. Si en produeix 900, quants paquets complets pot fer?",
+          "respuesta": "50",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 59,
+          "enunciado": "En Carles ha llegit 45 pàgines cada dia durant 6 dies. Si el llibre té 300 pàgines, quantes pàgines li queden per llegir?",
+          "respuesta": "30",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 60,
+          "enunciado": "Un parc d'atraccions ven 3 vegades més entrades el dissabte que el divendres. Si el divendres en va vendre 140, quantes en va vendre el dissabte?",
+          "respuesta": "420",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 61,
+          "enunciado": "Un pagès reparteix 720 quilos de patates a parts iguals entre 8 camions. Quants quilos porta cada camió?",
+          "respuesta": "90",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 62,
+          "enunciado": "Una editorial posa 25 llibres a cada caixa. Si ha d'enviar 675 llibres, quantes caixes completes pot omplir?",
+          "respuesta": "27",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 63,
+          "enunciado": "En una ampolla hi havia 1,5 litres d'aigua. Se n'han begut 0,75 litres. Quants litres queden?",
+          "respuesta": "0.75",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 64,
+          "enunciado": "En Pol s'ha comprat una bicicleta de 245,80 € i encara li queden 154,20 €. Quants diners tenia abans de comprar-la?",
+          "respuesta": "400",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 65,
+          "enunciado": "Aquest any la biblioteca de l'escola ha comprat 1250 llibres i ara en té 8430. Quants llibres tenia abans?",
+          "respuesta": "7180",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 66,
+          "enunciado": "La família Puig ha recorregut 1340 km en 4 dies de vacances. El primer dia van fer 415 km i el segon, 380 km. Quants quilòmetres van fer entre el tercer i el quart dia?",
+          "respuesta": "545",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 67,
+          "enunciado": "La Martina ingressa 375,60 € al seu compte del banc. Ara hi té 1920 €. Quants diners tenia abans de l'ingrés?",
+          "respuesta": "1544.4",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 68,
+          "enunciado": "Un dipòsit tenia 2500 litres d'aigua. Se n'han gastat 875,5 litres per regar. Quants litres queden?",
+          "respuesta": "1624.5",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 69,
+          "enunciado": "L'any passat en Jan pesava 38,6 kg i ara pesa 42,25 kg. Quants quilos ha augmentat?",
+          "respuesta": "3.65",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 70,
+          "enunciado": "Una cursa solidària ha recaptat 6250 €, que es reparteixen a parts iguals entre 5 entitats. Quants diners rep cada entitat?",
+          "respuesta": "1250",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 71,
+          "enunciado": "En Marc va repartir tots els seus cromos a parts iguals entre ell i 3 amics, i cadascun en va rebre 145. Quants cromos tenia en Marc?",
+          "respuesta": "580",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 72,
+          "enunciado": "Un tren surt amb 512 passatgers. A la primera parada en baixen 148 i en pugen 96. Quants passatgers hi ha ara al tren?",
+          "respuesta": "460",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 73,
+          "enunciado": "Una ampolla de suc té 1,25 litres. Quants litres de suc hi ha en una capsa de 6 ampolles?",
+          "respuesta": "7.5",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 74,
+          "enunciado": "Una impremta ha d'imprimir 7500 fullets. Al matí n'ha imprès 2840 i a la tarda, 3175. Quants fullets li falten?",
+          "respuesta": "1485",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 75,
+          "enunciado": "Un corredor ha fet 3,75 km el dilluns, 4,5 km el dimecres i 5,25 km el divendres. Quants quilòmetres ha corregut en total?",
+          "respuesta": "13.5",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 76,
+          "enunciado": "Una botiga ven tauletes a 349 € cadascuna. Quant ingressa si en ven 12?",
+          "respuesta": "4188",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        }
+      ]
+    },
+    {
+      "slug": "problemes-6e",
+      "nombre": "Problemes 6è",
+      "formato": "numerica",
+      "preguntas": [
+        {
+          "orden": 1,
+          "enunciado": "Una entrada de cinema costa 8 euros i unes crispetes 4 euros. Quant paguen 5 amics si cadascun compra una entrada i unes crispetes?",
+          "respuesta": "60",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 2,
+          "enunciado": "La Júlia té 50 euros. Es compra 3 llibres de 12 euros cadascun. Quants euros li queden?",
+          "respuesta": "14",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 3,
+          "enunciado": "En Marc cobra 15 euros per cada hora de classes de repàs. Si en fa 3 hores cada setmana, quant cobra en 8 setmanes?",
+          "respuesta": "360",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 4,
+          "enunciado": "Tres amics compren una pizza de 18 euros i dues begudes de 3 euros cadascuna, i paguen a parts iguals. Quant paga cadascun?",
+          "respuesta": "8",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 5,
+          "enunciado": "Les colònies costen 145 euros per alumne. Si hi van 24 alumnes, quant costen en total?",
+          "respuesta": "3480",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 6,
+          "enunciado": "Una botiga compra 40 pilotes a 9 euros cadascuna i les ven a 15 euros. Quant guanya si les ven totes?",
+          "respuesta": "240",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 7,
+          "enunciado": "La Clara rep 6 euros de paga cada setmana. Vol comprar un llibre de 45 euros i ja té 9 euros estalviats. Quantes setmanes ha d'estalviar encara?",
+          "respuesta": "6",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 8,
+          "enunciado": "Una família paga 1200 euros de lloguer cada mes. Quant paga en un any?",
+          "respuesta": "14400",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 9,
+          "enunciado": "Si 6 entrades del museu costen 54 euros, quant costen 10 entrades?",
+          "respuesta": "90",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 10,
+          "enunciado": "Una pastisseria fa 15 pastissos al dia i ven cada pastís a 18 euros. Quant ingressa en una setmana en què obre 6 dies?",
+          "respuesta": "1620",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 11,
+          "enunciado": "Una samarreta costa 20 euros i té un descompte del 25 %. Quant costa amb el descompte?",
+          "respuesta": "15",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 12,
+          "enunciado": "Una bicicleta costa 240 euros. Si en fan un descompte del 10 %, quants euros es paga?",
+          "respuesta": "216",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 13,
+          "enunciado": "Un abric costa 80 euros i el rebaixen un 50 %. Quant costa ara?",
+          "respuesta": "40",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 14,
+          "enunciado": "Un joc de taula valia 36 euros i ara costa un 25 % menys. Quants euros s'estalvia qui el compra ara?",
+          "respuesta": "9",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 15,
+          "enunciado": "Una motxilla valia 70 euros i ha pujat un 10 %. Quant costa ara?",
+          "respuesta": "77",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 16,
+          "enunciado": "El 20 % dels 150 alumnes d'una escola hi van en bicicleta. Quants alumnes hi van en bicicleta?",
+          "respuesta": "30",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 17,
+          "enunciado": "En una classe de 25 alumnes, el 40 % juguen a bàsquet. Quants alumnes juguen a bàsquet?",
+          "respuesta": "10",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 18,
+          "enunciado": "Un club té 180 socis. El 30 % són menors de 12 anys. Quants socis tenen 12 anys o més?",
+          "respuesta": "126",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 19,
+          "enunciado": "Si 3 quilos de pomes costen 6 euros, quant costen 8 quilos?",
+          "respuesta": "16",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 20,
+          "enunciado": "Una màquina fa 120 galetes en 4 minuts. Quantes galetes fa en 15 minuts?",
+          "respuesta": "450",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 21,
+          "enunciado": "Per fer un pastís per a 4 persones calen 200 grams de farina. Quants grams calen per fer-ne un per a 10 persones?",
+          "respuesta": "500",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 22,
+          "enunciado": "Un cotxe gasta 6 litres de benzina cada 100 quilòmetres. Quants litres gasta en 450 quilòmetres?",
+          "respuesta": "27",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 23,
+          "enunciado": "Una aixeta omple 30 litres en 5 minuts. Quants minuts tarda a omplir una banyera de 180 litres?",
+          "respuesta": "30",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 24,
+          "enunciado": "Un ciclista fa 18 quilòmetres en una hora. Quants quilòmetres fa en tres hores i mitja?",
+          "respuesta": "63",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 25,
+          "enunciado": "Una impressora fa 25 pàgines per minut. Quants minuts necessita per imprimir 30 còpies d'un document de 15 pàgines?",
+          "respuesta": "18",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 26,
+          "enunciado": "En un mapa, 1 cm correspon a 5 km de la realitat. Si dos pobles són a 12 cm al mapa, quants quilòmetres els separen?",
+          "respuesta": "60",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 27,
+          "enunciado": "En un plànol, 1 cm correspon a 2 metres. Una habitació fa 8 metres de llarg. Quants centímetres fa al plànol?",
+          "respuesta": "4",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 28,
+          "enunciado": "En un mapa, 1 cm correspon a 25 km. Una carretera fa 175 km. Quants centímetres fa al mapa?",
+          "respuesta": "7",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 29,
+          "enunciado": "Una corda fa 3 metres. Quants trossos de 25 centímetres se'n poden tallar?",
+          "respuesta": "12",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 30,
+          "enunciado": "Una ampolla té 1,5 litres d'aigua. Quants gots de 250 mil·lilitres es poden omplir?",
+          "respuesta": "6",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 31,
+          "enunciado": "Una caixa pesa dos quilos i mig. Quants grams pesa?",
+          "respuesta": "2500",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 32,
+          "enunciado": "Un camió porta 4 tones de sorra en sacs de 50 quilos. Quants sacs porta?",
+          "respuesta": "80",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 33,
+          "enunciado": "Una pel·lícula dura 2 hores i 15 minuts. Quants minuts dura?",
+          "respuesta": "135",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 34,
+          "enunciado": "Un tren surt a les 9:40 i arriba a les 11:10. Quants minuts dura el viatge?",
+          "respuesta": "90",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 35,
+          "enunciado": "Una piscina fa 25 metres de llarg. En Pau neda 1 quilòmetre. Quants llargs fa?",
+          "respuesta": "40",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 36,
+          "enunciado": "Un rellotge s'avança 3 minuts cada dia. Quants minuts s'haurà avançat en 4 setmanes?",
+          "respuesta": "84",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 37,
+          "enunciado": "Un camp rectangular fa 60 metres de llarg i 40 d'ample. Quants metres de tanca calen per envoltar-lo?",
+          "respuesta": "200",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 38,
+          "enunciado": "Un jardí rectangular fa 12 metres per 8. Si cada metre quadrat de gespa costa 4 euros, quant costa cobrir-lo tot?",
+          "respuesta": "384",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 39,
+          "enunciado": "Una caixa en forma de cub fa 4 cm d'aresta. Quants cubets d'1 cm d'aresta hi caben?",
+          "respuesta": "64",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 40,
+          "enunciado": "Una paret fa 6 metres de llarg i 3 d'alt. Si un pot de pintura serveix per a 9 metres quadrats, quants pots calen per pintar-la?",
+          "respuesta": "2",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 41,
+          "enunciado": "Un hort rectangular fa 15 metres per 8. Es planta una tomaquera cada 2 metres quadrats. Quantes tomaqueres hi caben?",
+          "respuesta": "60",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 42,
+          "enunciado": "Un quadrat té un perímetre de 36 cm. Quants centímetres quadrats fa la seva àrea?",
+          "respuesta": "81",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 43,
+          "enunciado": "En Joan ha tret un 7, un 8 i un 9 en tres exàmens. Quina és la seva nota mitjana?",
+          "respuesta": "8",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 44,
+          "enunciado": "Un equip ha marcat 3, 5, 2 i 6 gols en quatre partits. Quants gols ha marcat de mitjana per partit?",
+          "respuesta": "4",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 45,
+          "enunciado": "Les temperatures màximes de tres dies han estat 18, 21 i 24 graus. Quina és la temperatura mitjana?",
+          "respuesta": "21",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 46,
+          "enunciado": "En una botiga han venut 120, 150, 90, 140 i 100 entrepans en cinc dies. Quants entrepans han venut de mitjana cada dia?",
+          "respuesta": "120",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 47,
+          "enunciado": "Un llibre té 240 pàgines. En Hugo n'ha llegit la quarta part. Quantes pàgines li queden per llegir?",
+          "respuesta": "180",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 48,
+          "enunciado": "Una classe té 30 alumnes. Dos terços han anat a la biblioteca. Quants alumnes hi han anat?",
+          "respuesta": "20",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 49,
+          "enunciado": "Un teatre té 24 files de 30 butaques. Si s'han venut les tres quartes parts de les entrades, quantes butaques queden lliures?",
+          "respuesta": "180",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 50,
+          "enunciado": "En un concurs reparteixen 1500 euros entre 3 guanyadors: el primer en rep la meitat i els altres dos es reparteixen la resta a parts iguals. Quant rep el segon?",
+          "respuesta": "375",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 51,
+          "enunciado": "Un autobús surt amb 52 passatgers. A la primera parada en baixa la quarta part i en pugen 9. Quants passatgers hi ha ara?",
+          "respuesta": "48",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 52,
+          "enunciado": "Una escola té 6 classes de 25 alumnes i van d'excursió en autobusos de 55 places. Quants autobusos necessiten com a mínim?",
+          "respuesta": "3",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 53,
+          "enunciado": "Es volen posar 500 ous en capses de 12. Quantes capses es poden omplir del tot?",
+          "respuesta": "41",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 54,
+          "enunciado": "Es volen posar 500 ous en capses de 12. Quants ous sobren després d'omplir totes les capses que es pugui?",
+          "respuesta": "8",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 55,
+          "enunciado": "Una granja té 36 gallines que ponen 5 ous a la setmana cadascuna. Quants ous ponen en 4 setmanes?",
+          "respuesta": "720",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 56,
+          "enunciado": "La Núria té el triple d'anys que el seu germà, que en té 4. Quants anys tindrà la Núria d'aquí a 5 anys?",
+          "respuesta": "17",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 57,
+          "enunciado": "Un dipòsit té 1000 litres d'aigua. Cada dia se'n gasten 85. Quants litres quedaran al cap d'una setmana?",
+          "respuesta": "405",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 58,
+          "enunciado": "En una botiga hi ha 3 prestatges amb 48 llibres i 2 prestatges amb 36 llibres. Quants llibres hi ha en total?",
+          "respuesta": "216",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 59,
+          "enunciado": "Una família recorre 1240 quilòmetres en 4 dies, la mateixa distància cada dia. Quants quilòmetres fa cada dia?",
+          "respuesta": "310",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 60,
+          "enunciado": "Si multipliquem un nombre per 7 i hi sumem 15, obtenim 106. Quin és el nombre?",
+          "respuesta": "13",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 61,
+          "enunciado": "A una excursió hi van 4 mestres i 92 alumnes. Si es fan grups de 12 persones, quants grups surten?",
+          "respuesta": "8",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 62,
+          "enunciado": "Una escola vol comprar ordinadors que costen 4860 €. Ja té 2375 € de la festa de fi de curs i 1290 € d'una rifa. Quants diners li falten?",
+          "respuesta": "1195",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 63,
+          "enunciado": "La Laia rep 12,50 € de paga cada setmana. Després de 4 setmanes es gasta 18,75 € en un llibre. Quants diners li queden?",
+          "respuesta": "31.25",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 64,
+          "enunciado": "Un camió buit pesa 2750 kg. Carrega 3 palets de 485 kg cadascun. Quant pesa el camió carregat?",
+          "respuesta": "4205",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 65,
+          "enunciado": "Unes sabatilles costen 59,95 € i uns mitjons, 4,30 €. Si pagues amb un bitllet de 100 €, quant et tornen?",
+          "respuesta": "35.75",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 66,
+          "enunciado": "Durant 6 mesos, l'Àlex ha posat 85 € cada mes a la guardiola. Ara hi té 1310 €. Quants diners hi tenia fa 6 mesos?",
+          "respuesta": "800",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 67,
+          "enunciado": "Una botiga ha venut 145 samarretes cada dia durant 5 dies i encara en té 1275. Quantes samarretes tenia al principi?",
+          "respuesta": "2000",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 68,
+          "enunciado": "En una garrafa hi ha 5 litres d'oli. S'omplen 4 ampolles de 0,75 litres cadascuna. Quants litres d'oli queden a la garrafa?",
+          "respuesta": "2",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 69,
+          "enunciado": "Un cinema ha venut 1245 entrades el dissabte i 980 el diumenge. Cada entrada costa 7 €. Quants diners ha recaptat el cap de setmana?",
+          "respuesta": "15575",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 70,
+          "enunciado": "Un club té 3480 € per comprar equipacions. Cada equipació costa 29 €. Si en compra 95, quants diners li sobren?",
+          "respuesta": "725",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 71,
+          "enunciado": "Una família cobra 2350 € al mes. Aquest mes paga 685,40 € de lloguer i 124,75 € de llum. Quants diners li queden per a la resta de despeses?",
+          "respuesta": "1539.85",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 72,
+          "enunciado": "L'Anna ha gastat 1275 € en un viatge i 349,90 € en roba, i encara li queden 875,10 €. Quants diners tenia al principi?",
+          "respuesta": "2500",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 73,
+          "enunciado": "La Núria compra 2 kg de pomes a 1,85 € el quilo i un meló de 3,40 €. Quant paga en total?",
+          "respuesta": "7.1",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 74,
+          "enunciado": "Un parc d'atraccions ha rebut 4372 visitants el dissabte. El diumenge n'hi han anat 1185 més que el dissabte. Quants visitants ha rebut en total el cap de setmana?",
+          "respuesta": "9929",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 75,
+          "enunciado": "En Pau té 1000 € estalviats. Es compra un mòbil de 289,99 € i una funda de 14,50 €. Quants diners li queden?",
+          "respuesta": "695.51",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 76,
+          "enunciado": "Una piscina perd 125 litres d'aigua cada dia. Al cap de 8 dies hi queden 48900 litres. Quants litres tenia al principi?",
+          "respuesta": "49900",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
+          "activo": true
+        },
+        {
+          "orden": 77,
+          "enunciado": "La Carla ha comprat 3 llibres de 15,90 € cadascun i li han tornat 2,30 €. Amb quin bitllet ha pagat?",
+          "respuesta": "50",
+          "opciones": null,
+          "alternativas": null,
+          "tema": null,
           "activo": true
         }
       ]

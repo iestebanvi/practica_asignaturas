@@ -2,7 +2,7 @@ import { useState } from 'react'
 import MapaMon from './MapaMon.jsx'
 import { T } from '../textos.js'
 
-// Reptes, "completa la taula" (como la actividad de localización del examen):
+// Medi, "completa la taula" (como la actividad de localización del examen):
 // el mapa con los puntos numerados y, para cada lugar de la lista, botones con
 // los números. Con todos elegidos, "Comprova" pasa "3,1,6,…" a onRespon; con
 // el resultado ("feedback"), cada fila dice si estaba bien y el número bueno.

@@ -49,7 +49,7 @@ describe.skipIf(!process.env.DATABASE_URL)('API sobre la BD (esquema "test")', (
       const { status, body } = await get('/api/cursos/6-primaria')
       expect(status).toBe(200)
       expect(body).toMatchObject({ id: '6-primaria', nivel: 'medio', config: { majuscules: false, celebracio: false } })
-      expect(body.asignaturas.map((a) => a.id)).toEqual(['matematiques', 'angles', 'medi', 'catala', 'castella', 'reptes'])
+      expect(body.asignaturas.map((a) => a.id)).toEqual(['matematiques', 'angles', 'medi', 'catala', 'castella'])
 
       const original = contenido.cursos.find((c) => c.id === '6-primaria')
       expect(original).toBeTruthy()
@@ -72,16 +72,16 @@ describe.skipIf(!process.env.DATABASE_URL)('API sobre la BD (esquema "test")', (
       expect(modos.aritmetica).toBeNull()
     })
 
-    it('Reptes: cada nivel llega con su descripción y sus temas; el banco, con el tema de cada pregunta', async () => {
+    it('Medi, Expedient 1492: cada nivel llega con su descripción y sus temas; el banco, con el tema de cada pregunta', async () => {
       const { body } = await get('/api/cursos/6-primaria')
-      const modo = body.asignaturas.find((a) => a.id === 'reptes').modos[0]
-      expect(modo).toMatchObject({ id: 'expedient-1492', banco: 'reptes-expedient-1492-6', params: { 'reptes-pregunta': { temes: [1, 2, 3] } } })
+      const modo = body.asignaturas.find((a) => a.id === 'medi').modos.find((m) => m.id === 'expedient-1492')
+      expect(modo).toMatchObject({ id: 'expedient-1492', banco: 'medi-expedient-1492-6', params: { 'medi-test': { temes: [1, 2, 3] } } })
       expect(modo.descripcio).toMatch(/^Abans de Colom/)
       expect(modo.nivells.map((n) => [n.nivell, n.descripcio.split(':')[0]])).toEqual([
         [2, 'Colom i la conquesta'],
         [3, "Com l'examen"],
       ])
-      const banc = await get('/api/bancos/reptes-expedient-1492-6/preguntas')
+      const banc = await get('/api/bancos/medi-expedient-1492-6/preguntas')
       expect(banc.body.preguntas).toHaveLength(105)
       expect(banc.body.preguntas.every((p) => p.opciones.length === 5 && p.tema >= 1 && p.tema <= 8)).toBe(true)
     })
