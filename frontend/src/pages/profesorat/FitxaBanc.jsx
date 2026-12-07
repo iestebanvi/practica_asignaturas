@@ -262,7 +262,9 @@ export default function FitxaBanc({ onCanvi }) {
               ) : (
                 <tr key={p.id} className={p.activo ? '' : 'es-inactiu'}>
                   <td>{p.orden}</td>
-                  <td>{p.enunciado}</td>
+                  <td>
+                    {p.tema && <span className="etiqueta-tema">{T.temaN(p.tema)}</span>} {p.enunciado}
+                  </td>
                   <td>{p.respuesta}</td>
                   {ambOpcions && <td>{(p.opciones ?? []).join(' · ')}</td>}
                   <td>{p.activo ? T.activa : <span className="etiqueta-inactiu">{T.inactiva}</span>}</td>

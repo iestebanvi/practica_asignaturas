@@ -2,6 +2,7 @@ const MAX_ENUNCIADO = 1000
 const MAX_RESPUESTA = 300
 const MIN_OPCIONES = 2
 const MAX_OPCIONES = 6
+export const MAX_TEMA = 99
 
 const texto = (valor) => (typeof valor === 'string' ? valor.trim() : '')
 
@@ -40,6 +41,14 @@ export function validarPregunta(formato, datos) {
 
   if (datos.activo !== undefined && typeof datos.activo !== 'boolean') errores.activo = 'Valor no vàlid.'
 
+  // Tema (opcional): un número para que un nivel pueda quedarse solo con
+  // algunos temas del banco. Acepta "3" (de un formulario o un CSV).
+  let tema = datos.tema ?? null
+  if (typeof tema === 'string') tema = tema.trim() === '' ? null : /^\d+$/.test(tema.trim()) ? Number(tema) : NaN
+  if (tema !== null && !(Number.isInteger(tema) && tema >= 1 && tema <= MAX_TEMA)) {
+    errores.tema = `El tema ha de ser un nombre entre 1 i ${MAX_TEMA}, o buit.`
+  }
+
   if (Object.keys(errores).length) return { errores }
-  return { valores: { enunciado, respuesta, opciones, activo: datos.activo ?? true } }
+  return { valores: { enunciado, respuesta, opciones, activo: datos.activo ?? true, ...(tema !== null ? { tema } : {}) } }
 }

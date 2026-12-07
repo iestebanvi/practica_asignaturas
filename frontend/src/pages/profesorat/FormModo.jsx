@@ -54,9 +54,11 @@ export default function FormModo({ inicial = {}, creando = false, bancos, blocCu
   const [bancoId, setBancoId] = useState(inicial.bancoId ?? null)
   const [bloc, setBloc] = useState(inicial.bloc ? String(inicial.bloc) : '')
   const [params, setParams] = useState(inicial.params ?? {})
-  // Niveles 2 y 3: [{ tipos, params, obert }]
+  // Descripción del nivel 1 (el propio modo); las de los niveles 2 y 3 van en cada nivel.
+  const [descripcio, setDescripcio] = useState(inicial.descripcio ?? '')
+  // Niveles 2 y 3: [{ tipos, params, obert, descripcio }]
   const [nivells, setNivells] = useState(() =>
-    (inicial.nivells ?? []).map((n) => ({ tipos: n.operaciones, params: n.params ?? {}, obert: n.obert !== false })),
+    (inicial.nivells ?? []).map((n) => ({ tipos: n.operaciones, params: n.params ?? {}, obert: n.obert !== false, descripcio: n.descripcio ?? '' })),
   )
   // Definición de los parámetros de dificultad (del servidor; se pide una vez).
   const [specs, setSpecs] = useState(null)
@@ -86,7 +88,7 @@ export default function FormModo({ inicial = {}, creando = false, bancos, blocCu
   function afegirNivell() {
     setNivells((ns) => {
       const anterior = ns.at(-1) ?? { tipos, params }
-      return [...ns, { tipos: [...anterior.tipos], params: structuredClone(anterior.params), obert: false }]
+      return [...ns, { tipos: [...anterior.tipos], params: structuredClone(anterior.params), obert: false, descripcio: '' }]
     })
     setDesat(false)
   }
@@ -104,7 +106,13 @@ export default function FormModo({ inicial = {}, creando = false, bancos, blocCu
       bancoId: formato ? bancoId : null,
       bloc: bloc === '' ? null : Number(bloc),
       params: paramsPerDesar(tipos, params, specs ?? {}),
-      nivells: nivells.map((n) => ({ operaciones: n.tipos, params: paramsPerDesar(n.tipos, n.params, specs ?? {}), obert: n.obert })),
+      descripcio,
+      nivells: nivells.map((n) => ({
+        operaciones: n.tipos,
+        params: paramsPerDesar(n.tipos, n.params, specs ?? {}),
+        obert: n.obert,
+        descripcio: n.descripcio,
+      })),
     }
     if (creando) datos.slug = slug
     try {
@@ -181,6 +189,13 @@ export default function FormModo({ inicial = {}, creando = false, bancos, blocCu
       />
       <Error camp="params" />
 
+      <label>
+        {T.campDescripcioNivell(1)}
+        <input value={descripcio} maxLength={200} onChange={(e) => setDescripcio(e.target.value)} />
+      </label>
+      <p className="camp-ajuda">{T.ajudaDescripcioNivell}</p>
+      <Error camp="descripcio" />
+
       <fieldset className="camp-nivells">
         <legend>{T.campNivells}</legend>
         <p className="camp-ajuda">{T.ajudaNivells}</p>
@@ -197,6 +212,10 @@ export default function FormModo({ inicial = {}, creando = false, bancos, blocCu
               onAlterna={(tipo) => canviarNivell(i, { tipos: alternar(n.tipos, tipo) })}
             />
             <CampsParams specs={specs} tipos={n.tipos} valores={n.params} onCanvi={(p) => canviarNivell(i, { params: p })} />
+            <label>
+              {T.campDescripcioNivell(i + 2)}
+              <input value={n.descripcio} maxLength={200} onChange={(e) => canviarNivell(i, { descripcio: e.target.value })} />
+            </label>
             {i === nivells.length - 1 && (
               <button type="button" className="boto-secundari" onClick={() => setNivells((ns) => ns.slice(0, -1))}>
                 {T.treuNivell(i + 2)}

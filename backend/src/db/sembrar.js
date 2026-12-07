@@ -8,7 +8,7 @@
 //   cursos: [{ id, ..., asignaturas: [{ id, ..., modos: [{ id, ..., banco }] }] }]
 //     (el "id" es el slug; "banco" es el slug del banco del modo, o null)
 //   bancos: [{ slug, nombre, formato, preguntas: [{ orden, enunciado, respuesta,
-//             opciones?, alternativas?, activo? }] }]
+//             opciones?, alternativas?, tema?, activo? }] }]
 // El orden de los arrays se guarda como "orden".
 export async function sembrar(cliente, { cursos, bancos }) {
   const resumen = { cursos: 0, asignaturas: 0, modos: 0, bancos: 0, preguntas: 0 }
@@ -28,8 +28,8 @@ export async function sembrar(cliente, { cursos, bancos }) {
     if (n > 0) continue
     for (const p of banco.preguntas) {
       await cliente.query(
-        `INSERT INTO preguntas (banco_id, enunciado, respuesta, opciones, alternativas, orden, activo)
-         VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+        `INSERT INTO preguntas (banco_id, enunciado, respuesta, opciones, alternativas, orden, activo, tema)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
         [
           bancoId,
           p.enunciado,
@@ -38,6 +38,7 @@ export async function sembrar(cliente, { cursos, bancos }) {
           p.alternativas ? JSON.stringify(p.alternativas) : null,
           p.orden,
           p.activo ?? true,
+          p.tema ?? null,
         ],
       )
       resumen.preguntas++
@@ -77,9 +78,9 @@ export async function sembrar(cliente, { cursos, bancos }) {
           cliente,
           resumen,
           'modos',
-          `INSERT INTO modos (asignatura_id, slug, nombre, color, sombra, operaciones, banco_id, orden, activo, bloc, params, nivells)
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) ON CONFLICT (asignatura_id, slug) DO NOTHING RETURNING id`,
-          [asigId, modo.id, modo.nombre, modo.color, modo.sombra, modo.operaciones, bancoId, iModo, modo.activo ?? true, modo.bloc ?? null, JSON.stringify(modo.params ?? {}), JSON.stringify(modo.nivells ?? [])],
+          `INSERT INTO modos (asignatura_id, slug, nombre, color, sombra, operaciones, banco_id, orden, activo, bloc, params, nivells, descripcio)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) ON CONFLICT (asignatura_id, slug) DO NOTHING RETURNING id`,
+          [asigId, modo.id, modo.nombre, modo.color, modo.sombra, modo.operaciones, bancoId, iModo, modo.activo ?? true, modo.bloc ?? null, JSON.stringify(modo.params ?? {}), JSON.stringify(modo.nivells ?? []), modo.descripcio ?? null],
         )
       }
     }

@@ -23,10 +23,10 @@ export async function obtenerArbolCurso(slug) {
                          SELECT json_agg(json_build_object(
                                   'id', m.slug, 'nombre', m.nombre,
                                   'color', m.color, 'sombra', m.sombra,
-                                  'operaciones', m.operaciones, 'banco', b.slug, 'bloc', m.bloc, 'params', m.params,
+                                  'operaciones', m.operaciones, 'banco', b.slug, 'bloc', m.bloc, 'params', m.params, 'descripcio', m.descripcio,
                                   'nivells', COALESCE((
-                                    SELECT jsonb_agg(jsonb_build_object('nivell', n.i + 1, 'operaciones', n.v->'operaciones',
-                                                                        'params', n.v->'params') ORDER BY n.i)
+                                    SELECT jsonb_agg(jsonb_strip_nulls(jsonb_build_object('nivell', n.i + 1, 'operaciones', n.v->'operaciones',
+                                                                        'params', n.v->'params', 'descripcio', n.v->'descripcio')) ORDER BY n.i)
                                       FROM jsonb_array_elements(m.nivells) WITH ORDINALITY AS n(v, i)
                                      WHERE (n.v->>'obert')::boolean
                                   ), '[]'::jsonb)
@@ -51,7 +51,7 @@ export async function obtenerBanco(slug) {
   if (!bancos.length) return null
   const banco = bancos[0]
   const { rows: preguntas } = await pool.query(
-    `SELECT id, orden, enunciado, respuesta, opciones, alternativas
+    `SELECT id, orden, enunciado, respuesta, opciones, alternativas, tema
        FROM preguntas WHERE banco_id = $1 AND activo ORDER BY orden, id`,
     [banco.id],
   )

@@ -1,5 +1,5 @@
 import { pool } from './cliente.js'
-import { interpretarImportacion, MAX_LINEAS, CABECERAS, campoCsv } from '../validacion/importar.js'
+import { interpretarImportacion, MAX_LINEAS, CABECERAS, CABECERA_TEMA, campoCsv } from '../validacion/importar.js'
 
 function resumir(lineas) {
   const resumen = { ok: 0, error: 0, repetida: 0 }
@@ -41,9 +41,9 @@ export async function importarPreguntas(bancoId, texto, { importar = false, inac
       let orden = rows[0].max
       for (const { datos } of lineas.filter((l) => l.estado === 'ok')) {
         await cliente.query(
-          `INSERT INTO preguntas (banco_id, enunciado, respuesta, opciones, activo, orden)
-           VALUES ($1, $2, $3, $4, $5, $6)`,
-          [bancoId, datos.enunciado, datos.respuesta, datos.opciones && JSON.stringify(datos.opciones), !inactivas, ++orden],
+          `INSERT INTO preguntas (banco_id, enunciado, respuesta, opciones, activo, orden, tema)
+           VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+          [bancoId, datos.enunciado, datos.respuesta, datos.opciones && JSON.stringify(datos.opciones), !inactivas, ++orden, datos.tema ?? null],
         )
         importadas++
       }
@@ -65,14 +65,18 @@ export async function bancoACsv(bancoId) {
   if (!rows.length) return null
   const { slug, formato } = rows[0]
   const { rows: preguntas } = await pool.query(
-    'SELECT enunciado, respuesta, opciones FROM preguntas WHERE banco_id = $1 ORDER BY orden, id',
+    'SELECT enunciado, respuesta, opciones, tema FROM preguntas WHERE banco_id = $1 ORDER BY orden, id',
     [bancoId],
   )
+  // La columna del tema solo aparece si alguna pregunta tiene tema.
+  const ambTema = formato === 'opcio_multiple' && preguntas.some((p) => p.tema !== null)
   const fila = (p) => {
     if (formato !== 'opcio_multiple') return [p.enunciado, p.respuesta]
     // La correcta primero, después el resto de opciones.
-    return [p.enunciado, p.respuesta, ...(p.opciones ?? []).filter((o) => o !== p.respuesta)]
+    const campos = [p.enunciado, p.respuesta, ...(p.opciones ?? []).filter((o) => o !== p.respuesta)]
+    return ambTema ? [p.tema ?? '', ...campos] : campos
   }
-  const lineas = [CABECERAS[formato], ...preguntas.map(fila)].map((campos) => campos.map(campoCsv).join(';'))
+  const cabecera = ambTema ? [CABECERA_TEMA, ...CABECERAS[formato]] : CABECERAS[formato]
+  const lineas = [cabecera, ...preguntas.map(fila)].map((campos) => campos.map(campoCsv).join(';'))
   return { slug, csv: '﻿' + lineas.join('\r\n') + '\r\n' }
 }

@@ -6,8 +6,17 @@ const modo = { id: 'combinades', operaciones: ['combinada'], params: { combinada
 
 describe('niveles de un modo', () => {
   it('sin niveles: solo el 1, que es el propio modo', () => {
-    expect(nivellsDe(modo)).toEqual([{ nivell: 1, operaciones: ['combinada'], params: { combinada: { operacions: 2 } } }])
+    expect(nivellsDe(modo)).toEqual([{ nivell: 1, operaciones: ['combinada'], params: { combinada: { operacions: 2 } }, descripcio: null }])
     expect(nivellsDe({ ...modo, nivells: [] })).toHaveLength(1)
+  })
+
+  it('cada nivel lleva su descripción: la del 1 es la del modo', () => {
+    const ambText = {
+      ...modo,
+      descripcio: 'Abans de Colom',
+      nivells: [{ nivell: 2, operaciones: ['combinada'], params: {}, descripcio: 'Colom i la conquesta' }, { nivell: 3, operaciones: ['combinada'], params: {} }],
+    }
+    expect(nivellsDe(ambText).map((n) => n.descripcio)).toEqual(['Abans de Colom', 'Colom i la conquesta', null])
   })
 
   it('API pública: los niveles ya vienen numerados y abiertos', () => {

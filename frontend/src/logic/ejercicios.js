@@ -9,6 +9,8 @@ import { generarGramatica } from './gramatica.js'
 import { generarSucesion } from './sucesiones.js'
 import { generarEstimacion } from './estimaciones.js'
 import { generarMedi } from './medi.js'
+import { generarReptesPregunta } from './reptes.js'
+import { generarMapaPunt, generarMapaNumero, generarMapaTaula, generarMapaRuta } from './mapaMon.js'
 import { generarPerimetre, generarArea, generarPerimetreArea, generarCostatQuadrat } from './geometria.js'
 import {
   generarPotenciaCalcul,
@@ -247,6 +249,10 @@ const GENERADORES = {
   'cas-det-tabla-escrit': generarCasDetTablaEscrit,
   'cas-sn-canvia-escrit': generarCasSnCanviaEscrit,
   'dir-completa-escrit': generarDirCompletaEscrit,
+  'mapa-punt': generarMapaPunt,
+  'mapa-numero': generarMapaNumero,
+  'mapa-taula': generarMapaTaula,
+  'mapa-ruta': generarMapaRuta,
 }
 
 // Tipos cuya respuesta se compara como texto exacto (opción múltiple),
@@ -257,6 +263,11 @@ const TIPOS_RESPUESTA_TEXTO = [
   'gramatica',
   'medi-pregunta',
   'medi-imatge',
+  'reptes-pregunta',
+  'mapa-punt',
+  'mapa-numero',
+  'mapa-taula',
+  'mapa-ruta',
   'perimetre-area',
   'potencia-expressio',
   'potencia-base10',
@@ -355,6 +366,11 @@ export const PARAMETRES_ACCEPTATS = {
   'mesura-volum': ['decimals', 'salts'],
   'mesura-comparar': ['decimals', 'salts'],
   'mesura-temps': ['decimals'],
+  'reptes-pregunta': ['temes'],
+  'mapa-punt': ['temes'],
+  'mapa-numero': ['temes'],
+  'mapa-taula': ['temes'],
+  'mapa-ruta': ['temes'],
 }
 
 export function generarEjercicio(operacion, nivel = 'facil', params = {}) {
@@ -408,6 +424,7 @@ const GENERADORES_DESDE_BANCO = {
   'vocabulario-escrito': generarVocabularioEscrito,
   gramatica: generarGramatica,
   'medi-pregunta': generarMedi,
+  'reptes-pregunta': generarReptesPregunta,
 }
 
 // El árbol de modos llega de la BD (y lo podrá editar un profesor): un tipo
@@ -426,12 +443,24 @@ export function usaBanco(operaciones) {
   return operaciones.some((op) => op in GENERADORES_DESDE_BANCO)
 }
 
+// Reptes: cuando un modo mezcla preguntas y ejercicios de mapa, el mapa sale 1
+// de cada 4 veces (sea cual sea el número de tipos de mapa marcados), como en
+// el examen: casi todo son preguntas tipo test y hay una actividad de mapa.
+const TIPOS_MAPA_MON = ['mapa-punt', 'mapa-numero', 'mapa-taula', 'mapa-ruta']
+const PROPORCIO_MAPA = 0.25
+
 export function elegirTipoOperacion(operaciones, banco = []) {
   const disponibles = operaciones.filter(
     (op) => !(op in GENERADORES_DESDE_BANCO) || banco.length > 0,
   )
   if (disponibles.length === 0) {
     throw new Error('No hay ninguna operación disponible (¿el banco aún no ha cargado?)')
+  }
+  const mapes = disponibles.filter((op) => TIPOS_MAPA_MON.includes(op))
+  const altres = disponibles.filter((op) => !TIPOS_MAPA_MON.includes(op))
+  if (mapes.length && altres.length) {
+    const grup = Math.random() < PROPORCIO_MAPA ? mapes : altres
+    return grup[randomInt(0, grup.length - 1)]
   }
   return disponibles[randomInt(0, disponibles.length - 1)]
 }
@@ -452,7 +481,7 @@ export function generarEjercicioParaPerfil(perfil, banco = []) {
   const tipo = elegirTipoOperacion(perfil.operaciones, banco)
   const generadorDesdeBanco = GENERADORES_DESDE_BANCO[tipo]
   if (generadorDesdeBanco) {
-    return generadorDesdeBanco(banco)
+    return generadorDesdeBanco(banco, perfil.params?.[tipo] ?? {})
   }
   return generarEjercicio(tipo, perfil.nivel, perfil.params?.[tipo] ?? {})
 }

@@ -34,6 +34,7 @@
               "bloc": null,
               "params": {},
               "nivells": [],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -48,6 +49,7 @@
               "bloc": null,
               "params": {},
               "nivells": [],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -62,6 +64,7 @@
               "bloc": null,
               "params": {},
               "nivells": [],
+              "descripcio": null,
               "activo": true
             }
           ]
@@ -236,6 +239,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -289,6 +293,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -348,6 +353,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -362,6 +368,7 @@
               "bloc": null,
               "params": {},
               "nivells": [],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -376,6 +383,7 @@
               "bloc": null,
               "params": {},
               "nivells": [],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -423,6 +431,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -467,6 +476,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -493,6 +503,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -526,6 +537,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -556,6 +568,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -692,6 +705,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -795,6 +809,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -839,6 +854,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -939,6 +955,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -1007,6 +1024,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -1115,6 +1133,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             }
           ]
@@ -1139,6 +1158,7 @@
               "bloc": null,
               "params": {},
               "nivells": [],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -1153,6 +1173,7 @@
               "bloc": null,
               "params": {},
               "nivells": [],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -1167,6 +1188,7 @@
               "bloc": null,
               "params": {},
               "nivells": [],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -1181,6 +1203,7 @@
               "bloc": null,
               "params": {},
               "nivells": [],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -1227,6 +1250,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             }
           ]
@@ -1251,6 +1275,7 @@
               "bloc": null,
               "params": {},
               "nivells": [],
+              "descripcio": null,
               "activo": true
             }
           ]
@@ -1312,6 +1337,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -1341,6 +1367,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             }
           ]
@@ -1396,6 +1423,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -1435,6 +1463,7 @@
                   ]
                 }
               ],
+              "descripcio": null,
               "activo": true
             },
             {
@@ -1477,6 +1506,95 @@
                   ]
                 }
               ],
+              "descripcio": null,
+              "activo": true
+            }
+          ]
+        },
+        {
+          "id": "reptes",
+          "nombre": "Reptes",
+          "icono": "🧭",
+          "color": "#26a69a",
+          "sombra": "#00796b",
+          "activo": true,
+          "modos": [
+            {
+              "id": "expedient-1492",
+              "nombre": "Expedient 1492",
+              "color": "#5c6bc0",
+              "sombra": "#283593",
+              "operaciones": [
+                "reptes-pregunta",
+                "mapa-punt"
+              ],
+              "banco": "reptes-expedient-1492-6",
+              "bloc": null,
+              "params": {
+                "reptes-pregunta": {
+                  "temes": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "mapa-punt": {
+                  "temes": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              "nivells": [
+                {
+                  "operaciones": [
+                    "reptes-pregunta",
+                    "mapa-punt",
+                    "mapa-numero"
+                  ],
+                  "params": {
+                    "reptes-pregunta": {
+                      "temes": [
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    },
+                    "mapa-punt": {
+                      "temes": [
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    },
+                    "mapa-numero": {
+                      "temes": [
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  },
+                  "obert": true,
+                  "descripcio": "Colom i la conquesta: les noves rutes de Portugal i Castella, el viatge de Colom, la conquesta de Mèxic i del Perú i les conseqüències."
+                },
+                {
+                  "operaciones": [
+                    "reptes-pregunta",
+                    "mapa-numero",
+                    "mapa-taula",
+                    "mapa-ruta"
+                  ],
+                  "params": {},
+                  "obert": true,
+                  "descripcio": "Com l'examen: preguntes de tot el tema barrejades (també dels Reis Catòlics i altres dades de l'examen) i el mapa per completar."
+                }
+              ],
+              "descripcio": "Abans de Colom: les etapes de la història i els segles, els invents per navegar, la Ruta de la Seda i Marco Polo.",
               "activo": true
             }
           ]
@@ -1499,6 +1617,7 @@
             "be"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1510,6 +1629,7 @@
             "bé"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1521,6 +1641,7 @@
             "be"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1532,6 +1653,7 @@
             "déu"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1543,6 +1665,7 @@
             "deu"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1554,6 +1677,7 @@
             "déu"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1565,6 +1689,7 @@
             "es"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1576,6 +1701,7 @@
             "és"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1587,6 +1713,7 @@
             "es"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1598,6 +1725,7 @@
             "ma"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1609,6 +1737,7 @@
             "ma"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1620,6 +1749,7 @@
             "més"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1631,6 +1761,7 @@
             "mes"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1642,6 +1773,7 @@
             "més"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1653,6 +1785,7 @@
             "mes"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1664,6 +1797,7 @@
             "mon"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1675,6 +1809,7 @@
             "mon"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1686,6 +1821,7 @@
             "pel"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1697,6 +1833,7 @@
             "pèl"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1708,6 +1845,7 @@
             "pels"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1719,6 +1857,7 @@
             "pèl"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1730,6 +1869,7 @@
             "Que"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1741,6 +1881,7 @@
             "què"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1752,6 +1893,7 @@
             "que"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1763,6 +1905,7 @@
             "què"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1774,6 +1917,7 @@
             "se"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1785,6 +1929,7 @@
             "sé"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1796,6 +1941,7 @@
             "se"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1807,6 +1953,7 @@
             "Sí"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1818,6 +1965,7 @@
             "Si"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1829,6 +1977,7 @@
             "sí"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1840,6 +1989,7 @@
             "sòl"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1851,6 +2001,7 @@
             "sol"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1862,6 +2013,7 @@
             "sòl"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1873,6 +2025,7 @@
             "son"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1884,6 +2037,7 @@
             "són"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1895,6 +2049,7 @@
             "son"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1906,6 +2061,7 @@
             "te"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1917,6 +2073,7 @@
             "té"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1928,6 +2085,7 @@
             "te"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1939,6 +2097,7 @@
             "Ús"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1950,6 +2109,7 @@
             "us"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1961,6 +2121,7 @@
             "us"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1972,6 +2133,7 @@
             "vos"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         }
       ]
@@ -1987,6 +2149,7 @@
           "respuesta": "seguir recte",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -1995,6 +2158,7 @@
           "respuesta": "seguir endavant",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2003,6 +2167,7 @@
           "respuesta": "girar a l'esquerra",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2011,6 +2176,7 @@
           "respuesta": "girar a la dreta",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2019,6 +2185,7 @@
           "respuesta": "seguir per un carrer",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2027,6 +2194,7 @@
           "respuesta": "creuar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2035,6 +2203,7 @@
           "respuesta": "travessar, passar a través",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2043,6 +2212,7 @@
           "respuesta": "passar per davant",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2051,6 +2221,7 @@
           "respuesta": "agafar el primer carrer",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2059,6 +2230,7 @@
           "respuesta": "a la teva esquerra",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2067,6 +2239,7 @@
           "respuesta": "a la teva dreta",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2075,6 +2248,7 @@
           "respuesta": "semàfors",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2083,6 +2257,7 @@
           "respuesta": "rotonda",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2091,6 +2266,7 @@
           "respuesta": "cantonada",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2099,6 +2275,7 @@
           "respuesta": "carrer",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2107,6 +2284,7 @@
           "respuesta": "avinguda",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2115,6 +2293,7 @@
           "respuesta": "carretera",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2123,6 +2302,7 @@
           "respuesta": "plaça",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2131,6 +2311,7 @@
           "respuesta": "pont",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2139,6 +2320,7 @@
           "respuesta": "túnel",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2147,6 +2329,7 @@
           "respuesta": "cova",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2155,6 +2338,7 @@
           "respuesta": "al costat de",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2163,6 +2347,7 @@
           "respuesta": "a l'altra banda de, davant per davant de",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2171,6 +2356,7 @@
           "respuesta": "entre",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2179,6 +2365,7 @@
           "respuesta": "darrere de",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2187,6 +2374,7 @@
           "respuesta": "davant de",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2195,6 +2383,7 @@
           "respuesta": "ajuntament",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2203,6 +2392,7 @@
           "respuesta": "piscina",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2211,6 +2401,7 @@
           "respuesta": "bolera",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2219,6 +2410,7 @@
           "respuesta": "pista de gel",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2227,6 +2419,7 @@
           "respuesta": "galeria d'art",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2235,6 +2428,7 @@
           "respuesta": "poliesportiu",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2243,6 +2437,7 @@
           "respuesta": "estadi de futbol",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2251,6 +2446,7 @@
           "respuesta": "menjar per emportar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2259,6 +2455,7 @@
           "respuesta": "cibercafè",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2267,6 +2464,7 @@
           "respuesta": "farmàcia",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2275,6 +2473,7 @@
           "respuesta": "oficina de correus",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2283,6 +2482,7 @@
           "respuesta": "biblioteca",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2291,6 +2491,7 @@
           "respuesta": "parada d'autobús",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2299,6 +2500,7 @@
           "respuesta": "comissaria",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2307,6 +2509,7 @@
           "respuesta": "museu",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2315,6 +2518,7 @@
           "respuesta": "supermercat",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2323,6 +2527,7 @@
           "respuesta": "església",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2331,6 +2536,7 @@
           "respuesta": "aparcament",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2339,6 +2545,7 @@
           "respuesta": "botiga d'animals",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2347,6 +2554,7 @@
           "respuesta": "escola",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2355,6 +2563,7 @@
           "respuesta": "banc",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2363,6 +2572,7 @@
           "respuesta": "teatre",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         }
       ]
@@ -2389,6 +2599,7 @@
             "Astenosfera"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2402,6 +2613,7 @@
             "Astenosfera"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2415,6 +2627,7 @@
             "Litosfera"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2428,6 +2641,7 @@
             "100 km"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2441,6 +2655,7 @@
             "De sòl"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2454,6 +2669,7 @@
             "Mica, calcita i granit"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2467,6 +2683,7 @@
             "La lava"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2480,6 +2697,7 @@
             "100 ºC"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2493,6 +2711,7 @@
             "Granit"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2506,6 +2725,7 @@
             "Roca"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2519,6 +2739,7 @@
             "Els éssers vius"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2532,6 +2753,7 @@
             "La geosfera"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2545,6 +2767,7 @@
             "Sedimentació"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2558,6 +2781,7 @@
             "Sedimentació"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2571,6 +2795,7 @@
             "Meteorització"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2584,6 +2809,7 @@
             "Els éssers vius"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2597,6 +2823,7 @@
             "Desembocadura"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2610,6 +2837,7 @@
             "Naixement"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2623,6 +2851,7 @@
             "El terratrèmol"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2636,6 +2865,7 @@
             "Es fonen"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2649,6 +2879,7 @@
             "Es converteix en vapor"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2662,6 +2893,7 @@
             "Els núvols"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2675,6 +2907,7 @@
             "Només llegir llibres"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2688,6 +2921,7 @@
             "Els tipus de volcans"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2701,6 +2935,7 @@
             "Es forma una dorsal oceànica"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2714,6 +2949,7 @@
             "No passa res"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2727,6 +2963,7 @@
             "Es formen dorsals oceàniques"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2740,6 +2977,7 @@
             "Les illes Balears"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2753,6 +2991,7 @@
             "Al centre dels continents"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2766,6 +3005,7 @@
             "Un tipus de roca"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2779,6 +3019,7 @@
             "El telescopi"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2792,6 +3033,7 @@
             "La dorsal"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2805,6 +3047,7 @@
             "La falla"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2818,6 +3061,7 @@
             "Curs baix"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2831,6 +3075,7 @@
             "Afluent"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2844,6 +3089,7 @@
             "Embassaments"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2857,6 +3103,7 @@
             "Meandre"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2870,6 +3117,7 @@
             "Falla"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2883,6 +3131,7 @@
             "Cràter"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2896,6 +3145,7 @@
             "Naixement"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2909,6 +3159,7 @@
             "Estalactites"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2922,6 +3173,7 @@
             "Del nombre d'animals"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2935,6 +3187,7 @@
             "Rifts"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2948,6 +3201,7 @@
             "Cràters"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2961,6 +3215,7 @@
             "Delta"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2974,6 +3229,7 @@
             "Falla"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -2987,6 +3243,7 @@
             "Con volcànic"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3000,6 +3257,7 @@
             "Magma"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3013,6 +3271,7 @@
             "Falla"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3026,6 +3285,7 @@
             "Plecs"
           ],
           "alternativas": null,
+          "tema": null,
           "activo": true
         }
       ]
@@ -3041,6 +3301,7 @@
           "respuesta": "6",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3049,6 +3310,7 @@
           "respuesta": "54",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3057,6 +3319,7 @@
           "respuesta": "90",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3065,6 +3328,7 @@
           "respuesta": "67",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3073,6 +3337,7 @@
           "respuesta": "28",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3081,6 +3346,7 @@
           "respuesta": "6",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3089,6 +3355,7 @@
           "respuesta": "105",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3097,6 +3364,7 @@
           "respuesta": "35",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3105,6 +3373,7 @@
           "respuesta": "70",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3113,6 +3382,7 @@
           "respuesta": "24",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3121,6 +3391,7 @@
           "respuesta": "275",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3129,6 +3400,7 @@
           "respuesta": "42",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3137,6 +3409,7 @@
           "respuesta": "54",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3145,6 +3418,7 @@
           "respuesta": "263",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3153,6 +3427,7 @@
           "respuesta": "5",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3161,6 +3436,7 @@
           "respuesta": "336",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3169,6 +3445,7 @@
           "respuesta": "80",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3177,6 +3454,7 @@
           "respuesta": "12",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3185,6 +3463,7 @@
           "respuesta": "300",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3193,6 +3472,7 @@
           "respuesta": "28",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3201,6 +3481,7 @@
           "respuesta": "67",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3209,6 +3490,7 @@
           "respuesta": "36",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3217,6 +3499,7 @@
           "respuesta": "135",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3225,6 +3508,7 @@
           "respuesta": "150",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3233,6 +3517,7 @@
           "respuesta": "210",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3241,6 +3526,7 @@
           "respuesta": "12",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3249,6 +3535,7 @@
           "respuesta": "45",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3257,6 +3544,7 @@
           "respuesta": "5",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3265,6 +3553,7 @@
           "respuesta": "1400",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3273,6 +3562,7 @@
           "respuesta": "75",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3281,6 +3571,7 @@
           "respuesta": "360",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3289,6 +3580,7 @@
           "respuesta": "24",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3297,6 +3589,7 @@
           "respuesta": "15",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3305,6 +3598,7 @@
           "respuesta": "168",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3313,6 +3607,7 @@
           "respuesta": "422",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3321,6 +3616,7 @@
           "respuesta": "168",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3329,6 +3625,7 @@
           "respuesta": "275",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3337,6 +3634,7 @@
           "respuesta": "22",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3345,6 +3643,7 @@
           "respuesta": "170",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3353,6 +3652,7 @@
           "respuesta": "34",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3361,6 +3661,7 @@
           "respuesta": "24",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3369,6 +3670,7 @@
           "respuesta": "195",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3377,6 +3679,7 @@
           "respuesta": "6",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3385,6 +3688,7 @@
           "respuesta": "360",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3393,6 +3697,7 @@
           "respuesta": "345",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3401,6 +3706,7 @@
           "respuesta": "24",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3409,6 +3715,7 @@
           "respuesta": "624",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3417,6 +3724,7 @@
           "respuesta": "63",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3425,6 +3733,7 @@
           "respuesta": "60",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3433,6 +3742,7 @@
           "respuesta": "6",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3441,6 +3751,7 @@
           "respuesta": "16",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3449,6 +3760,7 @@
           "respuesta": "40",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3457,6 +3769,7 @@
           "respuesta": "2400",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3465,6 +3778,7 @@
           "respuesta": "50",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3473,6 +3787,7 @@
           "respuesta": "648",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3481,6 +3796,7 @@
           "respuesta": "90",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3489,6 +3805,7 @@
           "respuesta": "415",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3497,6 +3814,7 @@
           "respuesta": "50",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3505,6 +3823,7 @@
           "respuesta": "30",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3513,6 +3832,7 @@
           "respuesta": "420",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3521,6 +3841,7 @@
           "respuesta": "90",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3529,6 +3850,7 @@
           "respuesta": "27",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3537,6 +3859,7 @@
           "respuesta": "0.75",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3545,6 +3868,7 @@
           "respuesta": "400",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3553,6 +3877,7 @@
           "respuesta": "7180",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3561,6 +3886,7 @@
           "respuesta": "545",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3569,6 +3895,7 @@
           "respuesta": "1544.4",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3577,6 +3904,7 @@
           "respuesta": "1624.5",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3585,6 +3913,7 @@
           "respuesta": "3.65",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3593,6 +3922,7 @@
           "respuesta": "1250",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3601,6 +3931,7 @@
           "respuesta": "580",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3609,6 +3940,7 @@
           "respuesta": "460",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3617,6 +3949,7 @@
           "respuesta": "7.5",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3625,6 +3958,7 @@
           "respuesta": "1485",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3633,6 +3967,7 @@
           "respuesta": "13.5",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3641,6 +3976,7 @@
           "respuesta": "4188",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         }
       ]
@@ -3656,6 +3992,7 @@
           "respuesta": "60",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3664,6 +4001,7 @@
           "respuesta": "14",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3672,6 +4010,7 @@
           "respuesta": "360",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3680,6 +4019,7 @@
           "respuesta": "8",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3688,6 +4028,7 @@
           "respuesta": "3480",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3696,6 +4037,7 @@
           "respuesta": "240",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3704,6 +4046,7 @@
           "respuesta": "6",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3712,6 +4055,7 @@
           "respuesta": "14400",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3720,6 +4064,7 @@
           "respuesta": "90",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3728,6 +4073,7 @@
           "respuesta": "1620",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3736,6 +4082,7 @@
           "respuesta": "15",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3744,6 +4091,7 @@
           "respuesta": "216",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3752,6 +4100,7 @@
           "respuesta": "40",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3760,6 +4109,7 @@
           "respuesta": "9",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3768,6 +4118,7 @@
           "respuesta": "77",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3776,6 +4127,7 @@
           "respuesta": "30",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3784,6 +4136,7 @@
           "respuesta": "10",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3792,6 +4145,7 @@
           "respuesta": "126",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3800,6 +4154,7 @@
           "respuesta": "16",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3808,6 +4163,7 @@
           "respuesta": "450",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3816,6 +4172,7 @@
           "respuesta": "500",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3824,6 +4181,7 @@
           "respuesta": "27",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3832,6 +4190,7 @@
           "respuesta": "30",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3840,6 +4199,7 @@
           "respuesta": "63",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3848,6 +4208,7 @@
           "respuesta": "18",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3856,6 +4217,7 @@
           "respuesta": "60",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3864,6 +4226,7 @@
           "respuesta": "4",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3872,6 +4235,7 @@
           "respuesta": "7",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3880,6 +4244,7 @@
           "respuesta": "12",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3888,6 +4253,7 @@
           "respuesta": "6",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3896,6 +4262,7 @@
           "respuesta": "2500",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3904,6 +4271,7 @@
           "respuesta": "80",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3912,6 +4280,7 @@
           "respuesta": "135",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3920,6 +4289,7 @@
           "respuesta": "90",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3928,6 +4298,7 @@
           "respuesta": "40",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3936,6 +4307,7 @@
           "respuesta": "84",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3944,6 +4316,7 @@
           "respuesta": "200",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3952,6 +4325,7 @@
           "respuesta": "384",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3960,6 +4334,7 @@
           "respuesta": "64",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3968,6 +4343,7 @@
           "respuesta": "2",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3976,6 +4352,7 @@
           "respuesta": "60",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3984,6 +4361,7 @@
           "respuesta": "81",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -3992,6 +4370,7 @@
           "respuesta": "8",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4000,6 +4379,7 @@
           "respuesta": "4",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4008,6 +4388,7 @@
           "respuesta": "21",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4016,6 +4397,7 @@
           "respuesta": "120",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4024,6 +4406,7 @@
           "respuesta": "180",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4032,6 +4415,7 @@
           "respuesta": "20",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4040,6 +4424,7 @@
           "respuesta": "180",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4048,6 +4433,7 @@
           "respuesta": "375",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4056,6 +4442,7 @@
           "respuesta": "48",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4064,6 +4451,7 @@
           "respuesta": "3",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4072,6 +4460,7 @@
           "respuesta": "41",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4080,6 +4469,7 @@
           "respuesta": "8",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4088,6 +4478,7 @@
           "respuesta": "720",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4096,6 +4487,7 @@
           "respuesta": "17",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4104,6 +4496,7 @@
           "respuesta": "405",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4112,6 +4505,7 @@
           "respuesta": "216",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4120,6 +4514,7 @@
           "respuesta": "310",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4128,6 +4523,7 @@
           "respuesta": "13",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4136,6 +4532,7 @@
           "respuesta": "8",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4144,6 +4541,7 @@
           "respuesta": "1195",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4152,6 +4550,7 @@
           "respuesta": "31.25",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4160,6 +4559,7 @@
           "respuesta": "4205",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4168,6 +4568,7 @@
           "respuesta": "35.75",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4176,6 +4577,7 @@
           "respuesta": "800",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4184,6 +4586,7 @@
           "respuesta": "2000",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4192,6 +4595,7 @@
           "respuesta": "2",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4200,6 +4604,7 @@
           "respuesta": "15575",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4208,6 +4613,7 @@
           "respuesta": "725",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4216,6 +4622,7 @@
           "respuesta": "1539.85",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4224,6 +4631,7 @@
           "respuesta": "2500",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4232,6 +4640,7 @@
           "respuesta": "7.1",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4240,6 +4649,7 @@
           "respuesta": "9929",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4248,6 +4658,7 @@
           "respuesta": "695.51",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4256,6 +4667,7 @@
           "respuesta": "49900",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4264,6 +4676,1589 @@
           "respuesta": "50",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
+          "activo": true
+        }
+      ]
+    },
+    {
+      "slug": "reptes-expedient-1492-6",
+      "nombre": "Reptes: Expedient 1492 (6è)",
+      "formato": "opcio_multiple",
+      "preguntas": [
+        {
+          "orden": 1,
+          "enunciado": "En quina etapa de la història situem el descobriment d'Amèrica?",
+          "respuesta": "Edat Moderna",
+          "opciones": [
+            "Edat Moderna",
+            "Edat Mitjana",
+            "Edat Contemporània",
+            "Edat Antiga",
+            "Prehistòria"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 2,
+          "enunciado": "Quin fet marca el començament de l'Edat Moderna?",
+          "respuesta": "El descobriment d'Amèrica (1492)",
+          "opciones": [
+            "El descobriment d'Amèrica (1492)",
+            "La caiguda de l'Imperi Romà (476)",
+            "La Revolució Francesa (1789)",
+            "L'aparició de l'escriptura",
+            "La invenció de la roda"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 3,
+          "enunciado": "Quin fet marca el final de l'Edat Moderna?",
+          "respuesta": "La Revolució Francesa (1789)",
+          "opciones": [
+            "La Revolució Francesa (1789)",
+            "El descobriment d'Amèrica (1492)",
+            "La caiguda de l'Imperi Romà (476)",
+            "L'aparició de l'escriptura",
+            "La construcció de les piràmides d'Egipte"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 4,
+          "enunciado": "Quina etapa de la història va just abans de l'Edat Moderna?",
+          "respuesta": "Edat Mitjana",
+          "opciones": [
+            "Edat Mitjana",
+            "Edat Antiga",
+            "Prehistòria",
+            "Edat Contemporània",
+            "L'època dels dinosaures"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 5,
+          "enunciado": "Quina etapa de la història comença amb la Revolució Francesa?",
+          "respuesta": "Edat Contemporània",
+          "opciones": [
+            "Edat Contemporània",
+            "Edat Moderna",
+            "Edat Mitjana",
+            "Edat Antiga",
+            "Prehistòria"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 6,
+          "enunciado": "Quin fet separa l'Edat Antiga de l'Edat Mitjana?",
+          "respuesta": "La caiguda de l'Imperi Romà (476)",
+          "opciones": [
+            "La caiguda de l'Imperi Romà (476)",
+            "El descobriment d'Amèrica (1492)",
+            "La Revolució Francesa (1789)",
+            "L'aparició de l'escriptura",
+            "El viatge de Marco Polo"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 7,
+          "enunciado": "Quin fet marca el final de la Prehistòria?",
+          "respuesta": "L'aparició de l'escriptura",
+          "opciones": [
+            "L'aparició de l'escriptura",
+            "La invenció de la roda",
+            "La caiguda de l'Imperi Romà",
+            "El descobriment d'Amèrica",
+            "La Revolució Francesa"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 8,
+          "enunciado": "A quina etapa de la història pertany la construcció d'un castell medieval?",
+          "respuesta": "Edat Mitjana",
+          "opciones": [
+            "Edat Mitjana",
+            "Edat Moderna",
+            "Edat Antiga",
+            "Prehistòria",
+            "Edat Contemporània"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 9,
+          "enunciado": "A quin segle pertany l'any 1492?",
+          "respuesta": "Segle XV",
+          "opciones": [
+            "Segle XV",
+            "Segle XIV",
+            "Segle XVI",
+            "Segle XIX",
+            "Segle IV"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 10,
+          "enunciado": "A quin segle pertany l'any 1789?",
+          "respuesta": "Segle XVIII",
+          "opciones": [
+            "Segle XVIII",
+            "Segle XVII",
+            "Segle XIX",
+            "Segle VII",
+            "Segle XVI"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 11,
+          "enunciado": "A quin segle pertany l'any 1700?",
+          "respuesta": "Segle XVII",
+          "opciones": [
+            "Segle XVII",
+            "Segle XVIII",
+            "Segle XVI",
+            "Segle VII",
+            "Segle XIX"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 12,
+          "enunciado": "A quin segle pertany l'any 1558?",
+          "respuesta": "Segle XVI",
+          "opciones": [
+            "Segle XVI",
+            "Segle XV",
+            "Segle XVII",
+            "Segle V",
+            "Segle XVIII"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 13,
+          "enunciado": "Quants anys té un segle?",
+          "respuesta": "100 anys",
+          "opciones": [
+            "100 anys",
+            "10 anys",
+            "1.000 anys",
+            "50 anys",
+            "12 anys"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 14,
+          "enunciado": "Quants anys té una dècada?",
+          "respuesta": "10 anys",
+          "opciones": [
+            "10 anys",
+            "100 anys",
+            "1 any",
+            "12 anys",
+            "1.000 anys"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 15,
+          "enunciado": "Quants anys són tres segles i mig?",
+          "respuesta": "350 anys",
+          "opciones": [
+            "350 anys",
+            "300 anys",
+            "35 anys",
+            "3.500 anys",
+            "305 anys"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 16,
+          "enunciado": "Durant quins segles transcorre l'Edat Moderna?",
+          "respuesta": "Segles XV, XVI, XVII i XVIII",
+          "opciones": [
+            "Segles XV, XVI, XVII i XVIII",
+            "Segles XI, XII, XIII i XIV",
+            "Segles XIX, XX i XXI",
+            "Segles V, VI, VII i VIII",
+            "Segles I, II, III i IV"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 17,
+          "enunciado": "Quants anys falten de 1492 fins a 1500?",
+          "respuesta": "8 anys",
+          "opciones": [
+            "8 anys",
+            "18 anys",
+            "10 anys",
+            "92 anys",
+            "108 anys"
+          ],
+          "alternativas": null,
+          "tema": 1,
+          "activo": true
+        },
+        {
+          "orden": 18,
+          "enunciado": "Per a què servia la brúixola?",
+          "respuesta": "Per orientar-se: la seva agulla assenyala el nord",
+          "opciones": [
+            "Per orientar-se: la seva agulla assenyala el nord",
+            "Per calcular la posició a partir dels astres",
+            "Per fer còpies de llibres",
+            "Per veure les estrelles de prop",
+            "Per mesurar la temperatura"
+          ],
+          "alternativas": null,
+          "tema": 2,
+          "activo": true
+        },
+        {
+          "orden": 19,
+          "enunciado": "Quin aparell permetia calcular la posició del vaixell observant els astres?",
+          "respuesta": "L'astrolabi",
+          "opciones": [
+            "L'astrolabi",
+            "La brúixola",
+            "La impremta",
+            "El microscopi",
+            "El parallamps"
+          ],
+          "alternativas": null,
+          "tema": 2,
+          "activo": true
+        },
+        {
+          "orden": 20,
+          "enunciado": "Quin invent va ajudar a difondre el coneixement fent còpies de llibres?",
+          "respuesta": "La impremta",
+          "opciones": [
+            "La impremta",
+            "L'astrolabi",
+            "La caravel·la",
+            "La brúixola",
+            "La màquina de vapor"
+          ],
+          "alternativas": null,
+          "tema": 2,
+          "activo": true
+        },
+        {
+          "orden": 21,
+          "enunciado": "Què era una caravel·la?",
+          "respuesta": "Un vaixell lleuger i ràpid",
+          "opciones": [
+            "Un vaixell lleuger i ràpid",
+            "Un aparell per orientar-se",
+            "Un mapa del món",
+            "Un llibre de viatges",
+            "Un camell de la Ruta de la Seda"
+          ],
+          "alternativas": null,
+          "tema": 2,
+          "activo": true
+        },
+        {
+          "orden": 22,
+          "enunciado": "Com s'anomena l'art de dibuixar mapes?",
+          "respuesta": "Cartografia",
+          "opciones": [
+            "Cartografia",
+            "Astronomia",
+            "Arqueologia",
+            "Geologia",
+            "Fotografia"
+          ],
+          "alternativas": null,
+          "tema": 2,
+          "activo": true
+        },
+        {
+          "orden": 23,
+          "enunciado": "Per a què servia l'astrolabi?",
+          "respuesta": "Per calcular la posició",
+          "opciones": [
+            "Per calcular la posició",
+            "Per difondre el coneixement",
+            "Per fer còpies de llibres",
+            "Per conservar les espècies",
+            "Per curar malalties"
+          ],
+          "alternativas": null,
+          "tema": 2,
+          "activo": true
+        },
+        {
+          "orden": 24,
+          "enunciado": "Quin d'aquests invents NO és de l'Edat Moderna?",
+          "respuesta": "El GPS",
+          "opciones": [
+            "El GPS",
+            "El telescopi",
+            "El microscopi",
+            "La màquina de vapor",
+            "El parallamps"
+          ],
+          "alternativas": null,
+          "tema": 2,
+          "activo": true
+        },
+        {
+          "orden": 25,
+          "enunciado": "Quin parell d'instruments ajudava els navegants a orientar-se en alta mar?",
+          "respuesta": "La brúixola i l'astrolabi",
+          "opciones": [
+            "La brúixola i l'astrolabi",
+            "El radar i el GPS",
+            "El telescopi i el microscopi",
+            "La impremta i el parallamps",
+            "El termoscopi i el globus aerostàtic"
+          ],
+          "alternativas": null,
+          "tema": 2,
+          "activo": true
+        },
+        {
+          "orden": 26,
+          "enunciado": "Quin tipus de vaixell feien servir els grans navegants del segle XV?",
+          "respuesta": "La caravel·la",
+          "opciones": [
+            "La caravel·la",
+            "El vaixell de vapor",
+            "El submarí",
+            "La galera romana",
+            "El transatlàntic de motor"
+          ],
+          "alternativas": null,
+          "tema": 2,
+          "activo": true
+        },
+        {
+          "orden": 27,
+          "enunciado": "Què era la Ruta de la Seda?",
+          "respuesta": "Una xarxa de camins comercials entre Àsia i Europa",
+          "opciones": [
+            "Una xarxa de camins comercials entre Àsia i Europa",
+            "Una ruta per mar cap a Amèrica",
+            "Un camí per anar d'Europa a Àfrica",
+            "Una carretera de l'Imperi Romà",
+            "La ruta de Colom per l'Atlàntic"
+          ],
+          "alternativas": null,
+          "tema": 3,
+          "activo": true
+        },
+        {
+          "orden": 28,
+          "enunciado": "Quins productes circulaven per la Ruta de la Seda?",
+          "respuesta": "Seda, espècies, ceràmica i ivori",
+          "opciones": [
+            "Seda, espècies, ceràmica i ivori",
+            "Patates, tomàquets i cacau",
+            "Petroli, gas i carbó",
+            "Blat de moro, tabac i xocolata",
+            "Ordinadors, mòbils i televisors"
+          ],
+          "alternativas": null,
+          "tema": 3,
+          "activo": true
+        },
+        {
+          "orden": 29,
+          "enunciado": "Per què pujava tant el preu dels productes que arribaven d'Àsia?",
+          "respuesta": "Perquè cada intermediari hi afegia un marge de benefici",
+          "opciones": [
+            "Perquè cada intermediari hi afegia un marge de benefici",
+            "Perquè es feien malbé pel camí",
+            "Perquè els reis cobraven per veure'ls",
+            "Perquè es portaven en vaixells de vapor",
+            "Perquè només es venien a Amèrica"
+          ],
+          "alternativas": null,
+          "tema": 3,
+          "activo": true
+        },
+        {
+          "orden": 30,
+          "enunciado": "Per què els europeus volien arribar a Àsia directament?",
+          "respuesta": "Per estalviar-se els intermediaris",
+          "opciones": [
+            "Per estalviar-se els intermediaris",
+            "Per conquerir l'imperi asteca",
+            "Per trobar petroli",
+            "Per fugir del fred",
+            "Per visitar Amèrica"
+          ],
+          "alternativas": null,
+          "tema": 3,
+          "activo": true
+        },
+        {
+          "orden": 31,
+          "enunciado": "Per què la Ruta de la Seda era complicada?",
+          "respuesta": "Perquè era molt llarga, difícil i cara",
+          "opciones": [
+            "Perquè era molt llarga, difícil i cara",
+            "Perquè era massa curta",
+            "Perquè només es podia fer en vaixell",
+            "Perquè estava prohibida a Europa",
+            "Perquè no passava per cap ciutat"
+          ],
+          "alternativas": null,
+          "tema": 3,
+          "activo": true
+        },
+        {
+          "orden": 32,
+          "enunciado": "Quina d'aquestes ciutats era a la Ruta de la Seda?",
+          "respuesta": "Samarcanda",
+          "opciones": [
+            "Samarcanda",
+            "Palos",
+            "Lisboa",
+            "Tenochtitlan",
+            "Santo Domingo"
+          ],
+          "alternativas": null,
+          "tema": 3,
+          "activo": true
+        },
+        {
+          "orden": 33,
+          "enunciado": "D'on era Marco Polo?",
+          "respuesta": "De Venècia",
+          "opciones": [
+            "De Venècia",
+            "De Lisboa",
+            "De Palos",
+            "De Pequín",
+            "De Samarcanda"
+          ],
+          "alternativas": null,
+          "tema": 3,
+          "activo": true
+        },
+        {
+          "orden": 34,
+          "enunciado": "En quin any va néixer Marco Polo?",
+          "respuesta": "1254",
+          "opciones": [
+            "1254",
+            "1492",
+            "1271",
+            "1295",
+            "1524"
+          ],
+          "alternativas": null,
+          "tema": 3,
+          "activo": true
+        },
+        {
+          "orden": 35,
+          "enunciado": "Amb qui va viatjar Marco Polo fins a la Xina?",
+          "respuesta": "Amb el seu pare i el seu oncle",
+          "opciones": [
+            "Amb el seu pare i el seu oncle",
+            "Amb Cristòfor Colom",
+            "Amb Vasco da Gama",
+            "Amb els Reis Catòlics",
+            "Sol, quan tenia 10 anys"
+          ],
+          "alternativas": null,
+          "tema": 3,
+          "activo": true
+        },
+        {
+          "orden": 36,
+          "enunciado": "Qui era Kublai Khan?",
+          "respuesta": "L'emperador de la Xina",
+          "opciones": [
+            "L'emperador de la Xina",
+            "Un comerciant venecià",
+            "Un navegant portuguès",
+            "L'emperador asteca",
+            "El rei de Castella"
+          ],
+          "alternativas": null,
+          "tema": 3,
+          "activo": true
+        },
+        {
+          "orden": 37,
+          "enunciado": "Com es diu el llibre on Marco Polo explica les seves aventures?",
+          "respuesta": "Il Milione",
+          "opciones": [
+            "Il Milione",
+            "El Quixot",
+            "El diari de bord de Colom",
+            "Les Capitulacions de Santa Fe",
+            "La Ruta de la Seda"
+          ],
+          "alternativas": null,
+          "tema": 3,
+          "activo": true
+        },
+        {
+          "orden": 38,
+          "enunciado": "Com es diu avui la ciutat de Cambaluc que va descriure Marco Polo?",
+          "respuesta": "Pequín",
+          "opciones": [
+            "Pequín",
+            "Venècia",
+            "Samarcanda",
+            "Istanbul",
+            "Calicut"
+          ],
+          "alternativas": null,
+          "tema": 3,
+          "activo": true
+        },
+        {
+          "orden": 39,
+          "enunciado": "A quin navegant va influir el llibre de Marco Polo?",
+          "respuesta": "A Cristòfor Colom",
+          "opciones": [
+            "A Cristòfor Colom",
+            "A Moctezuma",
+            "A Atahualpa",
+            "A Kublai Khan",
+            "A Huáscar"
+          ],
+          "alternativas": null,
+          "tema": 3,
+          "activo": true
+        },
+        {
+          "orden": 40,
+          "enunciado": "Quant de temps va estar Marco Polo fora de Venècia?",
+          "respuesta": "Gairebé 20 anys",
+          "opciones": [
+            "Gairebé 20 anys",
+            "2 anys",
+            "6 mesos",
+            "100 anys",
+            "Una setmana"
+          ],
+          "alternativas": null,
+          "tema": 3,
+          "activo": true
+        },
+        {
+          "orden": 41,
+          "enunciado": "Quina ruta va seguir Portugal per arribar a l'Índia?",
+          "respuesta": "Vorejar l'Àfrica cap al sud",
+          "opciones": [
+            "Vorejar l'Àfrica cap al sud",
+            "Navegar cap a l'oest per l'Atlàntic",
+            "Seguir la Ruta de la Seda",
+            "Travessar el Pacífic",
+            "Anar cap al nord, pel gel"
+          ],
+          "alternativas": null,
+          "tema": 4,
+          "activo": true
+        },
+        {
+          "orden": 42,
+          "enunciado": "Quina ruta va triar Castella per arribar a les Índies?",
+          "respuesta": "Navegar cap a l'oest per l'oceà Atlàntic",
+          "opciones": [
+            "Navegar cap a l'oest per l'oceà Atlàntic",
+            "Vorejar l'Àfrica cap al sud",
+            "Seguir la Ruta de la Seda",
+            "Travessar el Mediterrani cap a l'est",
+            "Creuar el desert del Sàhara"
+          ],
+          "alternativas": null,
+          "tema": 4,
+          "activo": true
+        },
+        {
+          "orden": 43,
+          "enunciado": "Qui era Vasco da Gama?",
+          "respuesta": "Un navegant portuguès que va arribar a l'Índia per mar",
+          "opciones": [
+            "Un navegant portuguès que va arribar a l'Índia per mar",
+            "Un conqueridor castellà de Mèxic",
+            "Un comerciant venecià",
+            "L'emperador inca",
+            "El rei de Castella"
+          ],
+          "alternativas": null,
+          "tema": 4,
+          "activo": true
+        },
+        {
+          "orden": 44,
+          "enunciado": "Per on va passar Vasco da Gama per arribar a l'Índia?",
+          "respuesta": "Pel cap de Bona Esperança",
+          "opciones": [
+            "Pel cap de Bona Esperança",
+            "Per les Bahames",
+            "Per Tenochtitlan",
+            "Per Samarcanda",
+            "Per les illes Canàries i Cuba"
+          ],
+          "alternativas": null,
+          "tema": 4,
+          "activo": true
+        },
+        {
+          "orden": 45,
+          "enunciado": "A quina ciutat de l'Índia va arribar Vasco da Gama?",
+          "respuesta": "Calicut",
+          "opciones": [
+            "Calicut",
+            "Pequín",
+            "Venècia",
+            "Lisboa",
+            "Samarcanda"
+          ],
+          "alternativas": null,
+          "tema": 4,
+          "activo": true
+        },
+        {
+          "orden": 46,
+          "enunciado": "De quina ciutat va sortir Vasco da Gama?",
+          "respuesta": "Lisboa",
+          "opciones": [
+            "Lisboa",
+            "Palos",
+            "Venècia",
+            "Istanbul",
+            "Calicut"
+          ],
+          "alternativas": null,
+          "tema": 4,
+          "activo": true
+        },
+        {
+          "orden": 47,
+          "enunciado": "Què buscaven Portugal i Castella a finals del segle XV?",
+          "respuesta": "Una ruta nova per mar per arribar a les Índies",
+          "opciones": [
+            "Una ruta nova per mar per arribar a les Índies",
+            "Petroli a l'Àfrica",
+            "Conquerir Roma",
+            "Un camí per terra cap a Amèrica",
+            "Llocs nous per fer turisme"
+          ],
+          "alternativas": null,
+          "tema": 4,
+          "activo": true
+        },
+        {
+          "orden": 48,
+          "enunciado": "Què va proposar Cristòfor Colom?",
+          "respuesta": "Arribar a les Índies navegant cap a l'oest",
+          "opciones": [
+            "Arribar a les Índies navegant cap a l'oest",
+            "Arribar a les Índies vorejant l'Àfrica",
+            "Seguir la Ruta de la Seda",
+            "Conquerir l'imperi inca",
+            "Descobrir un continent nou"
+          ],
+          "alternativas": null,
+          "tema": 5,
+          "activo": true
+        },
+        {
+          "orden": 49,
+          "enunciado": "A qui va demanar Colom que financés el seu viatge?",
+          "respuesta": "A la Corona de Castella",
+          "opciones": [
+            "A la Corona de Castella",
+            "A Kublai Khan",
+            "A Moctezuma",
+            "A Vasco da Gama",
+            "A l'Imperi Romà"
+          ],
+          "alternativas": null,
+          "tema": 5,
+          "activo": true
+        },
+        {
+          "orden": 50,
+          "enunciado": "Com es diuen els acords entre Colom i la Corona de Castella?",
+          "respuesta": "Capitulacions de Santa Fe",
+          "opciones": [
+            "Capitulacions de Santa Fe",
+            "Il Milione",
+            "Tractat de la Seda",
+            "Diari de bord",
+            "Revolució Francesa"
+          ],
+          "alternativas": null,
+          "tema": 5,
+          "activo": true
+        },
+        {
+          "orden": 51,
+          "enunciado": "En quin any es van signar les Capitulacions de Santa Fe?",
+          "respuesta": "1492",
+          "opciones": [
+            "1492",
+            "1592",
+            "1452",
+            "1789",
+            "1519"
+          ],
+          "alternativas": null,
+          "tema": 5,
+          "activo": true
+        },
+        {
+          "orden": 52,
+          "enunciado": "Què establien les Capitulacions de Santa Fe?",
+          "respuesta": "Les condicions del viatge i els beneficis que rebria Colom",
+          "opciones": [
+            "Les condicions del viatge i els beneficis que rebria Colom",
+            "El preu de la seda a Europa",
+            "El final de l'Edat Mitjana",
+            "Les fronteres de l'imperi asteca",
+            "Les normes de la impremta"
+          ],
+          "alternativas": null,
+          "tema": 5,
+          "activo": true
+        },
+        {
+          "orden": 53,
+          "enunciado": "Quines eren les tres embarcacions del primer viatge de Colom?",
+          "respuesta": "La Santa Maria, la Pinta i la Niña",
+          "opciones": [
+            "La Santa Maria, la Pinta i la Niña",
+            "La Victòria, la Trinitat i la Concepció",
+            "La Seda, la Xina i l'Índia",
+            "La Pinta, la Niña i la Bona Esperança",
+            "La Santa Maria, la Moctezuma i la Venècia"
+          ],
+          "alternativas": null,
+          "tema": 5,
+          "activo": true
+        },
+        {
+          "orden": 54,
+          "enunciado": "De quin port va sortir Colom en el seu primer viatge?",
+          "respuesta": "Palos",
+          "opciones": [
+            "Palos",
+            "Lisboa",
+            "Venècia",
+            "Calicut",
+            "Istanbul"
+          ],
+          "alternativas": null,
+          "tema": 5,
+          "activo": true
+        },
+        {
+          "orden": 55,
+          "enunciado": "On va fer escala Colom abans de travessar l'oceà Atlàntic?",
+          "respuesta": "A les illes Canàries",
+          "opciones": [
+            "A les illes Canàries",
+            "A les Bahames",
+            "A Cuba",
+            "Al cap de Bona Esperança",
+            "A Venècia"
+          ],
+          "alternativas": null,
+          "tema": 5,
+          "activo": true
+        },
+        {
+          "orden": 56,
+          "enunciado": "Per què era important la parada a les Canàries?",
+          "respuesta": "Per carregar provisions i revisar els vaixells",
+          "opciones": [
+            "Per carregar provisions i revisar els vaixells",
+            "Per conquerir les illes",
+            "Per comprar seda",
+            "Per trobar-se amb Marco Polo",
+            "Per descansar-hi un any"
+          ],
+          "alternativas": null,
+          "tema": 5,
+          "activo": true
+        },
+        {
+          "orden": 57,
+          "enunciado": "Quin dia va arribar Colom a Amèrica en el seu primer viatge?",
+          "respuesta": "12 d'octubre de 1492",
+          "opciones": [
+            "12 d'octubre de 1492",
+            "21 d'octubre de 1492",
+            "12 de novembre de 1492",
+            "12 d'octubre de 1429",
+            "2 d'octubre de 1942"
+          ],
+          "alternativas": null,
+          "tema": 5,
+          "activo": true
+        },
+        {
+          "orden": 58,
+          "enunciado": "A quin arxipèlag va arribar Colom el 12 d'octubre de 1492?",
+          "respuesta": "Les Bahames",
+          "opciones": [
+            "Les Bahames",
+            "Les Canàries",
+            "Les Balears",
+            "Les Bermudes",
+            "Les Galápagos"
+          ],
+          "alternativas": null,
+          "tema": 5,
+          "activo": true
+        },
+        {
+          "orden": 59,
+          "enunciado": "Quines illes va visitar també Colom en el seu primer viatge?",
+          "respuesta": "Cuba i Santo Domingo",
+          "opciones": [
+            "Cuba i Santo Domingo",
+            "Mallorca i Menorca",
+            "Sicília i Sardenya",
+            "El Japó i les Filipines",
+            "Les Bermudes i les Galápagos"
+          ],
+          "alternativas": null,
+          "tema": 5,
+          "activo": true
+        },
+        {
+          "orden": 60,
+          "enunciado": "On creia Colom que havia arribat?",
+          "respuesta": "A les Índies",
+          "opciones": [
+            "A les Índies",
+            "A un continent nou anomenat Amèrica",
+            "A l'Àfrica",
+            "Al pol nord",
+            "A Europa"
+          ],
+          "alternativas": null,
+          "tema": 5,
+          "activo": true
+        },
+        {
+          "orden": 61,
+          "enunciado": "Què va passar a bord quan feia setmanes que no veien terra?",
+          "respuesta": "La tripulació es va començar a preocupar",
+          "opciones": [
+            "La tripulació es va començar a preocupar",
+            "Es van quedar sense vaixells",
+            "Van arribar a l'Índia",
+            "Van tornar a Palos",
+            "Van trobar la Ruta de la Seda"
+          ],
+          "alternativas": null,
+          "tema": 5,
+          "activo": true
+        },
+        {
+          "orden": 62,
+          "enunciado": "Què es diu que va cridar un mariner en veure l'illa?",
+          "respuesta": "Terra a la vista!",
+          "opciones": [
+            "Terra a la vista!",
+            "Tothom a terra!",
+            "Hem arribat a Venècia!",
+            "Gireu cap a l'est!",
+            "Tornem a casa!"
+          ],
+          "alternativas": null,
+          "tema": 5,
+          "activo": true
+        },
+        {
+          "orden": 63,
+          "enunciado": "Qui va dirigir la conquesta de Mèxic?",
+          "respuesta": "Hernán Cortés",
+          "opciones": [
+            "Hernán Cortés",
+            "Francisco Pizarro",
+            "Cristòfor Colom",
+            "Vasco da Gama",
+            "Atahualpa"
+          ],
+          "alternativas": null,
+          "tema": 6,
+          "activo": true
+        },
+        {
+          "orden": 64,
+          "enunciado": "Qui era Moctezuma?",
+          "respuesta": "L'emperador asteca",
+          "opciones": [
+            "L'emperador asteca",
+            "L'emperador inca",
+            "Un navegant portuguès",
+            "Un conqueridor castellà",
+            "L'emperador de la Xina"
+          ],
+          "alternativas": null,
+          "tema": 6,
+          "activo": true
+        },
+        {
+          "orden": 65,
+          "enunciado": "Com es deia la gran ciutat dels asteques?",
+          "respuesta": "Tenochtitlan",
+          "opciones": [
+            "Tenochtitlan",
+            "Cambaluc",
+            "Samarcanda",
+            "Santo Domingo",
+            "Calicut"
+          ],
+          "alternativas": null,
+          "tema": 6,
+          "activo": true
+        },
+        {
+          "orden": 66,
+          "enunciado": "En quin any va arribar Hernán Cortés a Mèxic?",
+          "respuesta": "1519",
+          "opciones": [
+            "1519",
+            "1492",
+            "1521",
+            "1789",
+            "1254"
+          ],
+          "alternativas": null,
+          "tema": 6,
+          "activo": true
+        },
+        {
+          "orden": 67,
+          "enunciado": "En quin any va caure Tenochtitlan?",
+          "respuesta": "1521",
+          "opciones": [
+            "1521",
+            "1519",
+            "1492",
+            "1512",
+            "1251"
+          ],
+          "alternativas": null,
+          "tema": 6,
+          "activo": true
+        },
+        {
+          "orden": 68,
+          "enunciado": "Qui va dirigir la conquesta del Perú?",
+          "respuesta": "Francisco Pizarro",
+          "opciones": [
+            "Francisco Pizarro",
+            "Hernán Cortés",
+            "Moctezuma",
+            "Cristòfor Colom",
+            "Marco Polo"
+          ],
+          "alternativas": null,
+          "tema": 6,
+          "activo": true
+        },
+        {
+          "orden": 69,
+          "enunciado": "Qui era Atahualpa?",
+          "respuesta": "L'emperador inca",
+          "opciones": [
+            "L'emperador inca",
+            "L'emperador asteca",
+            "Un conqueridor castellà",
+            "El rei de Portugal",
+            "Un comerciant venecià"
+          ],
+          "alternativas": null,
+          "tema": 6,
+          "activo": true
+        },
+        {
+          "orden": 70,
+          "enunciado": "Contra qui lluitava Atahualpa en la guerra civil inca?",
+          "respuesta": "Contra el seu germà Huáscar",
+          "opciones": [
+            "Contra el seu germà Huáscar",
+            "Contra Moctezuma",
+            "Contra Kublai Khan",
+            "Contra els asteques",
+            "Contra Vasco da Gama"
+          ],
+          "alternativas": null,
+          "tema": 6,
+          "activo": true
+        },
+        {
+          "orden": 71,
+          "enunciado": "Què va debilitar l'imperi inca abans de l'arribada dels castellans?",
+          "respuesta": "Una guerra civil entre dos germans",
+          "opciones": [
+            "Una guerra civil entre dos germans",
+            "Un gran terratrèmol",
+            "La Revolució Francesa",
+            "Un atac de Portugal",
+            "La invenció de la impremta"
+          ],
+          "alternativas": null,
+          "tema": 6,
+          "activo": true
+        },
+        {
+          "orden": 72,
+          "enunciado": "Què li va passar a Atahualpa?",
+          "respuesta": "Va ser capturat pels castellans",
+          "opciones": [
+            "Va ser capturat pels castellans",
+            "Va viatjar a Europa",
+            "Va conquerir Castella",
+            "Va escriure un llibre",
+            "Es va fer navegant"
+          ],
+          "alternativas": null,
+          "tema": 6,
+          "activo": true
+        },
+        {
+          "orden": 73,
+          "enunciado": "Per què va caure l'imperi asteca?",
+          "respuesta": "Per la combinació de diversos factors",
+          "opciones": [
+            "Per la combinació de diversos factors",
+            "Només per les armes dels conqueridors",
+            "Només per les malalties",
+            "Perquè els asteques es van rendir sense lluitar",
+            "Per una gran inundació"
+          ],
+          "alternativas": null,
+          "tema": 6,
+          "activo": true
+        },
+        {
+          "orden": 74,
+          "enunciado": "Com s'anomena el factor que vol dir que alguns pobles es van unir als conqueridors?",
+          "respuesta": "Aliances",
+          "opciones": [
+            "Aliances",
+            "Malalties",
+            "Superioritat militar",
+            "Desorganització política",
+            "Imposició cultural"
+          ],
+          "alternativas": null,
+          "tema": 6,
+          "activo": true
+        },
+        {
+          "orden": 75,
+          "enunciado": "En què consistia la superioritat militar dels conqueridors?",
+          "respuesta": "Armes de foc, cavalls i estratègies diferents",
+          "opciones": [
+            "Armes de foc, cavalls i estratègies diferents",
+            "Tenien molts més soldats que els asteques",
+            "Tenien vaixells de vapor",
+            "Tenien avions",
+            "Tenien elefants i camells"
+          ],
+          "alternativas": null,
+          "tema": 6,
+          "activo": true
+        },
+        {
+          "orden": 76,
+          "enunciado": "Què va provocar la captura de Moctezuma?",
+          "respuesta": "Desconcert i desorganització a l'imperi",
+          "opciones": [
+            "Desconcert i desorganització a l'imperi",
+            "Una aliança amb Portugal",
+            "L'arribada de Marco Polo",
+            "El final de la Ruta de la Seda",
+            "Més riquesa per als asteques"
+          ],
+          "alternativas": null,
+          "tema": 6,
+          "activo": true
+        },
+        {
+          "orden": 77,
+          "enunciado": "Què tenen en comú la conquesta de Mèxic i la del Perú?",
+          "respuesta": "Imperis dividits, aliances, malalties i força militar",
+          "opciones": [
+            "Imperis dividits, aliances, malalties i força militar",
+            "Totes dues les va fer Colom",
+            "Van passar el mateix any",
+            "Totes dues les va fer Portugal",
+            "No hi va haver cap lluita"
+          ],
+          "alternativas": null,
+          "tema": 6,
+          "activo": true
+        },
+        {
+          "orden": 78,
+          "enunciado": "Per què les malalties europees van afectar tant els indígenes?",
+          "respuesta": "Perquè no hi tenien defenses",
+          "opciones": [
+            "Perquè no hi tenien defenses",
+            "Perquè bevien aigua del mar",
+            "Perquè feia molt de fred",
+            "Perquè menjaven massa xocolata",
+            "Perquè no dormien prou"
+          ],
+          "alternativas": null,
+          "tema": 7,
+          "activo": true
+        },
+        {
+          "orden": 79,
+          "enunciado": "Quines malalties van portar els europeus a Amèrica?",
+          "respuesta": "La verola, el xarampió i la grip",
+          "opciones": [
+            "La verola, el xarampió i la grip",
+            "Cap ni una",
+            "Només el mal de queixal",
+            "El mal de mar dels mariners",
+            "Les al·lèrgies a la seda"
+          ],
+          "alternativas": null,
+          "tema": 7,
+          "activo": true
+        },
+        {
+          "orden": 80,
+          "enunciado": "En alguns territoris, quant va disminuir la població indígena?",
+          "respuesta": "Fins al 80-90 %",
+          "opciones": [
+            "Fins al 80-90 %",
+            "Un 5 %",
+            "Un 1 %",
+            "No va disminuir, es va doblar",
+            "No va canviar gens"
+          ],
+          "alternativas": null,
+          "tema": 7,
+          "activo": true
+        },
+        {
+          "orden": 81,
+          "enunciado": "En què consistia l'explotació dels pobles indígenes?",
+          "respuesta": "En obligar-los a treballar a mines i plantacions en condicions molt dures",
+          "opciones": [
+            "En obligar-los a treballar a mines i plantacions en condicions molt dures",
+            "En pagar-los bons sous",
+            "En ensenyar-los a navegar",
+            "En portar-los a Europa de vacances",
+            "En regalar-los terres"
+          ],
+          "alternativas": null,
+          "tema": 7,
+          "activo": true
+        },
+        {
+          "orden": 82,
+          "enunciado": "Quan la població indígena va disminuir, qui van portar com a mà d'obra?",
+          "respuesta": "Persones africanes esclavitzades",
+          "opciones": [
+            "Persones africanes esclavitzades",
+            "Soldats xinesos",
+            "Comerciants venecians",
+            "Navegants portuguesos",
+            "Mariners de Palos"
+          ],
+          "alternativas": null,
+          "tema": 7,
+          "activo": true
+        },
+        {
+          "orden": 83,
+          "enunciado": "Què vol dir que hi va haver imposició cultural i religiosa?",
+          "respuesta": "Que es van imposar la llengua, la religió i els costums europeus",
+          "opciones": [
+            "Que es van imposar la llengua, la religió i els costums europeus",
+            "Que els europeus van aprendre la llengua asteca",
+            "Que es van construir temples indígenes nous",
+            "Que es van respectar totes les festes indígenes",
+            "Que es va fer servir la Ruta de la Seda"
+          ],
+          "alternativas": null,
+          "tema": 7,
+          "activo": true
+        },
+        {
+          "orden": 84,
+          "enunciado": "Quina religió es va imposar als pobles indígenes?",
+          "respuesta": "La cristiana",
+          "opciones": [
+            "La cristiana",
+            "La religió asteca",
+            "La budista",
+            "La dels antics grecs",
+            "La religió inca"
+          ],
+          "alternativas": null,
+          "tema": 7,
+          "activo": true
+        },
+        {
+          "orden": 85,
+          "enunciado": "Què es va fer amb molts temples indígenes?",
+          "respuesta": "Es van destruir",
+          "opciones": [
+            "Es van destruir",
+            "Es van protegir com a museus",
+            "Es van portar sencers a Europa",
+            "Es van convertir en ports",
+            "Es van vendre a Portugal"
+          ],
+          "alternativas": null,
+          "tema": 7,
+          "activo": true
+        },
+        {
+          "orden": 86,
+          "enunciado": "Quin d'aquests productes va arribar d'Amèrica a Europa?",
+          "respuesta": "El tomàquet",
+          "opciones": [
+            "El tomàquet",
+            "El blat",
+            "L'arròs",
+            "El cavall",
+            "El sucre"
+          ],
+          "alternativas": null,
+          "tema": 7,
+          "activo": true
+        },
+        {
+          "orden": 87,
+          "enunciado": "Quin d'aquests productes va arribar d'Europa a Amèrica?",
+          "respuesta": "El cavall",
+          "opciones": [
+            "El cavall",
+            "La patata",
+            "El cacau",
+            "El blat de moro",
+            "El tomàquet"
+          ],
+          "alternativas": null,
+          "tema": 7,
+          "activo": true
+        },
+        {
+          "orden": 88,
+          "enunciado": "Quin grup de productes arribava d'Àsia a Europa?",
+          "respuesta": "Espècies, sedes, porcellana i te",
+          "opciones": [
+            "Espècies, sedes, porcellana i te",
+            "Tomàquet, patata i cacau",
+            "Blat, arròs, cavalls i vedella",
+            "Petroli, gas i carbó",
+            "Patates, alvocats i blat de moro"
+          ],
+          "alternativas": null,
+          "tema": 7,
+          "activo": true
+        },
+        {
+          "orden": 89,
+          "enunciado": "Quin d'aquests productes NO va arribar d'Amèrica a Europa?",
+          "respuesta": "L'arròs",
+          "opciones": [
+            "L'arròs",
+            "El tomàquet",
+            "La patata",
+            "El blat de moro",
+            "El cacau"
+          ],
+          "alternativas": null,
+          "tema": 7,
+          "activo": true
+        },
+        {
+          "orden": 90,
+          "enunciado": "Per què van créixer les ciutats europees després dels viatges?",
+          "respuesta": "Perquè hi havia més comerç i més feina",
+          "opciones": [
+            "Perquè hi havia més comerç i més feina",
+            "Per la Revolució Francesa",
+            "Perquè hi van anar a viure els asteques",
+            "Per la caiguda de l'Imperi Romà",
+            "Perquè es va inventar el cotxe"
+          ],
+          "alternativas": null,
+          "tema": 7,
+          "activo": true
+        },
+        {
+          "orden": 91,
+          "enunciado": "Com van canviar els mapes després dels grans viatges?",
+          "respuesta": "Van ser més complets",
+          "opciones": [
+            "Van ser més complets",
+            "Van desaparèixer",
+            "Ja no hi sortia Europa",
+            "Només hi dibuixaven Àsia",
+            "Es van deixar de fer"
+          ],
+          "alternativas": null,
+          "tema": 7,
+          "activo": true
+        },
+        {
+          "orden": 92,
+          "enunciado": "Quina d'aquestes NO va ser una conseqüència per als pobles indígenes?",
+          "respuesta": "Van rebre terres i riqueses",
+          "opciones": [
+            "Van rebre terres i riqueses",
+            "Les malalties",
+            "Les guerres",
+            "L'esclavitud",
+            "La pèrdua de població"
+          ],
+          "alternativas": null,
+          "tema": 7,
+          "activo": true
+        },
+        {
+          "orden": 93,
+          "enunciado": "Com es coneix la parella formada per Isabel de Castella i Ferran d'Aragó?",
+          "respuesta": "Els Reis Catòlics",
+          "opciones": [
+            "Els Reis Catòlics",
+            "Els Reis Conqueridors",
+            "Els Reis de la Seda",
+            "Els Reis Navegants",
+            "Els Reis d'Amèrica"
+          ],
+          "alternativas": null,
+          "tema": 8,
+          "activo": true
+        },
+        {
+          "orden": 94,
+          "enunciado": "Quina reina va governar Castella al costat de Ferran d'Aragó?",
+          "respuesta": "Isabel",
+          "opciones": [
+            "Isabel",
+            "Maria Antonieta",
+            "Leonor",
+            "Sofia",
+            "Joana"
+          ],
+          "alternativas": null,
+          "tema": 8,
+          "activo": true
+        },
+        {
+          "orden": 95,
+          "enunciado": "Amb quin rei governava Isabel de Castella?",
+          "respuesta": "Ferran d'Aragó",
+          "opciones": [
+            "Ferran d'Aragó",
+            "Joan I de Portugal",
+            "Kublai Khan",
+            "Moctezuma II",
+            "Marco Polo"
+          ],
+          "alternativas": null,
+          "tema": 8,
+          "activo": true
+        },
+        {
+          "orden": 96,
+          "enunciado": "Quina monarquia va donar suport econòmic a la primera expedició de Colom?",
+          "respuesta": "Els Reis Catòlics",
+          "opciones": [
+            "Els Reis Catòlics",
+            "La monarquia portuguesa",
+            "La monarquia francesa",
+            "La corona anglesa",
+            "L'imperi asteca"
+          ],
+          "alternativas": null,
+          "tema": 8,
+          "activo": true
+        },
+        {
+          "orden": 97,
+          "enunciado": "Qui va ser Bartolomé de Las Casas?",
+          "respuesta": "Un frare que va defensar els indígenes",
+          "opciones": [
+            "Un frare que va defensar els indígenes",
+            "El conqueridor de l'imperi inca",
+            "Un navegant portuguès",
+            "L'emperador asteca",
+            "Un comerciant de seda"
+          ],
+          "alternativas": null,
+          "tema": 8,
+          "activo": true
+        },
+        {
+          "orden": 98,
+          "enunciado": "Qui va ser Amerigo Vespucci?",
+          "respuesta": "El navegant que va donar nom a Amèrica",
+          "opciones": [
+            "El navegant que va donar nom a Amèrica",
+            "El conqueridor de Mèxic",
+            "L'emperador inca",
+            "El rei de Portugal",
+            "L'autor d'Il Milione"
+          ],
+          "alternativas": null,
+          "tema": 8,
+          "activo": true
+        },
+        {
+          "orden": 99,
+          "enunciado": "Quin territori d'Amèrica del Sud va quedar per a Portugal?",
+          "respuesta": "El Brasil",
+          "opciones": [
+            "El Brasil",
+            "Mèxic",
+            "El Perú",
+            "Cuba",
+            "Les Bahames"
+          ],
+          "alternativas": null,
+          "tema": 8,
+          "activo": true
+        },
+        {
+          "orden": 100,
+          "enunciado": "A més de nous aliments, què van obtenir els europeus a Amèrica?",
+          "respuesta": "Or i plata",
+          "opciones": [
+            "Or i plata",
+            "Petroli i gas",
+            "Seda i porcellana",
+            "Te i canyella",
+            "Ivori i espècies"
+          ],
+          "alternativas": null,
+          "tema": 8,
+          "activo": true
+        },
+        {
+          "orden": 101,
+          "enunciado": "En quins segles es van fer els primers grans viatges d'exploració europeus?",
+          "respuesta": "Segles XV i XVI",
+          "opciones": [
+            "Segles XV i XVI",
+            "Segles XI i XII",
+            "Segles X i XI",
+            "Segles XVIII i XIX",
+            "Segles XIX i XX"
+          ],
+          "alternativas": null,
+          "tema": 8,
+          "activo": true
+        },
+        {
+          "orden": 102,
+          "enunciado": "Quines dues potències europees van destacar en les exploracions dels segles XV i XVI?",
+          "respuesta": "Castella i Portugal",
+          "opciones": [
+            "Castella i Portugal",
+            "Grècia i Roma",
+            "Alemanya i Itàlia",
+            "França i Anglaterra",
+            "Venècia i Gènova"
+          ],
+          "alternativas": null,
+          "tema": 8,
+          "activo": true
+        },
+        {
+          "orden": 103,
+          "enunciado": "Quins productes NO eren habituals a Europa abans del contacte amb Amèrica?",
+          "respuesta": "Patates, tomàquets i tabac",
+          "opciones": [
+            "Patates, tomàquets i tabac",
+            "Blat i oli",
+            "Seda i espècies",
+            "Pa i vi",
+            "Ceràmica i ivori"
+          ],
+          "alternativas": null,
+          "tema": 8,
+          "activo": true
+        },
+        {
+          "orden": 104,
+          "enunciado": "Quin aliment es fa amb el cacau que va arribar d'Amèrica?",
+          "respuesta": "La xocolata",
+          "opciones": [
+            "La xocolata",
+            "El cafè",
+            "El te",
+            "El sucre",
+            "La canyella"
+          ],
+          "alternativas": null,
+          "tema": 8,
+          "activo": true
+        },
+        {
+          "orden": 105,
+          "enunciado": "Quins motius econòmics van afavorir les grans exploracions europees?",
+          "respuesta": "Trobar nous mercats i obtenir or i plata",
+          "opciones": [
+            "Trobar nous mercats i obtenir or i plata",
+            "Localitzar jaciments de petroli",
+            "Ampliar els bancs de pesca",
+            "Buscar pastures per als ramats",
+            "Desenvolupar el turisme"
+          ],
+          "alternativas": null,
+          "tema": 8,
           "activo": true
         }
       ]
@@ -4279,6 +6274,7 @@
           "respuesta": "un/a",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4287,6 +6283,7 @@
           "respuesta": "molt/a, molts/es",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4295,6 +6292,7 @@
           "respuesta": "després",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4303,6 +6301,7 @@
           "respuesta": "tarda",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4311,6 +6310,7 @@
           "respuesta": "una altra vegada",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4319,6 +6319,7 @@
           "respuesta": "també",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4327,6 +6328,7 @@
           "respuesta": "sempre",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4335,6 +6337,7 @@
           "respuesta": "ser o estar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4343,6 +6346,7 @@
           "respuesta": "perquè",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4351,6 +6355,7 @@
           "respuesta": "abans",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4359,6 +6364,7 @@
           "respuesta": "darrera",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4367,6 +6373,7 @@
           "respuesta": "pertànyer a...",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4375,6 +6382,7 @@
           "respuesta": "millor",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4383,6 +6391,7 @@
           "respuesta": "esmorzar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4391,6 +6400,7 @@
           "respuesta": "però",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4399,6 +6409,7 @@
           "respuesta": "comprar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4407,6 +6418,7 @@
           "respuesta": "trucar, cridar algú",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4415,6 +6427,7 @@
           "respuesta": "anomenat/da",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4423,6 +6436,7 @@
           "respuesta": "poder",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4431,6 +6445,7 @@
           "respuesta": "església",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4439,6 +6454,7 @@
           "respuesta": "venir",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4447,6 +6463,7 @@
           "respuesta": "costar, valer",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4455,6 +6472,7 @@
           "respuesta": "amb retard",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4463,6 +6481,7 @@
           "respuesta": "sopar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4471,6 +6490,7 @@
           "respuesta": "fer",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4479,6 +6499,7 @@
           "respuesta": "escales avall",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4487,6 +6508,7 @@
           "respuesta": "dibuixar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4495,6 +6517,7 @@
           "respuesta": "d'hora",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4503,6 +6526,7 @@
           "respuesta": "fàcil",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4511,6 +6535,7 @@
           "respuesta": "inclús, fins i tot",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4519,6 +6544,7 @@
           "respuesta": "vespre",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4527,6 +6553,7 @@
           "respuesta": "cada",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4535,6 +6562,7 @@
           "respuesta": "tothom",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4543,6 +6571,7 @@
           "respuesta": "sentir",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4551,6 +6580,7 @@
           "respuesta": "trobar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4559,6 +6589,7 @@
           "respuesta": "des de",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4567,6 +6598,7 @@
           "respuesta": "aconseguir",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4575,6 +6607,7 @@
           "respuesta": "pujar al cotxe",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4583,6 +6616,7 @@
           "respuesta": "baixar d'un tren",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4591,6 +6625,7 @@
           "respuesta": "pujar al tren",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4599,6 +6634,7 @@
           "respuesta": "baixar d'un cotxe",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4607,6 +6643,7 @@
           "respuesta": "anar en avió...",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4615,6 +6652,7 @@
           "respuesta": "anar caminant",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4623,6 +6661,7 @@
           "respuesta": "anar de compres",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4631,6 +6670,7 @@
           "respuesta": "tenir",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4639,6 +6679,7 @@
           "respuesta": "aquí",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4647,6 +6688,7 @@
           "respuesta": "llogar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4655,6 +6697,7 @@
           "respuesta": "quants/es?",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4663,6 +6706,7 @@
           "respuesta": "quant...?",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4671,6 +6715,7 @@
           "respuesta": "si...",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4679,6 +6724,7 @@
           "respuesta": "interior",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4687,6 +6733,7 @@
           "respuesta": "saber o conèixer",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4695,6 +6742,7 @@
           "respuesta": "tard",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4703,6 +6751,7 @@
           "respuesta": "anar-se'n",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4711,6 +6760,7 @@
           "respuesta": "aprendre",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4719,6 +6769,7 @@
           "respuesta": "anem!!!",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4727,6 +6778,7 @@
           "respuesta": "mirar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4735,6 +6787,7 @@
           "respuesta": "buscar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4743,6 +6796,7 @@
           "respuesta": "dinar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4751,6 +6805,7 @@
           "respuesta": "fer, fabricar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4759,6 +6814,7 @@
           "respuesta": "mes",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4767,6 +6823,7 @@
           "respuesta": "potser",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4775,6 +6832,7 @@
           "respuesta": "matí",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4783,6 +6841,7 @@
           "respuesta": "la majoria",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4791,6 +6850,7 @@
           "respuesta": "a prop",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4799,6 +6859,7 @@
           "respuesta": "necessitar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4807,6 +6868,7 @@
           "respuesta": "mai",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4815,6 +6877,7 @@
           "respuesta": "ningú",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4823,6 +6886,7 @@
           "respuesta": "ara",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4831,6 +6895,7 @@
           "respuesta": "de",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4839,6 +6904,7 @@
           "respuesta": "i tant!",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4847,6 +6913,7 @@
           "respuesta": "una vegada",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4855,6 +6922,7 @@
           "respuesta": "només",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4863,6 +6931,7 @@
           "respuesta": "obrir",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4871,6 +6940,7 @@
           "respuesta": "un/a altre/a",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4879,6 +6949,7 @@
           "respuesta": "exterior",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4887,6 +6958,7 @@
           "respuesta": "per sobre dels ponts",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4895,6 +6967,7 @@
           "respuesta": "company/a",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4903,6 +6976,7 @@
           "respuesta": "gent",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4911,6 +6985,7 @@
           "respuesta": "potser",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4919,6 +6994,7 @@
           "respuesta": "si us plau",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4927,6 +7003,7 @@
           "respuesta": "ràpid",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4935,6 +7012,7 @@
           "respuesta": "llegir",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4943,6 +7021,7 @@
           "respuesta": "recordar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4951,6 +7030,7 @@
           "respuesta": "dir",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4959,6 +7039,7 @@
           "respuesta": "veure",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4967,6 +7048,7 @@
           "respuesta": "compartir",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4975,6 +7057,7 @@
           "respuesta": "mida, tamany",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4983,6 +7066,7 @@
           "respuesta": "per tant",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4991,6 +7075,7 @@
           "respuesta": "alguns/es",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -4999,6 +7084,7 @@
           "respuesta": "de vegades",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5007,6 +7093,7 @@
           "respuesta": "alguna cosa",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5015,6 +7102,7 @@
           "respuesta": "velocitat",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5023,6 +7111,7 @@
           "respuesta": "plaça",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5031,6 +7120,7 @@
           "respuesta": "segell",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5039,6 +7129,7 @@
           "respuesta": "carrer",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5047,6 +7138,7 @@
           "respuesta": "portar, prendre",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5055,6 +7147,7 @@
           "respuesta": "parlar sobre...",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5063,6 +7156,7 @@
           "respuesta": "equip",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5071,6 +7165,7 @@
           "respuesta": "explicar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5079,6 +7174,7 @@
           "respuesta": "alló, aquell/a",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5087,6 +7183,7 @@
           "respuesta": "llavors, aleshores",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5095,6 +7192,7 @@
           "respuesta": "allà",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5103,6 +7201,7 @@
           "respuesta": "pensar o creure",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5111,6 +7210,7 @@
           "respuesta": "a través dels túnels",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5119,6 +7219,7 @@
           "respuesta": "cansat",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5127,6 +7228,7 @@
           "respuesta": "demà",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5135,6 +7237,7 @@
           "respuesta": "viatjar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5143,6 +7246,7 @@
           "respuesta": "provar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5151,6 +7255,7 @@
           "respuesta": "dues vegades",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5159,6 +7264,7 @@
           "respuesta": "metro, sotaterra",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5167,6 +7273,7 @@
           "respuesta": "sota l'aigua",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5175,6 +7282,7 @@
           "respuesta": "fins a...",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5183,6 +7291,7 @@
           "respuesta": "escales amunt",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5191,6 +7300,7 @@
           "respuesta": "voler",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5199,6 +7309,7 @@
           "respuesta": "maneres, camins",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5207,6 +7318,7 @@
           "respuesta": "setmana",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5215,6 +7327,7 @@
           "respuesta": "cap de setmana",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5223,6 +7336,7 @@
           "respuesta": "què?",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5231,6 +7345,7 @@
           "respuesta": "on?",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5239,6 +7354,7 @@
           "respuesta": "quin/a/s/es",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5247,6 +7363,7 @@
           "respuesta": "per què?",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5255,6 +7372,7 @@
           "respuesta": "treballar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5263,6 +7381,7 @@
           "respuesta": "món",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5271,6 +7390,7 @@
           "respuesta": "escriure",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5279,6 +7399,7 @@
           "respuesta": "sobre",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5287,6 +7408,7 @@
           "respuesta": "fa",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5295,6 +7417,7 @@
           "respuesta": "contestar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5303,6 +7426,7 @@
           "respuesta": "creure",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5311,6 +7435,7 @@
           "respuesta": "avorrit/da",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5319,6 +7444,7 @@
           "respuesta": "avorrit/da",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5327,6 +7453,7 @@
           "respuesta": "brillant",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5335,6 +7462,7 @@
           "respuesta": "núvols",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5343,6 +7471,7 @@
           "respuesta": "camp",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5351,6 +7480,7 @@
           "respuesta": "fosc/a",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5359,6 +7489,7 @@
           "respuesta": "profund/a",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5367,6 +7498,7 @@
           "respuesta": "somniar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5375,6 +7507,7 @@
           "respuesta": "doblegar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5383,6 +7516,7 @@
           "respuesta": "mantenir",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5391,6 +7525,7 @@
           "respuesta": "passat/da, últim/a",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5399,6 +7534,7 @@
           "respuesta": "agradar/ COM",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5407,6 +7543,7 @@
           "respuesta": "al costat",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5415,6 +7552,7 @@
           "respuesta": "bo/bona",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5423,6 +7561,7 @@
           "respuesta": "sovint",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5431,6 +7570,7 @@
           "respuesta": "contrari",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5439,6 +7579,7 @@
           "respuesta": "atançar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5447,6 +7588,7 @@
           "respuesta": "forma",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5455,6 +7597,7 @@
           "respuesta": "mostrar",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5463,6 +7606,7 @@
           "respuesta": "segur/a",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5471,6 +7615,7 @@
           "respuesta": "hi ha (plural)",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5479,6 +7624,7 @@
           "respuesta": "hi ha (singular)",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5487,6 +7633,7 @@
           "respuesta": "hi havia (singular)",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5495,6 +7642,7 @@
           "respuesta": "hi havia (plural)",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5503,6 +7651,7 @@
           "respuesta": "sobre",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5511,6 +7660,7 @@
           "respuesta": "ample/a",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5519,6 +7669,7 @@
           "respuesta": "preocupat/da",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         },
         {
@@ -5527,6 +7678,7 @@
           "respuesta": "ahir",
           "opciones": null,
           "alternativas": null,
+          "tema": null,
           "activo": true
         }
       ]

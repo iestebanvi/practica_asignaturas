@@ -73,6 +73,18 @@ describe('validarModo: niveles 2 y 3', () => {
     expect(validarModo({ ...op, nivells: [{ ...n, obert: 'sí' }] }, { creando: true }).errores.nivells).toMatch(/obert/)
   })
 
+  it('descripción de cada nivel (opcional, máx. 200): la del 1 en el modo, la del 2 y el 3 en su nivel', () => {
+    const { valores } = validarModo(
+      { ...op, descripcio: '  Abans  de Colom ', nivells: [{ operaciones: ['suma'], descripcio: 'Colom' }, { operaciones: ['suma'], descripcio: ' ' }] },
+      { creando: true },
+    )
+    expect(valores.descripcio).toBe('Abans de Colom')
+    expect(valores.nivells.map((n) => n.descripcio)).toEqual(['Colom', undefined])
+    expect(validarModo(op, { creando: true }).valores.descripcio).toBeNull()
+    expect(validarModo({ ...op, descripcio: 'x'.repeat(201) }, { creando: true }).errores.descripcio).toMatch(/200/)
+    expect(validarModo({ ...op, nivells: [{ operaciones: ['suma'], descripcio: 7 }] }, { creando: true }).errores.nivells).toMatch(/^Nivell 2: la descripció/)
+  })
+
   it('todos los niveles comparten el banco del modo: un nivel con problemas obliga a tener banco', () => {
     const r = validarModo({ ...op, nivells: [{ operaciones: ['problema'] }] }, { creando: true })
     expect(r.errores.bancoId).toBeTruthy()

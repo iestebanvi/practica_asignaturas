@@ -46,4 +46,15 @@ describe('validarPregunta', () => {
     expect(validarPregunta('traduccio', { enunciado: 'A', respuesta: 'b', activo: 'sí' }).errores.activo).toBeTruthy()
     expect(validarPregunta('traduccio', { enunciado: 'A', respuesta: 'b', activo: false }).valores.activo).toBe(false)
   })
+
+  it('tema opcional: un número entre 1 y 99 (también como texto); vacío = sin tema', () => {
+    const p = (tema) => validarPregunta('opcio_multiple', { enunciado: 'x', opciones: ['A', 'B'], respuesta: 'A', tema })
+    expect(p(3).valores.tema).toBe(3)
+    expect(p(' 12 ').valores.tema).toBe(12)
+    expect(p('').valores).not.toHaveProperty('tema')
+    expect(p(null).valores).not.toHaveProperty('tema')
+    expect(p(0).errores.tema).toMatch(/entre 1 i 99/)
+    expect(p('A').errores.tema).toMatch(/entre 1 i 99/)
+    expect(p(2.5).errores.tema).toBeTruthy()
+  })
 })

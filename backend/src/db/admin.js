@@ -17,7 +17,7 @@ export async function obtenerContenidoAdmin() {
                          SELECT json_agg(json_build_object(
                                   'id', m.id::int, 'slug', m.slug, 'nombre', m.nombre,
                                   'color', m.color, 'sombra', m.sombra, 'activo', m.activo,
-                                  'operaciones', m.operaciones, 'bancoId', m.banco_id::int, 'bloc', m.bloc, 'params', m.params, 'nivells', m.nivells
+                                  'operaciones', m.operaciones, 'bancoId', m.banco_id::int, 'bloc', m.bloc, 'params', m.params, 'nivells', m.nivells, 'descripcio', m.descripcio
                                 ) ORDER BY m.orden, m.id)
                            FROM modos m WHERE m.asignatura_id = a.id
                        ), '[]'::json)
@@ -46,7 +46,7 @@ export async function obtenerBancoAdmin(id) {
 
   const [{ rows: preguntas }, { rows: modos }] = await Promise.all([
     pool.query(
-      `SELECT id::int, orden, enunciado, respuesta, opciones, alternativas, activo
+      `SELECT id::int, orden, enunciado, respuesta, opciones, alternativas, tema, activo
          FROM preguntas WHERE banco_id = $1 ORDER BY orden, id`,
       [id],
     ),

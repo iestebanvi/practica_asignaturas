@@ -40,6 +40,10 @@ const MESURA = {
   salts: { tipus: 'enter', etiqueta: 'Salts d’unitat com a màxim (de m a cm, 2)', min: 1, max: 3 },
 }
 
+// Preguntas (o lugares del mapa) por temas: un nivel puede quedarse con unos
+// temas del banco. Vacío = todos.
+const TEMES = { tipus: 'llista', etiqueta: 'Només aquests temes (p. ex. 1, 2, 3; buit = tots)', min: 1, max: 99 }
+
 export const PARAMETRES = {
   suma: {
     max: { tipus: 'enter', etiqueta: 'Nombre màxim', min: 5, max: 1000000 },
@@ -97,6 +101,11 @@ export const PARAMETRES = {
   'mesura-volum': MESURA,
   'mesura-comparar': MESURA,
   'mesura-temps': { decimals: MESURA_DECIMALS },
+  'reptes-pregunta': { temes: TEMES },
+  'mapa-punt': { temes: TEMES },
+  'mapa-numero': { temes: TEMES },
+  'mapa-taula': { temes: TEMES },
+  'mapa-ruta': { temes: TEMES },
 }
 
 const NOMS_TIPUS = {
@@ -138,6 +147,11 @@ const NOMS_TIPUS = {
   'mesura-volum': 'Mesura (volum)',
   'mesura-temps': 'Mesura (temps)',
   'mesura-comparar': 'Mesura (comparar)',
+  'reptes-pregunta': 'Reptes (preguntes del banc)',
+  'mapa-punt': 'Reptes, mapa (lloc marcat)',
+  'mapa-numero': 'Reptes, mapa (quin número)',
+  'mapa-taula': 'Reptes, mapa (completa la taula)',
+  'mapa-ruta': 'Reptes, mapa (quina ruta)',
 }
 
 function valorValid(spec, valor) {

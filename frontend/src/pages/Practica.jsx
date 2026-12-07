@@ -31,6 +31,8 @@ import EntradaFraccio from '../components/EntradaFraccio.jsx'
 import ConstruirRuta from '../components/ConstruirRuta.jsx'
 import TaulaProporcio from '../components/TaulaProporcio.jsx'
 import MapaCiutat from '../components/MapaCiutat.jsx'
+import MapaMon from '../components/MapaMon.jsx'
+import TaulaMapa from '../components/TaulaMapa.jsx'
 import { TIPOS_RESPOSTA_FRACCIO } from '../logic/fraccions.js'
 
 const CELEBRACIONES = ['🎉', '🌟', '🦄', '🐉', '🚀', '🥳', '🌈', '🐬']
@@ -100,6 +102,10 @@ const TIPOS_OPCION_MULTIPLE = [
   'gramatica',
   'medi-pregunta',
   'medi-imatge',
+  'reptes-pregunta',
+  'mapa-punt',
+  'mapa-numero',
+  'mapa-ruta',
   'perimetre-area',
   'potencia-expressio',
   'potencia-base10',
@@ -166,6 +172,10 @@ const TIPOS_ENUNCIADO_TEXTO = [
   'there-be',
   'medi-pregunta',
   'medi-imatge',
+  'reptes-pregunta',
+  'mapa-punt',
+  'mapa-numero',
+  'mapa-ruta',
   'perimetre-area',
   'potencia-expressio',
   'potencia-base10',
@@ -226,7 +236,12 @@ const TIPOS_ENUNCIADO_TEXTO = [
   'cas-det-tabla-escrit',
   'cas-sn-canvia-escrit',
 ]
-const TIPOS_CON_REGISTRO_FALLOS = [...TIPOS_OPCION_MULTIPLE, ...TIPOS_ESCRITOS]
+// Reptes: los del mapa no se apuntan en "Per repassar" (sin el mapa, "Quin
+// número és el Perú? → 3" no se entiende).
+const TIPOS_MAPA_MON = ['mapa-punt', 'mapa-numero', 'mapa-taula', 'mapa-ruta']
+const TIPOS_CON_REGISTRO_FALLOS = [...TIPOS_OPCION_MULTIPLE, ...TIPOS_ESCRITOS].filter((t) => !TIPOS_MAPA_MON.includes(t))
+// Tipos que esperan a "Següent" en vez de pasar solos al siguiente ejercicio.
+const TIPOS_AMB_SEGUENT = [...TIPOS_RUTA, 'mapa-taula']
 // Tipos cuyo enunciado se cierra con "≈" (estimación aproximada) en vez de
 // "=" (operación exacta).
 const TIPOS_SIMBOLO_APROXIMADO = ['estimacion']
@@ -420,6 +435,7 @@ export function PracticaModo({
       ) : (
         <>
           {nivells.length > 1 && <SelectorNivell nivells={nivells} actual={nivell} />}
+          {nivells.length === 1 && nivells[0].descripcio && <p className="descripcio-mode">{nivells[0].descripcio}</p>}
           <Partida key={partida} curso={curso} modo={modoJoc} entorno={entornoPartida} onFinalizar={setResumen} />
         </>
       )}
@@ -428,13 +444,16 @@ export function PracticaModo({
 }
 
 // Botones "Nivell 1 · Nivell 2 · Nivell 3": cambian "?nivell=" en la URL (la
-// partida empieza de nuevo en ese nivel).
+// partida empieza de nuevo en ese nivel). Si los niveles tienen descripción,
+// cada botón dice qué incluye su nivel.
 function SelectorNivell({ nivells, actual }) {
+  const ambDescripcio = nivells.some((n) => n.descripcio)
   return (
-    <nav className="selector-nivell" aria-label={T.triaNivell}>
-      {nivells.map(({ nivell }) => (
+    <nav className={`selector-nivell${ambDescripcio ? ' amb-descripcio' : ''}`} aria-label={T.triaNivell}>
+      {nivells.map(({ nivell, descripcio }) => (
         <Link key={nivell} to={`?nivell=${nivell}`} aria-current={nivell === actual ? 'true' : undefined}>
           {T.nivellN(nivell)}
+          {descripcio && <span className="descripcio-nivell">{descripcio}</span>}
         </Link>
       ))}
     </nav>
@@ -556,7 +575,7 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
       }
     }
 
-    if (!TIPOS_RUTA.includes(ejercicio.tipo)) setTimeout(seguentEjercicio, 900)
+    if (!TIPOS_AMB_SEGUENT.includes(ejercicio.tipo)) setTimeout(seguentEjercicio, 900)
   }
 
   function seguentEjercicio() {
@@ -647,6 +666,7 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
   const esEnunciadoTexto = TIPOS_ENUNCIADO_TEXTO.includes(ejercicio.tipo)
   const sinEnunciado = TIPOS_SIN_ENUNCIADO.includes(ultimoIntento?.tipo)
   const esRuta = TIPOS_RUTA.includes(ejercicio.tipo)
+  const esTaulaMapa = ejercicio.tipo === 'mapa-taula'
 
   return (
     <div className="practica">
@@ -679,6 +699,8 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
           <p className={`anterior ${ultimoIntento.esCorrecta ? 'correcto' : 'incorrecto'}`}>
             {TIPOS_RUTA.includes(ultimoIntento.tipo)
               ? T.anteriorRuta(ultimoIntento.esCorrecta)
+              : ultimoIntento.tipo === 'mapa-taula'
+              ? T.anteriorTaula(ultimoIntento.esCorrecta)
               : ultimoIntento.esCorrecta
               ? sinEnunciado
                 ? T.anteriorCorrecte
@@ -699,7 +721,7 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
         )}
       </aside>
 
-      <section className={`zona-exercici${ejercicio.mapa || esRuta ? ' amb-mapa' : ''}`}>
+      <section className={`zona-exercici${ejercicio.mapa || ejercicio.mapaMon || esRuta ? ' amb-mapa' : ''}`}>
         {esHora && <Reloj hora={ejercicio.hora} minuto={ejercicio.minuto} />}
         {esMediImagen && ejercicio.diagrama === 'volcan' && (
           <>
@@ -712,6 +734,7 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
         {ejercicio.dibuix && <FraccioDibuix dibuix={ejercicio.dibuix} />}
         {ejercicio.taula && <TaulaProporcio taula={ejercicio.taula} />}
         {ejercicio.mapa && <MapaCiutat {...ejercicio.mapa} />}
+        {ejercicio.mapaMon && !esTaulaMapa && <MapaMon {...ejercicio.mapaMon} />}
         {esEnunciadoTexto && (
           <p className={`enunciado enunciado-texto${ejercicio.mapa ? ' enunciado-indicacions' : ''}`} data-enunciat={ejercicio.enunciado}>
             <Enunciat ejercicio={ejercicio} />
@@ -724,6 +747,8 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
 
         {esRuta ? (
           <ConstruirRuta key={numEjercicio} ejercicio={ejercicio} feedback={feedback} onRespon={procesarRespuesta} onSeguent={seguentEjercicio} />
+        ) : esTaulaMapa ? (
+          <TaulaMapa key={numEjercicio} ejercicio={ejercicio} feedback={feedback} onRespon={procesarRespuesta} onSeguent={seguentEjercicio} />
         ) : esOpcionMultiple ? (
           <div className={`opciones${ejercicio.opciones.some((o) => o.length > 40) ? ' opciones-llargues' : ''}`}>
             {ejercicio.opciones.map((opcion) => (
@@ -791,8 +816,8 @@ function Partida({ curso, modo, entorno, onFinalizar }) {
               {celebracion}
             </p>
           )}
-          {feedback === 'correcto' && !esRuta && <p className="feedback correcto">{T.correcte}</p>}
-          {feedback === 'incorrecto' && !esRuta && <p className="feedback incorrecto">{T.gairebe(mostrar(ejercicio.respuesta))}</p>}
+          {feedback === 'correcto' && !esRuta && !esTaulaMapa && <p className="feedback correcto">{T.correcte}</p>}
+          {feedback === 'incorrecto' && !esRuta && !esTaulaMapa && <p className="feedback incorrecto">{T.gairebe(mostrar(ejercicio.respuesta))}</p>}
         </div>
       </section>
 

@@ -16,6 +16,7 @@ export default function FormPregunta({ formato, inicial, onDesa, onCancela }) {
     return base.length >= MIN_OPCIONES ? base : [...base, ...Array(MIN_OPCIONES - base.length).fill('')]
   })
   const [correcta, setCorrecta] = useState(() => Math.max(0, (inicial?.opciones ?? []).indexOf(inicial?.respuesta)))
+  const [tema, setTema] = useState(inicial?.tema ? String(inicial.tema) : '')
   const [errores, setErrores] = useState({})
   const [desant, setDesant] = useState(false)
 
@@ -23,7 +24,9 @@ export default function FormPregunta({ formato, inicial, onDesa, onCancela }) {
     evento.preventDefault()
     setDesant(true)
     setErrores({})
-    const datos = multiple ? { enunciado, opciones, respuesta: opciones[correcta] ?? '' } : { enunciado, respuesta }
+    const datos = multiple
+      ? { enunciado, opciones, respuesta: opciones[correcta] ?? '', tema: tema.trim() === '' ? null : tema.trim() }
+      : { enunciado, respuesta }
     try {
       await onDesa(datos)
     } catch (err) {
@@ -88,6 +91,12 @@ export default function FormPregunta({ formato, inicial, onDesa, onCancela }) {
           )}
           <Error camp="opciones" />
           <Error camp="respuesta" />
+          <label>
+            {T.campTema}
+            <input className="camp-numero" inputMode="numeric" value={tema} onChange={(e) => setTema(e.target.value)} />
+          </label>
+          <p className="camp-ajuda">{T.ajudaTema}</p>
+          <Error camp="tema" />
         </fieldset>
       ) : (
         <>

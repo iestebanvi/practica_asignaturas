@@ -3,14 +3,14 @@
 // llegan los abiertos, ya numerados ({ nivell, operaciones, params }); en la
 // consola llegan todos, con "obert".
 
-// [{ nivell, operaciones, params }] de los niveles que se pueden jugar (con
+// [{ nivell, operaciones, params, descripcio }] de los niveles que se pueden jugar (con
 // tambeTancats, también los cerrados: vista previa).
 export function nivellsDe(modo, { tambeTancats = false } = {}) {
   const extra = (modo.nivells ?? [])
     .map((n, i) => ({ ...n, nivell: n.nivell ?? i + 2 }))
     .filter((n) => tambeTancats || n.obert !== false)
-    .map(({ nivell, operaciones, params }) => ({ nivell, operaciones, params }))
-  return [{ nivell: 1, operaciones: modo.operaciones, params: modo.params }, ...extra]
+    .map(({ nivell, operaciones, params, descripcio }) => ({ nivell, operaciones, params, descripcio: descripcio ?? null }))
+  return [{ nivell: 1, operaciones: modo.operaciones, params: modo.params, descripcio: modo.descripcio ?? null }, ...extra]
 }
 
 // El nivel que se juega si no se pide otro: el más alto de los abiertos.

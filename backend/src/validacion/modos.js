@@ -7,6 +7,18 @@ export const FORMATOS = ['numerica', 'traduccio', 'opcio_multiple']
 // Niveles 2 y 3 (el 1 es el propio modo).
 export const MAX_NIVELLS = 3
 
+// Texto que explica al alumno qué incluye un nivel (opcional).
+export const MAX_DESCRIPCIO = 200
+
+// { descripcio } (null si está vacía) | { error }.
+function validarDescripcio(valor) {
+  if (valor === undefined || valor === null) return { descripcio: null }
+  if (typeof valor !== 'string') return { error: 'La descripció ha de ser un text.' }
+  const net = valor.trim().replace(/\s+/g, ' ')
+  if (net.length > MAX_DESCRIPCIO) return { error: `La descripció pot tenir com a màxim ${MAX_DESCRIPCIO} caràcters.` }
+  return { descripcio: net || null }
+}
+
 // Tipos de un modo o de un nivel: { operaciones } | { error }.
 function validarOperaciones(operaciones) {
   if (!Array.isArray(operaciones) || operaciones.length === 0) return { error: "Tria almenys un tipus d'exercici." }
@@ -32,7 +44,9 @@ function validarNivells(nivells) {
     const p = validarParams(operaciones, nivell.params)
     if (p.error) return { error: `${nom}: ${p.error}` }
     if (typeof (nivell.obert ?? true) !== 'boolean') return { error: `${nom}: obert ha de ser sí o no.` }
-    resultat.push({ operaciones, params: p.params, obert: nivell.obert ?? true })
+    const d = validarDescripcio(nivell.descripcio)
+    if (d.error) return { error: `${nom}: ${d.error.charAt(0).toLowerCase()}${d.error.slice(1)}` }
+    resultat.push({ operaciones, params: p.params, obert: nivell.obert ?? true, ...(d.descripcio ? { descripcio: d.descripcio } : {}) })
   }
   return { nivells: resultat }
 }
@@ -70,6 +84,11 @@ export function validarModo(datos, { creando = false } = {}) {
     if (error) errores.params = error
     else valores.params = params
   }
+
+  // Descripción del nivel 1 (el propio modo).
+  const desc = validarDescripcio(datos.descripcio)
+  if (desc.error) errores.descripcio = desc.error
+  else valores.descripcio = desc.descripcio
 
   // Tamaño de bloque propio del modo (null = el del curso).
   const bloc = datos.bloc ?? null

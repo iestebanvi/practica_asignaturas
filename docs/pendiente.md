@@ -58,6 +58,7 @@ Ojo: el catálogo de tipos está duplicado a propósito (frontend `logic/tiposEj
 - **Mover un modo a otra asignatura** (hoy: borrarlo y crearlo en la otra; el banco no se pierde).
 - **Aviso si dos profesores editan lo mismo a la vez** (hoy gana el último que guarda).
 - **Cuentas individuales de profesorado** (hoy una contraseña compartida, `TEACHER_PASSWD`).
+- **Explicar qué significa cada nivel en todas las asignaturas** (pedido el 2026-12-07): que el alumno vea qué incluye el Nivell 1, 2 y 3 de cada modo. El campo `descripcio` ya existe (hecho con Reptes, `docs/planes/plan-reptes-expedient-1492.md` §8) y se rellena desde la consola: falta escribirlo en los modos con niveles de 6è (mates, català, anglès, castellà).
 
 ## 5. Fallo intermitente de los e2e sin resolver
 

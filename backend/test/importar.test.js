@@ -56,6 +56,17 @@ describe('interpretarImportacion', () => {
     expect(repetidas.errores.opciones).toMatch(/repetides/)
   })
 
+  it('opción múltiple con el tema delante: tema;enunciat;correcta;incorrectes… (tema vacío = sin tema)', () => {
+    const [ambTema, senseTema, normal] = interpretarImportacion(
+      'opcio_multiple',
+      'tema;enunciat;correcta;incorrecta;incorrecta\n3;Qui era Kublai Khan?;Emperador;Comerciant;Navegant\n;Any?;1492;1592;1342\nCapa?;Atmosfera;Hidrosfera;Geosfera',
+    )
+    expect(ambTema.datos).toMatchObject({ tema: 3, enunciado: 'Qui era Kublai Khan?', respuesta: 'Emperador' })
+    expect(senseTema.estado).toBe('ok')
+    expect(senseTema.datos).not.toHaveProperty('tema')
+    expect(normal.datos).toMatchObject({ enunciado: 'Capa?', opciones: ['Atmosfera', 'Hidrosfera', 'Geosfera'] })
+  })
+
   it('marca como repetidas las que ya están en el banco o se repiten en el texto (sin mayúsculas ni acentos)', () => {
     const lineas = interpretarImportacion('traduccio', 'house;casa\nCAFÉ;cafè\ncafe;cafè\nDOG;gos', ['HOUSE'])
     expect(lineas.map((l) => l.estado)).toEqual(['repetida', 'ok', 'repetida', 'ok'])

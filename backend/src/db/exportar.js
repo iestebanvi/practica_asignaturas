@@ -12,7 +12,7 @@ export async function exportarContenido(cliente) {
                          SELECT json_agg(json_build_object(
                                   'id', m.slug, 'nombre', m.nombre,
                                   'color', m.color, 'sombra', m.sombra,
-                                  'operaciones', m.operaciones, 'banco', b.slug, 'bloc', m.bloc, 'params', m.params, 'nivells', m.nivells,
+                                  'operaciones', m.operaciones, 'banco', b.slug, 'bloc', m.bloc, 'params', m.params, 'nivells', m.nivells, 'descripcio', m.descripcio,
                                   'activo', m.activo
                                 ) ORDER BY m.orden, m.id)
                            FROM modos m LEFT JOIN bancos b ON b.id = m.banco_id
@@ -29,7 +29,7 @@ export async function exportarContenido(cliente) {
             COALESCE((
               SELECT json_agg(json_build_object(
                        'orden', p.orden, 'enunciado', p.enunciado, 'respuesta', p.respuesta,
-                       'opciones', p.opciones, 'alternativas', p.alternativas, 'activo', p.activo
+                       'opciones', p.opciones, 'alternativas', p.alternativas, 'tema', p.tema, 'activo', p.activo
                      ) ORDER BY p.orden, p.id)
                 FROM preguntas p WHERE p.banco_id = b.id
             ), '[]'::json) AS preguntas

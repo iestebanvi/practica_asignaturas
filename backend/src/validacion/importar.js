@@ -10,6 +10,12 @@ export const CABECERAS = {
   opcio_multiple: ['enunciat', 'correcta', 'incorrecta', 'incorrecta'],
 }
 
+// En opción múltiple se puede poner delante una columna con el tema (un número,
+// o vacía): "tema;enunciat;correcta;incorrecta…". Un enunciado nunca es solo
+// un número ni está vacío, así que no se confunde.
+export const CABECERA_TEMA = 'tema'
+const esCampoTema = (campo) => campo === '' || /^\d{1,2}$/.test(campo)
+
 // Para comparar enunciados (repetidas) y detectar la cabecera: sin mayúsculas,
 // acentos ni espacios de más.
 export function normalizar(texto) {
@@ -69,11 +75,16 @@ function datosDeCampos(formato, campos) {
     // La respuesta es el último campo: un enunciado con ";" no rompe nada.
     return { datos: { enunciado: campos.slice(0, -1).join('; '), respuesta: campos.at(-1) } }
   }
+  if (campos.length >= 4 && esCampoTema(campos[0])) {
+    const [tema, ...resto] = campos
+    return { datos: { tema, enunciado: resto[0], opciones: resto.slice(1), respuesta: resto[1] } }
+  }
   if (campos.length < 3) return { error: 'Ha de tenir almenys 3 camps: enunciat;correcta;incorrecta.' }
   return { datos: { enunciado: campos[0], opciones: campos.slice(1), respuesta: campos[1] } }
 }
 
 function esCabecera(formato, campos) {
+  if (formato === 'opcio_multiple' && normalizar(campos[0] ?? '') === CABECERA_TEMA) campos = campos.slice(1)
   const esperada = CABECERAS[formato].map(normalizar)
   return campos.length >= 2 && normalizar(campos[0]) === esperada[0] && normalizar(campos[1]) === esperada[1]
 }
