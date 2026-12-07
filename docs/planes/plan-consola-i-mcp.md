@@ -178,7 +178,7 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 | **C5** | Retirar la consola antigua; Alumnes en sección propia | C4 |
 | **M3** | (Opcional) recursos y prompts del MCP; OAuth para claude.ai | M2 |
 
-**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → **M1** → M1 → M2 → (C1b cuando se quiera) → P → C2 → C3 → C4 → C5.
+**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → ~~M1~~ → **M2** → (C1b cuando se quiera) → P → C2 → C3 → C4 → C5.
 
 ## 6. Decisiones
 ### Confirmadas (2026-12-07)
@@ -213,12 +213,20 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 - **Desplegada el 2026-12-07** (commit f7e03bd): `make migrate` → push → nombres de los apartados de Expedient 1492 puestos en la BD (autor `script`) → `make export-contenido` → `make test-e2e-prod` en verde.
 - **Movido a fases posteriores**: la capa de operaciones de tema (`backend/src/temes/`) se hace en M1, que es quien la usa; "desfés" va con la pestaña Historial (C2).
 
-### 7.2 M1: MCP de solo lectura
-- Dentro del mismo Express, en `/mcp` (Streamable HTTP, sin estado), con el SDK oficial `@modelcontextprotocol/sdk`. Una sola cosa que desplegar.
-- Autenticación: cabecera `Authorization: Bearer <token>`; sin token válido, 401. Límite de peticiones por token.
-- Herramientas: `llista_cursos`, `llista_temes`, `veure_tema`, `llista_preguntes`, `cataleg_tipus` (con descripción y parámetros), `historial`.
-- Alta en Claude Code: `claude mcp add --transport http practica https://<dominio>/mcp --header "Authorization: Bearer <token>"`.
-- Tests: cliente MCP del SDK contra el esquema `test` (como los de la API).
+### 7.2 M1: MCP de solo lectura (hecha, 2026-12-07)
+- Dentro del mismo Express, en `/mcp` (Streamable HTTP, sin estado: un servidor por petición, respuestas JSON), con el SDK oficial `@modelcontextprotocol/sdk` (1.32) y `zod`. Una sola cosa que desplegar. Ruta: `backend/src/routes/mcp.js`; herramientas: `backend/src/mcp/servidor.js`. En local, Vite también redirige `/mcp` al backend.
+- Autenticación: cabecera `Authorization: Bearer <token>` comprobada con `comprovarToken` (apunta el último uso); sin token válido o revocado, 401. Límite: 120 peticiones por minuto y token (en memoria). Solo POST (GET/DELETE → 405).
+- **Capa de temas** (`backend/src/temes/consulta.js`): un "tema" es un modo con su banco. Todo se filtra por el alcance del token (administrador: todo; profesor: sus asignaturas). Lo que no existe y lo que no se puede ver responden igual ("no existeix o no hi tens accés").
+- Herramientas (en catalán, todas marcadas de solo lectura; respuesta en JSON compacto):
+  - `llista_cursos`: cursos con sus asignaturas (y cuántos temas tienen).
+  - `llista_temes` (curso y/o asignatura): id, nombre, activo, ruta en la web, tipos, cuántos niveles, banco con cuántas preguntas.
+  - `veure_tema`: niveles (tipos con nombre, parámetros, descripción, abierto), tamaño del bloque, banco (formato, apartados con nombre y cuántas preguntas, otros temas que lo comparten).
+  - `llista_preguntes`: filtros por apartado, texto y estado; paginación (máximo 200).
+  - `cataleg_tipus`: los 119 tipos por grupos, formato de banco y parámetros; búsqueda por texto. Los nombres y grupos están copiados en `backend/src/catalogo/nomsTipus.js` (un test del frontend comprueba que coinciden).
+  - `historial`: cambios de un tema (modo, banco y preguntas); sin tema, todo (solo administrador).
+- El servidor da al agente unas instrucciones con la estructura (curso → asignatura → tema, niveles, bancos y apartados).
+- Alta en Claude Code: `claude mcp add --transport http practica https://practica-jungfrau.up.railway.app/mcp --header "Authorization: Bearer <token>"` (la pantalla de tokens ya da la orden hecha).
+- Tests: `backend/test/mcp.test.js` (cliente MCP del SDK contra el esquema `test`: 401, alcance de profesor, filtros, catálogo, historial) y `e2e/mcp.spec.js` (sin token, 401; también en producción).
 
 ### 7.3 Tokens (confirmado 2026-12-07)
 - **Uno por persona**, creado desde la consola (hoy, quien entra con la contraseña es el administrador). Se enseña una sola vez; en la BD solo queda su hash. Si se pierde, se revoca y se crea otro.

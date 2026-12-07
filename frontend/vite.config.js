@@ -16,7 +16,9 @@ export default defineConfig(({ mode }) => {
       // (así no se acaba abriendo la web de otro proyecto por error).
       strictPort: true,
       proxy: {
-        '/api': apiProxyTarget
+        '/api': apiProxyTarget,
+        // Servidor MCP de los agentes (en producción lo sirve el mismo Express)
+        '/mcp': apiProxyTarget
       }
     },
     test: {

@@ -7,9 +7,12 @@ import {
   FORMATO_BANCO_TIPO,
   GRUPOS_TIPOS,
   formatosRequeridos,
+  NOMBRES_FORMATOS,
 } from './tiposEjercicio.js'
 // El servidor valida los modos con su propia copia de la lista de tipos.
 import { TIPOS_EJERCICIO as CATALOGO_BACKEND } from '../../../backend/src/catalogo/tiposEjercicio.js'
+// Y el servidor MCP, con su copia de los nombres y grupos.
+import { NOMS_TIPUS, GRUPS_TIPUS, NOMS_FORMATS } from '../../../backend/src/catalogo/nomsTipus.js'
 
 describe('tiposEjercicio', () => {
   it('todos los tipos que sabe generar el código tienen nombre en la consola (y no sobra ninguno)', () => {
@@ -28,6 +31,12 @@ describe('tiposEjercicio', () => {
   it('la lista de tipos del backend coincide con la del frontend (tipos y formato de banco)', () => {
     const delFrontend = Object.fromEntries(tiposConocidos().map((t) => [t, FORMATO_BANCO_TIPO[t] ?? null]))
     expect(CATALOGO_BACKEND).toEqual(delFrontend)
+  })
+
+  it('los nombres, grupos y formatos del backend (MCP) coinciden con los del frontend', () => {
+    expect(NOMS_TIPUS).toEqual(NOMBRES_TIPOS)
+    expect(GRUPS_TIPUS).toEqual(GRUPOS_TIPOS.map((g) => ({ nom: g.nombre, tipus: g.tipos })))
+    expect(NOMS_FORMATS).toEqual(NOMBRES_FORMATOS)
   })
 
   it('los tipos con formato de banco son exactamente los que usan banco', () => {

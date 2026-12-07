@@ -2,7 +2,8 @@ import { tiposConocidos, usaBanco } from './ejercicios.js'
 
 // Nombres legibles (en catalán) de cada tipo de ejercicio y de cada formato de
 // banco, para la consola del profesorado. tiposEjercicio.test.js comprueba
-// que no falte ninguno de los que sabe generar el código.
+// que no falte ninguno de los que sabe generar el código. El servidor MCP
+// tiene una copia (backend/src/catalogo/nomsTipus.js), también comprobada.
 export const NOMBRES_TIPOS = {
   suma: 'Sumes',
   resta: 'Restes',
