@@ -42,7 +42,7 @@ const MESURA = {
 
 // Preguntas (o lugares del mapa) por temas: un nivel puede quedarse con unos
 // temas del banco. Vacío = todos.
-const TEMES = { tipus: 'llista', etiqueta: 'Només aquests temes (p. ex. 1, 2, 3; buit = tots)', min: 1, max: 99 }
+const TEMES = { tipus: 'llista', etiqueta: 'Només aquests apartats (p. ex. 1, 2, 3; buit = tots)', min: 1, max: 99 }
 
 export const PARAMETRES = {
   suma: {

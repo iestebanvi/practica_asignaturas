@@ -152,6 +152,20 @@ export function borrarAlumne(id) {
   return peticion(`/api/admin/alumnes/${encodeURIComponent(id)}`, { method: 'DELETE' })
 }
 
+// Tokens de los agentes (MCP). crearToken devuelve { token, fila }: el token
+// en claro solo llega esta vez.
+export function obtenerTokens() {
+  return peticion('/api/admin/tokens')
+}
+
+export function crearToken(datos) {
+  return peticion('/api/admin/tokens', json('POST', datos))
+}
+
+export function revocarToken(id) {
+  return peticion(`/api/admin/tokens/${encodeURIComponent(id)}/revoca`, { method: 'POST' })
+}
+
 // Parámetros de dificultad de cada tipo de ejercicio (definidos en el
 // servidor). No cambian mientras dura la visita: se piden una sola vez.
 let parametres = null

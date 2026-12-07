@@ -45,6 +45,12 @@ export default function ArbreConsola({ contenido }) {
       ))}
 
       <section>
+        <h2>
+          <NavLink to={`${RUTA}/tokens`}>🔑 {T.tokensAgent}</NavLink>
+        </h2>
+      </section>
+
+      <section>
         <h2>🗂️ {T.bancs}</h2>
         <Link to={`${RUTA}/banc/nou`} className="boto-enllac boto-petit">
           {T.nouBanc}

@@ -25,7 +25,7 @@ export async function exportarContenido(cliente) {
   )
 
   const { rows: bancos } = await cliente.query(
-    `SELECT b.slug, b.nombre, b.formato,
+    `SELECT b.slug, b.nombre, b.formato, b.apartats,
             COALESCE((
               SELECT json_agg(json_build_object(
                        'orden', p.orden, 'enunciado', p.enunciado, 'respuesta', p.respuesta,

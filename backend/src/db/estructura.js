@@ -1,5 +1,6 @@
 import { pool } from './cliente.js'
 import { validarEstructura } from '../validacion/estructura.js'
+import { registrarCanvi } from './canvis.js'
 
 // Crear, editar, mover y borrar cursos y asignaturas. Cada operación devuelve
 // { fila } | { errores } | { error: 'no_buit' } | null (si no existe).
@@ -35,7 +36,7 @@ function slugRepetido(err) {
   return err.code === '23505' ? { errores: { slug: 'Ja hi ha un element amb aquesta adreça.' } } : null
 }
 
-export async function crear(tipo, datos, padreId = null) {
+export async function crear(tipo, datos, padreId = null, { autor } = {}) {
   const { tabla, padre, columnas } = TABLAS[tipo]
   const { valores, errores } = validarEstructura(tipo, datos, { creando: true })
   if (errores) return { errores }
@@ -57,6 +58,7 @@ export async function crear(tipo, datos, padreId = null) {
        RETURNING ${columnas}`,
       params,
     )
+    await registrarCanvi({ autor, entitat: tipo, entitatId: rows[0].id, accio: 'crea', despres: rows[0] })
     return { fila: rows[0] }
   } catch (err) {
     const repetido = slugRepetido(err)
@@ -65,22 +67,25 @@ export async function crear(tipo, datos, padreId = null) {
   }
 }
 
-export async function actualizar(tipo, id, cambios) {
+export async function actualizar(tipo, id, cambios, { autor } = {}) {
   const { tabla, columnas, editables } = TABLAS[tipo]
   const { valores, errores } = validarEstructura(tipo, cambios ?? {})
   if (errores) return { errores }
+  const { rows: abans } = await pool.query(`SELECT ${columnas} FROM ${tabla} WHERE id = $1`, [id])
+  if (!abans.length) return null
   const campos = Object.keys(valores).filter((c) => editables.includes(c))
   const sets = campos.map((c, i) => `${c} = $${i + 2}`)
   const { rows } = await pool.query(
     `UPDATE ${tabla} SET ${[...sets, 'actualizado_en = now()'].join(', ')} WHERE id = $1 RETURNING ${columnas}`,
     [id, ...campos.map((c) => valorSql(c, valores[c]))],
   )
-  return rows.length ? { fila: rows[0] } : null
+  await registrarCanvi({ autor, entitat: tipo, entitatId: id, accio: 'edita', abans: abans[0], despres: rows[0] })
+  return { fila: rows[0] }
 }
 
 // Solo si está vacío (un curso sin asignaturas, una asignatura sin modos).
-export async function borrar(tipo, id) {
-  const { tabla, hijos } = TABLAS[tipo]
+export async function borrar(tipo, id, { autor } = {}) {
+  const { tabla, hijos, columnas } = TABLAS[tipo]
   const { rows } = await pool.query(
     `SELECT (SELECT count(*)::int FROM ${hijos.tabla} WHERE ${hijos.columna} = $1) AS hijos
        FROM ${tabla} WHERE id = $1`,
@@ -88,7 +93,8 @@ export async function borrar(tipo, id) {
   )
   if (!rows.length) return null
   if (rows[0].hijos > 0) return { error: 'no_buit' }
-  await pool.query(`DELETE FROM ${tabla} WHERE id = $1`, [id])
+  const { rows: borrat } = await pool.query(`DELETE FROM ${tabla} WHERE id = $1 RETURNING ${columnas}`, [id])
+  await registrarCanvi({ autor, entitat: tipo, entitatId: id, accio: 'borra', abans: borrat[0] })
   return { fila: { id } }
 }
 

@@ -9,6 +9,7 @@ import FitxaBanc from './FitxaBanc.jsx'
 import FitxaCurs, { NouCurs } from './FitxaCurs.jsx'
 import FitxaAssignatura from './FitxaAssignatura.jsx'
 import NouBanc from './NouBanc.jsx'
+import TokensAgent from './TokensAgent.jsx'
 
 // Consola del profesorado: comprueba la sesión, carga todo el contenido
 // (también lo inactivo) y lo muestra con el árbol a la izquierda y la ficha
@@ -93,6 +94,7 @@ export default function Consola() {
                 <Route path="mode/:id" element={<FitxaMode contenido={estado.contenido} onCanvi={refrescar} />} />
                 <Route path="banc/nou" element={<NouBanc onCanvi={refrescar} />} />
                 <Route path="banc/:id" element={<FitxaBanc onCanvi={refrescar} />} />
+                <Route path="tokens" element={<TokensAgent contenido={estado.contenido} />} />
                 <Route path="*" element={<Navigate to="/profesorat/consola" replace />} />
               </Routes>
             </section>

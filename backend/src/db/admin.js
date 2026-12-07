@@ -28,7 +28,7 @@ export async function obtenerContenidoAdmin() {
   )
 
   const { rows: bancos } = await pool.query(
-    `SELECT b.id::int, b.slug, b.nombre, b.formato,
+    `SELECT b.id::int, b.slug, b.nombre, b.formato, b.apartats,
             count(p.id)::int AS preguntas,
             (count(p.id) FILTER (WHERE p.activo))::int AS "preguntasActivas"
        FROM bancos b LEFT JOIN preguntas p ON p.banco_id = b.id
@@ -41,7 +41,7 @@ export async function obtenerContenidoAdmin() {
 // Banco con TODAS sus preguntas (también las inactivas) y los modos que lo
 // usan (con su curso y asignatura, para poder enlazarlos). null si no existe.
 export async function obtenerBancoAdmin(id) {
-  const { rows: bancos } = await pool.query('SELECT id::int, slug, nombre, formato FROM bancos WHERE id = $1', [id])
+  const { rows: bancos } = await pool.query('SELECT id::int, slug, nombre, formato, apartats FROM bancos WHERE id = $1', [id])
   if (!bancos.length) return null
 
   const [{ rows: preguntas }, { rows: modos }] = await Promise.all([

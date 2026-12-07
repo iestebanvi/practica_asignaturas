@@ -13,6 +13,8 @@ import { pool } from '../db/cliente.js'
 import { listarAlumnes, renombrarAlumne, nuevoPinAlumne, borrarAlumne } from '../db/alumnes.js'
 import { validarAlies } from '../validacion/alies.js'
 import { PARAMETRES } from '../catalogo/parametres.js'
+import { llistarTokens, crearToken, revocarToken } from '../db/tokens.js'
+import { llistarCanvis } from '../db/canvis.js'
 
 export const COOKIE_SESION = 'sessio_professorat'
 
@@ -339,6 +341,47 @@ router.delete(
     const id = idDe(req)
     if (!id || !(await borrarPregunta(id))) return res.status(404).json({ error: 'pregunta_no_trobada' })
     res.status(204).end()
+  }),
+)
+
+// Tokens de los agentes (MCP): listar, crear (el token en claro solo va en
+// esta respuesta) y revocar.
+router.get(
+  '/tokens',
+  asyncHandler(async (req, res) => {
+    res.json(await llistarTokens())
+  }),
+)
+
+router.post(
+  '/tokens',
+  asyncHandler(async (req, res) => {
+    const resultado = await crearToken(req.body ?? {})
+    if (resultado.errores) return res.status(400).json({ error: 'validacio', camps: resultado.errores })
+    res.status(201).json(resultado)
+  }),
+)
+
+router.post(
+  '/tokens/:id/revoca',
+  asyncHandler(async (req, res) => {
+    const id = idDe(req)
+    const resultado = id && (await revocarToken(id))
+    if (!resultado) return res.status(404).json({ error: 'token_no_trobat' })
+    res.json(resultado.fila)
+  }),
+)
+
+// Historial de cambios: ?entitat=modo&entitatId=…, ?bancoId=… (las dos cosas
+// a la vez = el de un tema con sus preguntas) o sin filtro (todo).
+router.get(
+  '/canvis',
+  asyncHandler(async (req, res) => {
+    const entero = (v) => (Number.isInteger(Number(v)) && Number(v) > 0 ? Number(v) : undefined)
+    const entitat = ['curso', 'asignatura', 'modo', 'banco', 'pregunta'].includes(req.query.entitat) ? req.query.entitat : undefined
+    res.json(
+      await llistarCanvis({ entitat, entitatId: entero(req.query.entitatId), bancoId: entero(req.query.bancoId), limit: req.query.limit }),
+    )
   }),
 )
 

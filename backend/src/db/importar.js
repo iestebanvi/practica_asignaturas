@@ -1,4 +1,5 @@
 import { pool } from './cliente.js'
+import { registrarCanvi } from './canvis.js'
 import { interpretarImportacion, MAX_LINEAS, CABECERAS, CABECERA_TEMA, campoCsv } from '../validacion/importar.js'
 
 function resumir(lineas) {
@@ -17,7 +18,7 @@ async function bancoConEnunciados(cliente, bancoId) {
 // Sin "importar": solo devuelve la vista previa. Con "importar": guarda las
 // líneas correctas (todas o ninguna, en una transacción), al final del banco.
 // Devuelve null si el banco no existe, o { error: 'massa_linies' }.
-export async function importarPreguntas(bancoId, texto, { importar = false, inactivas = false } = {}) {
+export async function importarPreguntas(bancoId, texto, { importar = false, inactivas = false, autor } = {}) {
   const cliente = await pool.connect()
   try {
     await cliente.query('BEGIN')
@@ -33,6 +34,7 @@ export async function importarPreguntas(bancoId, texto, { importar = false, inac
     }
 
     let importadas = 0
+    const ids = []
     if (importar) {
       const { rows } = await cliente.query(
         'SELECT COALESCE(max(orden), 0)::int AS max FROM preguntas WHERE banco_id = $1',
@@ -40,12 +42,19 @@ export async function importarPreguntas(bancoId, texto, { importar = false, inac
       )
       let orden = rows[0].max
       for (const { datos } of lineas.filter((l) => l.estado === 'ok')) {
-        await cliente.query(
+        const { rows: nova } = await cliente.query(
           `INSERT INTO preguntas (banco_id, enunciado, respuesta, opciones, activo, orden, tema)
-           VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+           VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id::int`,
           [bancoId, datos.enunciado, datos.respuesta, datos.opciones && JSON.stringify(datos.opciones), !inactivas, ++orden, datos.tema ?? null],
         )
+        ids.push(nova[0].id)
         importadas++
+      }
+      if (importadas) {
+        await registrarCanvi(
+          { autor, entitat: 'banco', entitatId: bancoId, bancoId, accio: 'importa', despres: { importadas, inactivas, preguntes: ids } },
+          cliente,
+        )
       }
     }
     await cliente.query(importar ? 'COMMIT' : 'ROLLBACK')

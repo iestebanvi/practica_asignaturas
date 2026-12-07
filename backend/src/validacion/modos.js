@@ -106,6 +106,26 @@ export function validarModo(datos, { creando = false } = {}) {
   return Object.keys(errores).length ? { errores } : { valores, formatoBanco }
 }
 
+// Nombres de los apartados de un banco: [{ num: 1–99, nom }], sin números
+// repetidos; se guardan ordenados por número.
+export const MAX_APARTATS = 99
+export function validarApartats(apartats) {
+  if (!Array.isArray(apartats)) return { error: 'Els apartats han de ser una llista.' }
+  const vistos = new Set()
+  const nets = []
+  for (const a of apartats) {
+    const num = Number(a?.num)
+    const nom = typeof a?.nom === 'string' ? a.nom.trim() : ''
+    if (!Number.isInteger(num) || num < 1 || num > MAX_APARTATS) return { error: "El número d'apartat ha de ser de l'1 al 99." }
+    if (!nom) return { error: `L'apartat ${num} no té nom.` }
+    if (nom.length > 60) return { error: `El nom de l'apartat ${num} és massa llarg (màxim 60 caràcters).` }
+    if (vistos.has(num)) return { error: `L'apartat ${num} està repetit.` }
+    vistos.add(num)
+    nets.push({ num, nom })
+  }
+  return { apartats: nets.sort((a, b) => a.num - b.num) }
+}
+
 export function validarBanco(datos, { creando = false } = {}) {
   const errores = {}
   const valores = {}
@@ -122,6 +142,11 @@ export function validarBanco(datos, { creando = false } = {}) {
     } else valores.slug = slug
     if (!FORMATOS.includes(datos.formato)) errores.formato = 'Tria el format.'
     else valores.formato = datos.formato
+  }
+  if (datos.apartats !== undefined) {
+    const r = validarApartats(datos.apartats)
+    if (r.error) errores.apartats = r.error
+    else valores.apartats = r.apartats
   }
   return Object.keys(errores).length ? { errores } : { valores }
 }

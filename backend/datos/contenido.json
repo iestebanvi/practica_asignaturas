@@ -1642,6 +1642,7 @@
       "slug": "diacritics-6",
       "nombre": "Diacrítics (6è)",
       "formato": "opcio_multiple",
+      "apartats": [],
       "preguntas": [
         {
           "orden": 1,
@@ -2177,6 +2178,7 @@
       "slug": "directions-6",
       "nombre": "Routes and directions (6è)",
       "formato": "traduccio",
+      "apartats": [],
       "preguntas": [
         {
           "orden": 1,
@@ -2616,12 +2618,14 @@
       "slug": "gramatica-angles-6",
       "nombre": "Gramàtica anglès (6è)",
       "formato": "opcio_multiple",
+      "apartats": [],
       "preguntas": []
     },
     {
       "slug": "medi-canvis-relleu-6",
       "nombre": "Medi: canvis en el relleu (6è)",
       "formato": "opcio_multiple",
+      "apartats": [],
       "preguntas": [
         {
           "orden": 1,
@@ -3329,6 +3333,40 @@
       "slug": "medi-expedient-1492-6",
       "nombre": "Medi: Expedient 1492 (6è)",
       "formato": "opcio_multiple",
+      "apartats": [
+        {
+          "num": 1,
+          "nom": "Ens situem en el temps"
+        },
+        {
+          "num": 2,
+          "nom": "Un món que canvia"
+        },
+        {
+          "num": 3,
+          "nom": "Ruta de la Seda i Marco Polo"
+        },
+        {
+          "num": 4,
+          "nom": "Noves rutes"
+        },
+        {
+          "num": 5,
+          "nom": "Colom: projecte i primer viatge"
+        },
+        {
+          "num": 6,
+          "nom": "Conquesta de Mèxic i del Perú"
+        },
+        {
+          "num": 7,
+          "nom": "Conseqüències i canvis"
+        },
+        {
+          "num": 8,
+          "nom": "Altres dades de l'examen"
+        }
+      ],
       "preguntas": [
         {
           "orden": 1,
@@ -4911,6 +4949,7 @@
       "slug": "problemes-6",
       "nombre": "Problemes bàsics",
       "formato": "numerica",
+      "apartats": [],
       "preguntas": [
         {
           "orden": 1,
@@ -5602,6 +5641,7 @@
       "slug": "problemes-6e",
       "nombre": "Problemes 6è",
       "formato": "numerica",
+      "apartats": [],
       "preguntas": [
         {
           "orden": 1,
@@ -6302,6 +6342,7 @@
       "slug": "vocabulari-angles-6",
       "nombre": "Vocabulari anglès (6è)",
       "formato": "traduccio",
+      "apartats": [],
       "preguntas": [
         {
           "orden": 1,

@@ -1,0 +1,237 @@
+# Plan: rehacer la consola del profesorado y servidor MCP para agentes de IA
+
+> **Estado: vigente** · 2026-12-07. Decisiones de la parte del MCP cerradas (§6, §7). Redistribución de la consola aceptada (C0, §3.1). En marcha: C1 (§7.1).
+
+Dos retos relacionados:
+- **A. Consola**: hoy no es lo bastante clara para gestionar temas y preguntas. Se propone rehacerla alrededor del **tema**, no de las tablas de la BD.
+- **B. MCP**: un servidor MCP para que un agente de IA (Claude Code, claude.ai…) pueda consultar y modificar ejercicios y crear temas nuevos.
+
+Van juntos porque los dos necesitan lo mismo por debajo: **operaciones "de tema"**, con su validación y un registro de cambios. Si se hace esa capa una vez, la consola nueva y el MCP la comparten.
+
+## 1. Cómo está hoy (2026-12-07)
+- **Consola** (`frontend/src/pages/profesorat/`, unas 2.000 líneas): árbol a la izquierda (cursos → asignaturas → modos, y aparte los bancos) y una ficha a la derecha.
+- **API** (`backend/src/routes/admin.js`, unas 30 rutas): una por tabla (cursos, asignaturas, modos, bancos, preguntas, alumnos) más importar/exportar. Sesión por cookie con una contraseña compartida (`TEACHER_PASSWD`).
+- **Contenido**: 6 cursos, 8 bancos, 557 preguntas, unos 120 tipos de ejercicio.
+
+**Lo que más le cuesta al usuario** (2026-12-07):
+- El árbol de la izquierda enseña **todas las asignaturas y todos los modos a la vez**: hay que agruparlos y poder plegar/desplegar por asignatura.
+- Al abrir un modo (p. ej. Mates → Estimacions) aparece un **cuadro enorme de "Tipus d'exercici"** que no se entiende ("¿qué es eso?"), y después "Dificultat (opcional)". Todo eso parece "cosa de programador": **separar el dato del código**.
+
+**Problemas detectados al revisar la consola:**
+1. **Un tema está repartido en varias pantallas**: el modo (tipos, niveles, parámetros) en un sitio y sus preguntas en otro (el banco), enlazados por un desplegable. Para "Expedient 1492" hay que saltar entre la ficha del modo y la del banco.
+2. **Se habla el idioma de la BD**: "modo", "banco", "operaciones", "params", slugs… en vez de "tema", "preguntas", "qué se practica en cada nivel".
+3. **Elegir tipos**: una lista larga de unos 120 tipos agrupados; no se ve un ejemplo de cómo es cada uno.
+4. **Niveles**: cada nivel repite el formulario de tipos y parámetros; no se ve de un vistazo qué cambia entre el 1, el 2 y el 3 (la descripción ayuda, pero se escribe a mano).
+5. **Los temas de las preguntas son números** (1–8 en Expedient 1492): en la consola y en los niveles sale "Tema 3", no "Ruta de la Seda". Además "tema" choca con el sentido de "tema = unidad didáctica".
+6. **Crear un tema nuevo** son muchos pasos sueltos (banco → importar → modo → tipos → niveles → probar → activar) sin guía.
+7. **No hay historial**: no se sabe qué cambió ni quién, y no se puede deshacer. Con un agente escribiendo, esto pasa a ser imprescindible.
+8. **Lo que no se puede hacer desde la consola**: tipos de ejercicio nuevos (el mapa del mundo, las rutas de inglés…), que necesitan programarse. Tampoco los podrá hacer un agente por MCP (§4.4).
+
+## 2. Idea central: el "tema" como unidad
+En la consola (y en el MCP) se trabaja con **temas**: cada tema es un modo **con sus preguntas y sus niveles**, todo en una ficha.
+- **Tema** = modo actual (nombre, descripción, estado, niveles) + su banco de preguntas (si tiene). El banco deja de ser algo que se gestiona aparte; los bancos compartidos (Vocabulari y Vocabulari escrit) siguen funcionando, en "Avançat".
+- **Apartats**: los números de tema de las preguntas pasan a tener **nombre** ("1 · Etapes", "3 · Ruta de la Seda"…), guardados en el banco. Los niveles eligen apartados por nombre. Cambio de BD pequeño: `bancos.apartats JSONB` (`[{ num, nom }]`); la columna `preguntas.tema` se queda como está.
+- **Registro de cambios**: tabla nueva `canvis` (cuándo, quién (consola o agente), qué tema, qué cambió: antes/después en JSON). Permite ver el historial de un tema y deshacer el último cambio.
+- **Estado del tema**: `esborrany` (no lo ven los alumnos) / `publicat`. Lo que crea un agente nace en borrador y se publica cuando el profesor lo pide (§7.4).
+
+## 3. Reto A: consola nueva
+
+### 3.1 Redistribución (fase C0, aceptada 2026-12-07)
+
+#### Inventario: qué hace hoy la consola y adónde iría
+| Función | Hoy | Propuesta |
+|---|---|---|
+| Ver todo el contenido | Árbol de la izquierda con todos los cursos, asignaturas y modos abiertos, y los bancos aparte | **Contingut**: un curso a la vez (selector arriba) y sus asignaturas plegables |
+| Crear/editar un modo: nombre, slug, color, tipos, dificultad, niveles, descripción, banco, tamaño de bloque, activo | Ficha del modo + formulario largo (`FormModo`, ~300 líneas) | **Ficha del tema**, repartida en pestañas: Resum / Nivells / Preguntes / Historial / Avançat |
+| Preguntas: ver, buscar, crear, editar, activar/desactivar, borrar, importar, descargar CSV | Ficha del banco (otra pantalla, enlazada desde el modo) | Pestaña **Preguntes** del tema, agrupadas por apartado |
+| Crear/editar/borrar bancos, banco compartido entre modos | Lista de bancos en el árbol, "Nou banc" | El banco se crea solo con el tema. Los compartidos y los que no usa nadie, en **Administració › Bancs** |
+| Probar un modo (vista previa, también inactivo) | Botón en la ficha del modo | Igual, en Resum y en cada nivel ("Prova aquest nivell") |
+| Cursos: crear, nombre, icono, color, dificultad del curso, bloque, mayúsculas, celebración, récords, activo, orden, borrar | Ficha del curso | **Administració › Cursos** (se toca poco; solo administrador) |
+| Asignaturas: crear, editar, ordenar, activar, borrar | Ficha del curso / de la asignatura | Desde Contingut (botón "+ Assignatura", y "Edita" en la cabecera de cada asignatura); solo administrador |
+| Àlies de alumnos: renombrar, PIN nuevo, borrar | Dentro de la ficha del curso | Sección **Alumnes** (por curso) |
+| Copia completa (JSON) | Pantalla de inicio de la consola | **Administració › Còpia** |
+| Tokens de agente (nuevo) | — | **Administració › Tokens** (fase P: cada profesor, los suyos) |
+| Historial de cambios (nuevo) | — | Pestaña del tema y **Administració › Historial** (todo) |
+
+#### Estructura nueva
+```
+┌ Consola ─────────────────────────────────────────────────────────────────┐
+│ [Contingut]  [Alumnes]  [Administració]*          Curs: [6è ▾]   Surt   │   * solo administrador
+└──────────────────────────────────────────────────────────────────────────┘
+
+Contingut (6è)                                             [+ Assignatura]*
+ ▾ 🔢 Matemàtiques                          16 temes
+     Aritmètica             publicat   generat        nivells 1·2 (3 tancat)
+     Estimacions            publicat   generat        nivells 1·2 (3 tancat)
+     Problemes              publicat   77 preguntes
+     …
+     [+ Nou tema]
+ ▸ 🇬🇧 Anglès                                5 temes
+ ▾ 🌋 Medi                                   2 temes
+     Canvis en el relleu    publicat   50 preguntes
+     Expedient 1492         publicat   105 preguntes  nivells 1·2·3
+     [+ Nou tema]
+ ▸ ✏️ Català                                 2 temes
+ ▸ 📘 Castellà                               3 temes
+ ▸ 🧭 Reptes (desactivada)                   0 temes
+```
+- Cada asignatura se pliega/despliega; se recuerda cuáles tenías abiertas. Un profesor solo ve las suyas (fase P).
+- En el móvil, la lista ocupa la pantalla y el tema se abre en otra (sin la columna doble de hoy).
+
+#### Ficha del tema
+```
+Medi › Expedient 1492                         publicat ●   [Prova'l]  [Despublica]
+[Resum] [Nivells] [Preguntes 105] [Historial] [Avançat]
+
+Resum      Nom · Descripció per als alumnes · Enllaç per als alumnes
+           105 preguntes en 8 apartats · 9 blocs jugats · últim canvi: fa 2 h (consola)
+
+Nivells    ┌──────────────┬────────────────────────┬────────────────────────┬──────────────────────┐
+           │              │ Nivell 1               │ Nivell 2               │ Nivell 3             │
+           │ Què inclou   │ Abans de Colom: …      │ Colom i la conquesta…  │ Com l'examen: …      │  ← lo que leen los alumnos
+           │ Obert        │ ✓                      │ ✓                      │ ✓                    │
+           │ Apartats     │ 1 Etapes, 2 Invents,   │ 4 Noves rutes, 5 Colom │ tots                 │  ← solo si hay preguntas
+           │              │ 3 Ruta de la Seda      │ 6 Conquesta, 7 Conseq. │                      │
+           │ Exercicis    │ Pregunta tipus test,   │ + quin número és       │ + completa la taula, │
+           │              │ lloc marcat al mapa    │                        │ quina ruta           │
+           │              │ [Mostra'n un exemple]  │ [Mostra'n un exemple]  │ [Mostra'n un exemple]│
+           │              │ [Prova el nivell]      │ [Prova el nivell]      │ [Prova el nivell]    │
+           └──────────────┴────────────────────────┴────────────────────────┴──────────────────────┘
+           [+ Nivell]   ▸ Opcions avançades (tipus i dificultat de cada nivell)
+
+Preguntes  [Cerca…]  [+ Pregunta]  [Importa]  [Descarrega CSV]   Filtre: [Tots els apartats ▾] [Totes ▾]
+           ▾ 1 · Etapes de la història (12)
+               En quina etapa…?   Edat Moderna  (+4 opcions)   ● activa   [Edita]
+           ▸ 2 · Invents (14)
+           …                     [Edita els noms dels apartats]
+
+Historial  Avui 16:20  consola  Ha mogut el tema a Medi            [Desfés]
+           Avui 11:02  token: Ismael – Claude Code  +12 preguntes   [Desfés]
+
+Avançat    Adreça (slug) · Color · Preguntes per bloc · Banc de preguntes (compartit amb…) ·
+           Esborra el tema
+```
+- **Nivells**: lo normal es leer y escribir "Què inclou", abrir/cerrar niveles y probarlos. El cuadro de tipos y la dificultad quedan dentro de "Opcions avançades" (§3.2), con los nombres de los tipos más claros.
+- **Temas sin niveles** (p. ej. Canvis en el relleu): la pestaña enseña un solo nivel y el botón "+ Nivell".
+- **Temas "generats"** (mates, sin preguntas): no tienen pestaña Preguntes.
+
+#### Nou tema (asistente)
+1. **Assignatura** (ya elegida si se entra desde ella) y **nom**.
+2. **Què es practica**: (a) preguntes tipus test · (b) vocabulari (paraula ↔ traducció) · (c) problemes amb resposta numèrica · (d) exercicis generats que ja existeixen (lista con ejemplo) · (e) copiar un tema existent i canviar-lo.
+3. **Apartats** (opcional) y **preguntes**: pegar, importar CSV o escribir. O "ho farà un agent" (deja el tema vacío en borrador).
+4. **Nivells**: uno por defecto; "+ Nivell" para dividir por apartados o tipos.
+5. **Prova** y **Publica** (o "Desa en esborrany").
+
+#### Administració (solo administrador)
+Cursos · Assignatures (crear, ordenar, activar) · Bancs (compartidos o sin usar) · Tokens · Historial global · Còpia completa.
+
+### 3.2 "Tipus d'exercici" y "Dificultat": qué son y cómo separarlos del código
+- **Qué son hoy**: hay dos clases de ejercicios. (1) **Del banco**: preguntas escritas (vocabulario, problemas, test de Medi): son datos puros. (2) **Generados**: un programa inventa el ejercicio cada vez (sumas, fracciones, el mapa…). El cuadro "Tipus d'exercici" es la lista de esos unos 120 programas y su casilla dice cuáles se usan en ese modo. "Dificultat" son los números que reciben esos programas (hasta qué número, qué denominadores…).
+- **Qué ya es dato y qué es código**: la elección de tipos y la dificultad **ya se guardan en la BD** (por modo y por nivel). Lo que vive en el código es **el catálogo**: qué programas existen y qué parámetros aceptan. Un generador nuevo siempre será código (es un algoritmo).
+- **Propuesta**: que el profesor **no vea el catálogo** en el uso normal.
+  - La ficha del tema enseña los niveles en lenguaje de alumno ("Nivell 1: sumes i restes fins a 9.999…", con la descripción y un ejemplo generado), no casillas.
+  - Cambiar qué se practica se hace con **"receptes"** (combinaciones ya preparadas de tipos + dificultad, con nombre y descripción, guardadas en la BD): "Estimacions · fàcil / mitjà / difícil". Las receptes las prepara el desarrollador o un agente (MCP).
+  - El cuadro de tipos y la dificultad fina pasan a **Avançat** (o solo para el rol administrador, §6).
+
+### 3.3 Qué se reutiliza
+Validaciones del servidor, vista previa (`PracticaModo` con "entorno"), formularios de parámetros (`CampsParams`), importar/exportar. Se cambian la navegación, la organización de las pantallas y los textos.
+
+## 4. Reto B: servidor MCP
+
+### 4.1 Opinión
+Tiene sentido y encaja bien. La mayor parte del contenido de este proyecto ya se ha creado con un agente (transcribir apuntes, redactar preguntas, configurar niveles), pero a través del código y de scripts sueltos. Con MCP, un agente podría hacer lo mismo **sin tocar el repositorio**, desde cualquier sitio, con las mismas validaciones que la consola. Hay que vigilar dos cosas:
+- **Desarrollo y producción comparten la BD**: lo que escriba el agente lo ven los alumnos al momento. Por eso lo nuevo entra como **borrador** o **pendiente de revisar**, y nada se borra de verdad (§4.3).
+- **El agente solo puede usar los tipos de ejercicio que ya existen**. Un tipo nuevo (como el mapa del mundo) sigue necesitando programarse (§4.4).
+
+### 4.2 Herramientas propuestas
+| Grupo | Herramientas | Fase |
+|---|---|---|
+| Consultar | `llista_cursos`, `llista_temes` (curso/asignatura), `veure_tema` (niveles, apartados, descripción, estado), `llista_preguntes` (filtro por apartado/texto), `cataleg_tipus` (tipos con descripción, formato, parámetros y un ejemplo), `historial` | M1 |
+| Preguntas | `crea_preguntes` (varias de una vez), `edita_pregunta`, `desactiva_pregunta`, `importa_csv` | M2 |
+| Temas | `crea_tema` (siempre en borrador), `edita_tema` (nombre, descripción, apartados), `configura_nivells`, `marca_revisat`? | M2 |
+| Publicar | `publica`: solo cuando el profesor lo pide (confirmado 2026-12-07, §7.4) | M2 |
+| Ayudas | Recursos: guía de estilo de preguntas (5 opciones, catalán, nivel de 6è…), formato del CSV, cómo están montados los niveles. Prompts: "crea un tema a partir d'uns apunts" | M3 |
+
+Todas pasan por la capa de temas (§5, fase C1): mismas validaciones que la consola, y cada cambio va al registro `canvis` con quién lo hizo (`agent:<nombre del token>`).
+
+### 4.3 Seguridad
+- **Dónde corre**: dentro del mismo backend Express, en `/mcp` (Streamable HTTP; una sola cosa que desplegar) (§7.2).
+- **Autenticación**: tokens revocables guardados en la BD (confirmado 2026-12-07: se usará desde Claude Code; §7.3). OAuth (para claude.ai web/móvil) queda para M3, si algún día hace falta.
+- **Límites**: sin herramientas de borrar (solo desactivar); sin acceso a los alumnos (àlies, PIN, récords); límite de peticiones; tamaño máximo por llamada (p. ej. 200 preguntas).
+- **Deshacer**: con el registro de cambios, cualquier cambio de un agente se puede revisar y revertir desde la consola.
+
+### 4.4 Lo que el MCP no cubre
+Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo trabajo de desarrollo (como hasta ahora). Como mucho, una herramienta `proposa_tipus` que deje la idea apuntada para el desarrollador.
+
+## 5. Fases (cada una desplegable por separado)
+| Fase | Qué | Depende de |
+|---|---|---|
+| **C0** | Acordar los problemas (§1) y bocetos de pantallas (§3.1) | — |
+| **C1** | Backend: capa de temas, `bancos.apartats`, registro `canvis`, **tokens de agente con asignaturas** (tabla y pantalla mínima en la consola actual). Detalle en §7 | — |
+| **M1** | MCP de solo lectura (`/mcp`, token). Probarlo desde Claude Code | C1 |
+| **M2** | MCP con escritura (asignaturas, temas, niveles, preguntas; todo nace en borrador y se publica cuando el profesor lo pide) | M1 |
+| **C1b** | Arreglo rápido en la consola actual: árbol agrupado por asignatura y plegable (petición del usuario; independiente del resto) | — |
+| **P** | Cuentas de profesor (§6.2) y tokens asociados a cada profesor | M2 |
+| **C2** | Consola nueva: inicio por curso/asignatura y ficha de tema con pestañas (Resum, Preguntes, Historial); convive con la antigua | C1 |
+| **C3** | Pestaña Nivells comparativa, tipos con ejemplo, apartados con nombre | C2 |
+| **C4** | Asistente "Nou tema" y revisión de lo que hacen los agentes | C3, M2 |
+| **C5** | Retirar la consola antigua; Alumnes en sección propia | C4 |
+| **M3** | (Opcional) recursos y prompts del MCP; OAuth para claude.ai | M2 |
+
+**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → **M1** → M1 → M2 → (C1b cuando se quiera) → P → C2 → C3 → C4 → C5.
+
+## 6. Decisiones
+### Confirmadas (2026-12-07)
+1. **Lo que cuesta de la consola**: árbol sin agrupar y el cuadro de "Tipus d'exercici"/"Dificultat" que no se entiende (§1, §3.2).
+2. **La usarán otros profesores**: tiene que ser fácil de usar → cuentas de profesor (fase P) y lo técnico escondido (§3.2).
+3. **MCP desde Claude Code con token**. Hace falta poder generar tokens (§7.3).
+4. ~~Permiso "pot publicar" por token~~ → sustituida por la 9.
+5. **Se empieza por el MCP.**
+6. **"Apartats"** para los subtemas de las preguntas; "tema" para la unidad.
+
+7. **Un token por persona**, con **a qué asignaturas tiene acceso**. Dos clases: **administrador** (todo; el del usuario) y **profesor** (solo sus asignaturas; un profesor puede llevar varias) (§7.3).
+8. **Agentes: temas y asignaturas sí, cursos no.** Crear asignaturas, solo con token de administrador (un profesor solo trabaja dentro de las suyas).
+9. **Todos los tokens pueden publicar, pero solo cuando el profesor lo pide explícitamente**: lo que crea un agente nace en borrador y solo pasa a los alumnos con `publica` (§7.4). Desaparecen "pot publicar", "pendent de revisar" y la lista "Pendents d'aprovar".
+
+10. **Redistribución de la consola (§3.1) aceptada** con las propuestas: selector de curso arriba; cada profesor gestiona los àlies de los cursos donde tiene alguna asignatura; "Opcions avançades" de los niveles plegadas para todos; la dificultad del curso pasa a Administració › Cursos; basta con el esquema, sin boceto clicable.
+
+### Pendientes ❓
+1. ❓ (fase P) **Cómo entra cada profesor** (correo + contraseña creada por el administrador, propuesta).
+2. ❓ (C2–C4) "Receptes" (§3.2).
+
+## 7. Detalle de C1, M1 y M2 (lo primero que se hace)
+
+### 7.1 C1: base común (hecha, 2026-12-07)
+- **Migración 009** (`backend/src/db/migraciones/009_canvis_tokens_apartats.sql`):
+  - `bancos.apartats JSONB NOT NULL DEFAULT '[]'` (`[{ "num": 3, "nom": "Ruta de la Seda i Marco Polo" }]`). Validación en `validarApartats` (`backend/src/validacion/modos.js`): números 1–99 sin repetir, nombre de hasta 60 caracteres. Entran en la copia del contenido (exportar/sembrar). Expedient 1492 ya tiene los 8 nombres (bloques A–H de §3 del plan de Expedient).
+  - Tabla `canvis`: `quan, autor` (`consola` o `token:<nom>`)`, entitat` (`curso` / `asignatura` / `modo` / `banco` / `pregunta`)`, entitat_id, banco_id` (para ver el historial de un tema con sus preguntas)`, accio` (`crea` / `edita` / `borra` / `importa`)`, abans, despres`.
+  - Tablas `tokens_agent` (`nom, rol` admin/professor`, hash, creat_en, ultim_us, revocat_en`) y `tokens_assignatures`.
+- **Historial**: `backend/src/db/canvis.js` (`registrarCanvi`, `llistarCanvis`). Todas las escrituras de contenido (`db/preguntas.js`, `importar.js`, `modos.js`, `estructura.js`) aceptan `{ autor }` (por defecto `consola`) y apuntan el cambio. Mover (orden) no se apunta. API: `GET /api/admin/canvis?entitat=&entitatId=&bancoId=&limit=`.
+- **Tokens**: `backend/src/db/tokens.js` (`crearToken` devuelve el token en claro una sola vez, `llistarTokens`, `revocarToken`, `comprovarToken`) y `backend/src/validacion/tokens.js`. API: `GET/POST /api/admin/tokens`, `POST /api/admin/tokens/:id/revoca`. Formato `pa_` + 43 caracteres; en la BD, SHA-256.
+- **Consola actual**: pantalla "🔑 Tokens d'agent" (`frontend/src/pages/profesorat/TokensAgent.jsx`): crear (nombre, administrador o profesor con sus asignaturas por curso), el token y la orden `claude mcp add …` solo al crearlo, último uso, revocar. En la ficha del banco, "Apartats" (`EditorApartats.jsx`) y la etiqueta de cada pregunta con el nombre ("3 · Ruta de la Seda i Marco Polo"). En la consola, "Tema" de las preguntas pasa a "Apartat".
+- Tests: `backend/test/canvis-tokens.test.js`, `e2e/tokens-apartats.spec.js`.
+- **Movido a fases posteriores**: la capa de operaciones de tema (`backend/src/temes/`) se hace en M1, que es quien la usa; "desfés" va con la pestaña Historial (C2).
+
+### 7.2 M1: MCP de solo lectura
+- Dentro del mismo Express, en `/mcp` (Streamable HTTP, sin estado), con el SDK oficial `@modelcontextprotocol/sdk`. Una sola cosa que desplegar.
+- Autenticación: cabecera `Authorization: Bearer <token>`; sin token válido, 401. Límite de peticiones por token.
+- Herramientas: `llista_cursos`, `llista_temes`, `veure_tema`, `llista_preguntes`, `cataleg_tipus` (con descripción y parámetros), `historial`.
+- Alta en Claude Code: `claude mcp add --transport http practica https://<dominio>/mcp --header "Authorization: Bearer <token>"`.
+- Tests: cliente MCP del SDK contra el esquema `test` (como los de la API).
+
+### 7.3 Tokens (confirmado 2026-12-07)
+- **Uno por persona**, creado desde la consola (hoy, quien entra con la contraseña es el administrador). Se enseña una sola vez; en la BD solo queda su hash. Si se pierde, se revoca y se crea otro.
+- **Administrador**: todo (todos los cursos y asignaturas, crear asignaturas). Es el del usuario.
+- **Profesor**: una lista de asignaturas (cada asignatura es de un curso: "Medi 6è" no es "Medi 1r"); puede llevar varias. Ve y cambia solo los temas y preguntas de esas asignaturas. Un banco compartido entre asignaturas solo lo puede tocar si todas son suyas.
+- El historial (`canvis`) guarda el nombre del token: se sabe qué persona hizo cada cambio.
+- Con las cuentas de profesor (fase P), cada profesor gestionará sus propios tokens.
+
+### 7.4 M2: escritura
+- Herramientas: `crea_assignatura` (solo administrador), `crea_tema`, `edita_tema` (nombre, descripción, apartados), `configura_nivells`, `crea_preguntes`, `edita_pregunta`, `desactiva_pregunta`, `importa_csv`, `publica`.
+- **Publicar solo cuando el profesor lo pide** (decisión 9):
+  - Lo que crea un agente nace **en borrador** (desactivado): un tema nuevo, una asignatura nueva y las preguntas nuevas, también las que se añaden a un tema ya publicado.
+  - `publica` (un tema entero o unas preguntas) es la única herramienta que lo enseña a los alumnos. Su descripción dice al agente que solo la use si el profesor lo ha pedido expresamente en la conversación, y la respuesta de las demás herramientas recuerda "queda en esborrany; per publicar-ho, demana-ho". Además, Claude Code pide permiso al usuario antes de cada llamada de una herramienta (salvo que se haya autorizado de antemano).
+  - Corregir una pregunta o un nivel de un tema **ya publicado** se aplica al momento (propuesta: si no, una errata no se podría arreglar sin una "versión borrador" de cada pregunta, que complica mucho). Queda en el historial y se puede deshacer.
+- Sin borrar (solo desactivar) y sin acceso a alumnos. Máximo 200 preguntas por llamada.
+- Consola actual: en la ficha del banco, las preguntas desactivadas se distinguen (ya pasa hoy) y se pueden activar.
+- Fuera del MCP: tipos de ejercicio nuevos (§4.4).

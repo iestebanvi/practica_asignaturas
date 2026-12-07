@@ -15,6 +15,7 @@ import { T } from '../../textos.js'
 import FormPregunta from './FormPregunta.jsx'
 import PanelImportar from './PanelImportar.jsx'
 import AccionsElement from './AccionsElement.jsx'
+import EditorApartats from './EditorApartats.jsx'
 
 // Ficha de un banco con todas sus preguntas (también las inactivas, en gris):
 // buscar, añadir, editar, activar/desactivar y borrar (con confirmación).
@@ -64,6 +65,8 @@ export default function FitxaBanc({ onCanvi }) {
   const activas = banco.preguntas.filter((p) => p.activo).length
   const ambOpcions = banco.formato === 'opcio_multiple'
   const columnas = ambOpcions ? 6 : 5
+  const nomApartat = new Map(banco.apartats.map((a) => [a.num, a.nom]))
+  const apartatsUsats = [...new Set(banco.preguntas.map((p) => p.tema).filter(Boolean))]
   const filtro = normalizarTexto(cerca)
   const visibles = filtro
     ? banco.preguntas.filter((p) =>
@@ -187,6 +190,15 @@ export default function FitxaBanc({ onCanvi }) {
         </dd>
       </dl>
 
+      {(ambOpcions || banco.apartats.length > 0) && (
+        <EditorApartats
+          key={banco.id}
+          banco={banco}
+          usats={apartatsUsats}
+          onDesat={(apartats) => setEstado((e) => ({ ...e, banco: { ...e.banco, apartats } }))}
+        />
+      )}
+
       <div className="barra-banc">
         <input
           type="search"
@@ -263,7 +275,7 @@ export default function FitxaBanc({ onCanvi }) {
                 <tr key={p.id} className={p.activo ? '' : 'es-inactiu'}>
                   <td>{p.orden}</td>
                   <td>
-                    {p.tema && <span className="etiqueta-tema">{T.temaN(p.tema)}</span>} {p.enunciado}
+                    {p.tema && <span className="etiqueta-tema">{T.temaN(p.tema, nomApartat.get(p.tema))}</span>} {p.enunciado}
                   </td>
                   <td>{p.respuesta}</td>
                   {ambOpcions && <td>{(p.opciones ?? []).join(' · ')}</td>}

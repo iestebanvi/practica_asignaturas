@@ -7,7 +7,7 @@
 // Recibe la forma que produce exportarContenido() (backend/datos/contenido.json):
 //   cursos: [{ id, ..., asignaturas: [{ id, ..., modos: [{ id, ..., banco }] }] }]
 //     (el "id" es el slug; "banco" es el slug del banco del modo, o null)
-//   bancos: [{ slug, nombre, formato, preguntas: [{ orden, enunciado, respuesta,
+//   bancos: [{ slug, nombre, formato, apartats?, preguntas: [{ orden, enunciado, respuesta,
 //             opciones?, alternativas?, tema?, activo? }] }]
 // El orden de los arrays se guarda como "orden".
 export async function sembrar(cliente, { cursos, bancos }) {
@@ -16,9 +16,9 @@ export async function sembrar(cliente, { cursos, bancos }) {
 
   for (const banco of bancos) {
     const { rows } = await cliente.query(
-      `INSERT INTO bancos (slug, nombre, formato) VALUES ($1, $2, $3)
+      `INSERT INTO bancos (slug, nombre, formato, apartats) VALUES ($1, $2, $3, $4)
        ON CONFLICT (slug) DO NOTHING RETURNING id`,
-      [banco.slug, banco.nombre, banco.formato],
+      [banco.slug, banco.nombre, banco.formato, JSON.stringify(banco.apartats ?? [])],
     )
     if (rows.length) resumen.bancos++
     const { rows: [{ id: bancoId }] } = await cliente.query('SELECT id FROM bancos WHERE slug = $1', [banco.slug])
