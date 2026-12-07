@@ -1,6 +1,6 @@
 # Plan: Reptes 6è · "Expedient 1492" (Colom i el descobriment d'Amèrica)
 
-> **Estado: vigente** · 2026-12-07. R1–R5 hechas (en local, con tests); falta R6: migrar la BD, desplegar y cargar el contenido (§8).
+> **Estado: vigente** · 2026-12-07. R1–R6 hechas y desplegadas (2026-12-07). Queda la revisión de las preguntas por el usuario (§8).
 > Temario transcrito: `docs/reptes/temari-expedient-1492.md`.
 
 ## 1. Objetivo
@@ -123,5 +123,5 @@ Hoy un nivel solo cambia los **tipos de ejercicio y la dificultad** (`operacione
 ### Pendiente
 - Revisión de las 105 preguntas por el usuario.
 - En el móvil, con puntos repartidos por todo el mundo, los números del mapa quedan pequeños (el mapa se acerca a la zona de la pregunta cuando puede).
-- **Despliegue (R6)**, en este orden porque dev y prod comparten la BD: `make migrate` (columnas nuevas, compatibles con el código desplegado) → push a `main` → `make seed` (crea la asignatura, el modo y el banco; no toca lo existente) → `make test-e2e-prod`.
+- **Despliegue (R6), hecho el 2026-12-07** (migración 008, commit 6a745f0, seed: 1 asignatura, 1 modo, 1 banco, 105 preguntas; `make test-e2e-prod` en verde), en este orden porque dev y prod comparten la BD: `make migrate` (columnas nuevas, compatibles con el código desplegado) → push a `main` → `make seed` (crea la asignatura, el modo y el banco; no toca lo existente) → `make test-e2e-prod`.
 
