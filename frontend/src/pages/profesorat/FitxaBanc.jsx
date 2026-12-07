@@ -279,7 +279,17 @@ export default function FitxaBanc({ onCanvi }) {
                   </td>
                   <td>{p.respuesta}</td>
                   {ambOpcions && <td>{(p.opciones ?? []).join(' · ')}</td>}
-                  <td>{p.activo ? T.activa : <span className="etiqueta-inactiu">{T.inactiva}</span>}</td>
+                  <td>
+                    {p.activo ? (
+                      T.activa
+                    ) : p.esborrany ? (
+                      <span className="etiqueta-inactiu etiqueta-esborrany" title={T.esborranyTitol}>
+                        {T.esborrany}
+                      </span>
+                    ) : (
+                      <span className="etiqueta-inactiu">{T.inactiva}</span>
+                    )}
+                  </td>
                   <td className="accions-fila">
                     {confirmant === p.id ? (
                       <>
@@ -297,7 +307,7 @@ export default function FitxaBanc({ onCanvi }) {
                           {T.edita}
                         </button>
                         <button className="boto-petit boto-secundari" onClick={() => alternarActiva(p)}>
-                          {p.activo ? T.desactivar : T.activar}
+                          {p.activo ? T.desactivar : p.esborrany ? T.publica : T.activar}
                         </button>
                         <button className="boto-petit boto-perill" onClick={() => setConfirmant(p.id)}>
                           {T.esborra}

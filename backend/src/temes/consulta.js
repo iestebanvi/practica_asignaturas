@@ -65,7 +65,7 @@ export async function llistarTemes(abast, { cursId, assignaturaId } = {}) {
 }
 
 // Fila del modo con su curso y asignatura; NoTrobat si no se ve.
-async function modoVisible(abast, temaId) {
+export async function modoVisible(abast, temaId) {
   const { rows } = await pool.query(
     `SELECT m.*, m.id::int AS id, m.banco_id::int AS banco_id,
             a.id::int AS asig_id, a.nombre AS asig_nom, a.slug AS asig_slug,
@@ -107,7 +107,8 @@ export async function veureTema(abast, temaId) {
     const [{ rows: bancs }, { rows: perApartat }, { rows: altres }] = await Promise.all([
       pool.query('SELECT id::int, slug, nombre, formato, apartats FROM bancos WHERE id = $1', [m.banco_id]),
       pool.query(
-        `SELECT tema, count(*)::int AS preguntes, (count(*) FILTER (WHERE activo))::int AS actives
+        `SELECT tema, count(*)::int AS preguntes, (count(*) FILTER (WHERE activo))::int AS actives,
+                (count(*) FILTER (WHERE esborrany))::int AS esborranys
            FROM preguntas WHERE banco_id = $1 GROUP BY tema ORDER BY tema NULLS LAST`,
         [m.banco_id],
       ),
@@ -127,6 +128,7 @@ export async function veureTema(abast, temaId) {
       format: b.formato,
       preguntes: perApartat.reduce((s, r) => s + r.preguntes, 0),
       actives: perApartat.reduce((s, r) => s + r.actives, 0),
+      esborranys: perApartat.reduce((s, r) => s + r.esborranys, 0),
       apartats: [
         // Los que tienen nombre (aunque no tengan preguntas) y los que tienen preguntas.
         ...new Set([...b.apartats.map((ap) => ap.num), ...perApartat.map((r) => r.tema)]),
@@ -134,7 +136,13 @@ export async function veureTema(abast, temaId) {
         .sort((x, y) => (x ?? 1e9) - (y ?? 1e9))
         .map((num) => {
           const r = perApartat.find((p) => p.tema === num)
-          return { num, nom: num === null ? '(sense apartat)' : noms.get(num) ?? null, preguntes: r?.preguntes ?? 0, actives: r?.actives ?? 0 }
+          return {
+            num,
+            nom: num === null ? '(sense apartat)' : noms.get(num) ?? null,
+            preguntes: r?.preguntes ?? 0,
+            actives: r?.actives ?? 0,
+            esborranys: r?.esborranys ?? 0,
+          }
         }),
       altresTemes: altres,
     }
@@ -147,15 +155,16 @@ export async function llistarPreguntes(abast, { temaId, apartat, text, estat = '
   const m = await modoVisible(abast, temaId)
   if (!m.banco_id) return { total: 0, preguntes: [], avís: 'Aquest tema no fa servir banc: les preguntes es generen soles.' }
   const limite = Math.min(Math.max(Number(limit) || 50, 1), MAX_PREGUNTES)
-  const params = [m.banco_id, apartat ?? null, text ? `%${text}%` : null, estat === 'totes' ? null : estat === 'actives']
+  // estat: totes | actives | inactives (también los borradores) | esborranys
+  const params = [m.banco_id, apartat ?? null, text ? `%${text}%` : null, estat === 'totes' ? null : estat]
   const filtro = `banco_id = $1 AND ($2::int IS NULL OR tema = $2)
       AND ($3::text IS NULL OR enunciado ILIKE $3 OR respuesta ILIKE $3 OR opciones::text ILIKE $3)
-      AND ($4::boolean IS NULL OR activo = $4)`
+      AND ($4::text IS NULL OR ($4 = 'actives' AND activo) OR ($4 = 'inactives' AND NOT activo) OR ($4 = 'esborranys' AND esborrany))`
   const [{ rows: total }, { rows }] = await Promise.all([
     pool.query(`SELECT count(*)::int AS n FROM preguntas WHERE ${filtro}`, params),
     pool.query(
       `SELECT id::int, orden AS ordre, enunciado AS enunciat, respuesta AS resposta, opciones AS opcions,
-              alternativas AS alternatives, tema AS apartat, activo AS activa
+              alternativas AS alternatives, tema AS apartat, activo AS activa, esborrany
          FROM preguntas WHERE ${filtro} ORDER BY orden, id LIMIT $5 OFFSET $6`,
       [...params, limite, Math.max(Number(offset) || 0, 0)],
     ),

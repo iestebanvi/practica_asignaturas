@@ -29,12 +29,16 @@ export async function exportarContenido(cliente) {
             COALESCE((
               SELECT json_agg(json_build_object(
                        'orden', p.orden, 'enunciado', p.enunciado, 'respuesta', p.respuesta,
-                       'opciones', p.opciones, 'alternativas', p.alternativas, 'tema', p.tema, 'activo', p.activo
+                       'opciones', p.opciones, 'alternativas', p.alternativas, 'tema', p.tema, 'activo', p.activo,
+                       'esborrany', p.esborrany
                      ) ORDER BY p.orden, p.id)
                 FROM preguntas p WHERE p.banco_id = b.id
             ), '[]'::json) AS preguntas
        FROM bancos b ORDER BY b.slug`,
   )
+
+  // "esborrany" solo aparece en las preguntas que lo son (casi ninguna).
+  for (const b of bancos) for (const p of b.preguntas) if (!p.esborrany) delete p.esborrany
 
   return { cursos, bancos }
 }

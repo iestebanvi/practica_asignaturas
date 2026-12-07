@@ -2,7 +2,7 @@ import { pool } from './cliente.js'
 import { validarPregunta } from '../validacion/preguntas.js'
 import { registrarCanvi } from './canvis.js'
 
-const COLUMNAS = 'id::int, orden, enunciado, respuesta, opciones, alternativas, tema, activo'
+const COLUMNAS = 'id::int, orden, enunciado, respuesta, opciones, alternativas, tema, activo, esborrany'
 const COLUMNAS_CANVI = `${COLUMNAS}, banco_id::int AS "bancoId"`
 
 async function formatoDeBanco(bancoId) {
@@ -44,7 +44,9 @@ export async function actualizarPregunta(id, cambios, { autor } = {}) {
   if (errores) return { errores }
   const { rows: abans } = await pool.query(`SELECT ${COLUMNAS_CANVI} FROM preguntas WHERE id = $1`, [id])
   const { rows } = await pool.query(
-    `UPDATE preguntas SET enunciado = $2, respuesta = $3, opciones = $4, activo = $5, tema = $6, actualizado_en = now()
+    // Activar un borrador lo publica.
+    `UPDATE preguntas SET enunciado = $2, respuesta = $3, opciones = $4, activo = $5, tema = $6,
+            esborrany = esborrany AND NOT $5, actualizado_en = now()
       WHERE id = $1 RETURNING ${COLUMNAS}`,
     [id, valores.enunciado, valores.respuesta, valores.opciones && JSON.stringify(valores.opciones), valores.activo, valores.tema ?? null],
   )
@@ -59,4 +61,65 @@ export async function borrarPregunta(id, { autor } = {}) {
   const { bancoId, ...abans } = rows[0]
   await registrarCanvi({ autor, entitat: 'pregunta', entitatId: id, bancoId, accio: 'borra', abans })
   return true
+}
+
+// Varias preguntas de golpe (agentes): se validan todas y se guardan todas o
+// ninguna. Con "esborrany", inactivas hasta que se publiquen. Devuelve
+// { preguntes } | { errores: [{ index, errores }] } | null (sin banco).
+export async function crearPreguntes(bancoId, llista, { autor, esborrany = false } = {}) {
+  const formato = await formatoDeBanco(bancoId)
+  if (!formato) return null
+  const validades = llista.map((datos) => validarPregunta(formato, { ...datos, activo: !esborrany }))
+  const errores = validades.flatMap((v, index) => (v.errores ? [{ index, errores: v.errores }] : []))
+  if (errores.length) return { errores }
+  const cliente = await pool.connect()
+  try {
+    await cliente.query('BEGIN')
+    const { rows: max } = await cliente.query('SELECT COALESCE(max(orden), 0)::int AS n FROM preguntas WHERE banco_id = $1', [bancoId])
+    const preguntes = []
+    for (const [i, { valores }] of validades.entries()) {
+      const { rows } = await cliente.query(
+        `INSERT INTO preguntas (banco_id, enunciado, respuesta, opciones, activo, tema, orden, esborrany)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING ${COLUMNAS}`,
+        [bancoId, valores.enunciado, valores.respuesta, valores.opciones && JSON.stringify(valores.opciones), valores.activo, valores.tema ?? null, max[0].n + i + 1, esborrany],
+      )
+      await registrarCanvi({ autor, entitat: 'pregunta', entitatId: rows[0].id, bancoId, accio: 'crea', despres: rows[0] }, cliente)
+      preguntes.push(rows[0])
+    }
+    await cliente.query('COMMIT')
+    return { preguntes }
+  } catch (err) {
+    await cliente.query('ROLLBACK').catch(() => {})
+    throw err
+  } finally {
+    cliente.release()
+  }
+}
+
+// Publica (activa) borradores de un banco: los indicados o, sin ids, todos.
+// Solo toca los que son borrador. Devuelve las preguntas publicadas.
+export async function publicarPreguntes(bancoId, ids = null, { autor } = {}) {
+  const cliente = await pool.connect()
+  try {
+    await cliente.query('BEGIN')
+    const { rows } = await cliente.query(
+      `UPDATE preguntas SET activo = true, esborrany = false, actualizado_en = now()
+        WHERE banco_id = $1 AND esborrany AND ($2::bigint[] IS NULL OR id = ANY($2))
+        RETURNING ${COLUMNAS}`,
+      [bancoId, ids],
+    )
+    for (const p of rows) {
+      await registrarCanvi(
+        { autor, entitat: 'pregunta', entitatId: p.id, bancoId, accio: 'edita', abans: { ...p, activo: false, esborrany: true }, despres: p },
+        cliente,
+      )
+    }
+    await cliente.query('COMMIT')
+    return rows
+  } catch (err) {
+    await cliente.query('ROLLBACK').catch(() => {})
+    throw err
+  } finally {
+    cliente.release()
+  }
 }

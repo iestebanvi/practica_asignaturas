@@ -46,7 +46,7 @@ export async function obtenerBancoAdmin(id) {
 
   const [{ rows: preguntas }, { rows: modos }] = await Promise.all([
     pool.query(
-      `SELECT id::int, orden, enunciado, respuesta, opciones, alternativas, tema, activo
+      `SELECT id::int, orden, enunciado, respuesta, opciones, alternativas, tema, activo, esborrany
          FROM preguntas WHERE banco_id = $1 ORDER BY orden, id`,
       [id],
     ),

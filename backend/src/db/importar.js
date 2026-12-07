@@ -18,7 +18,8 @@ async function bancoConEnunciados(cliente, bancoId) {
 // Sin "importar": solo devuelve la vista previa. Con "importar": guarda las
 // líneas correctas (todas o ninguna, en una transacción), al final del banco.
 // Devuelve null si el banco no existe, o { error: 'massa_linies' }.
-export async function importarPreguntas(bancoId, texto, { importar = false, inactivas = false, autor } = {}) {
+// Con "esborrany" (agentes), entran inactivas y como borrador (ver migración 010).
+export async function importarPreguntas(bancoId, texto, { importar = false, inactivas = false, esborrany = false, autor } = {}) {
   const cliente = await pool.connect()
   try {
     await cliente.query('BEGIN')
@@ -43,16 +44,16 @@ export async function importarPreguntas(bancoId, texto, { importar = false, inac
       let orden = rows[0].max
       for (const { datos } of lineas.filter((l) => l.estado === 'ok')) {
         const { rows: nova } = await cliente.query(
-          `INSERT INTO preguntas (banco_id, enunciado, respuesta, opciones, activo, orden, tema)
-           VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id::int`,
-          [bancoId, datos.enunciado, datos.respuesta, datos.opciones && JSON.stringify(datos.opciones), !inactivas, ++orden, datos.tema ?? null],
+          `INSERT INTO preguntas (banco_id, enunciado, respuesta, opciones, activo, orden, tema, esborrany)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id::int`,
+          [bancoId, datos.enunciado, datos.respuesta, datos.opciones && JSON.stringify(datos.opciones), !inactivas && !esborrany, ++orden, datos.tema ?? null, esborrany],
         )
         ids.push(nova[0].id)
         importadas++
       }
       if (importadas) {
         await registrarCanvi(
-          { autor, entitat: 'banco', entitatId: bancoId, bancoId, accio: 'importa', despres: { importadas, inactivas, preguntes: ids } },
+          { autor, entitat: 'banco', entitatId: bancoId, bancoId, accio: 'importa', despres: { importadas, inactivas: inactivas || esborrany, esborrany, preguntes: ids } },
           cliente,
         )
       }

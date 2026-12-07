@@ -178,7 +178,7 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 | **C5** | Retirar la consola antigua; Alumnes en sección propia | C4 |
 | **M3** | (Opcional) recursos y prompts del MCP; OAuth para claude.ai | M2 |
 
-**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → ~~M1~~ → **M2** → (C1b cuando se quiera) → P → C2 → C3 → C4 → C5.
+**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → ~~M1~~ → ~~M2~~ → **C1b** (cuando se quiera) → (C1b cuando se quiera) → P → C2 → C3 → C4 → C5.
 
 ## 6. Decisiones
 ### Confirmadas (2026-12-07)
@@ -194,6 +194,7 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 9. **Todos los tokens pueden publicar, pero solo cuando el profesor lo pide explícitamente**: lo que crea un agente nace en borrador y solo pasa a los alumnos con `publica` (§7.4). Desaparecen "pot publicar", "pendent de revisar" y la lista "Pendents d'aprovar".
 
 10. **Redistribución de la consola (§3.1) aceptada** con las propuestas: selector de curso arriba; cada profesor gestiona los àlies de los cursos donde tiene alguna asignatura; "Opcions avançades" de los niveles plegadas para todos; la dificultad del curso pasa a Administració › Cursos; basta con el esquema, sin boceto clicable.
+11. **Corregir lo ya publicado se aplica al momento** (confirmado 2026-12-07): una errata en una pregunta o un cambio de nivel en un tema publicado no pasa por borrador; queda en el historial y se puede deshacer (§7.4).
 
 ### Pendientes ❓
 1. ❓ (fase P) **Cómo entra cada profesor** (correo + contraseña creada por el administrador, propuesta).
@@ -236,7 +237,8 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 - El historial (`canvis`) guarda el nombre del token: se sabe qué persona hizo cada cambio.
 - Con las cuentas de profesor (fase P), cada profesor gestionará sus propios tokens.
 
-### 7.4 M2: escritura
+### 7.4 M2: escritura (hecha, 2026-12-07)
+Diseño (lo acordado):
 - Herramientas: `crea_assignatura` (solo administrador), `crea_tema`, `edita_tema` (nombre, descripción, apartados), `configura_nivells`, `crea_preguntes`, `edita_pregunta`, `desactiva_pregunta`, `importa_csv`, `publica`.
 - **Publicar solo cuando el profesor lo pide** (decisión 9):
   - Lo que crea un agente nace **en borrador** (desactivado): un tema nuevo, una asignatura nueva y las preguntas nuevas, también las que se añaden a un tema ya publicado.
@@ -245,3 +247,14 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 - Sin borrar (solo desactivar) y sin acceso a alumnos. Máximo 200 preguntas por llamada.
 - Consola actual: en la ficha del banco, las preguntas desactivadas se distinguen (ya pasa hoy) y se pueden activar.
 - Fuera del MCP: tipos de ejercicio nuevos (§4.4).
+
+Cómo quedó:
+- **Migración 010**: `preguntas.esborrany` (borrador de un agente, inactiva). `publica` activa solo los borradores, así no reactiva lo que alguien desactivó a propósito. Activar un borrador desde la consola también lo publica (`actualizarPregunta`). En la consola sale la etiqueta «esborrany» y el botón «Publica». En la copia del contenido, `esborrany` solo aparece si es `true`.
+- **Capa de escritura** `backend/src/temes/escriptura.js`, sobre las funciones de `db/` (mismas validaciones que la consola; autor `token:<nom>` en el historial):
+  - `crea_assignatura` (solo administrador; inactiva).
+  - `crea_tema`: inactivo, con el color de la asignatura. Si sus tipos usan banco: uno nuevo (`<asignatura>-<tema>-<curso>`, con apartados opcionales) o uno existente (`banc_id`, del mismo formato). Primero se valida el tema; si falla al guardarlo, el banco nuevo se borra.
+  - `edita_tema` (nombre, descripción del nivel 1, preguntas por bloque, apartados) y `configura_nivells` (nivel 1 y lista entera de los niveles 2 y 3): al momento.
+  - `crea_preguntes` (hasta 200, todas o ninguna, en borrador; avisa de apartados sin nombre), `edita_pregunta` (al momento), `desactiva_preguntes`, `importa_csv` (vista previa o importación en borrador; hasta 200 líneas).
+  - `publica`: un tema (el tema y sus borradores), unas preguntas, o una asignatura. Avisa si algo más impide que los alumnos lo vean (asignatura sin publicar, curso inactivo). Su descripción y las instrucciones del servidor dicen al agente que solo la use si el profesor lo pide.
+- **Permisos**: un profesor solo cambia un banco si todos los temas que lo usan son de sus asignaturas; el nombre y los niveles de su tema sí los cambia aunque el banco sea compartido.
+- Tests: `backend/test/mcp-escriptura.test.js` (borrador → publica, no reactiva lo desactivado, correcciones al momento con historial, CSV, banco compartido, asignaturas).

@@ -146,6 +146,9 @@ export const T = {
   bancs: 'Bancs de preguntes',
   inactiu: 'inactiu',
   inactiva: 'inactiva',
+  esborrany: 'esborrany',
+  esborranyTitol: "La va crear un agent i encara no s'ha publicat: els alumnes no la veuen.",
+  publica: 'Publica',
   activa: 'activa',
   resumConsola: (cursos, modes, bancs, preguntes) =>
     `${cursos} cursos · ${modes} modes · ${bancs} bancs · ${preguntes} preguntes`,

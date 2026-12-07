@@ -1016,6 +1016,11 @@ button:active,
   text-transform: uppercase;
 }
 
+.etiqueta-esborrany {
+  background: #fff3cd;
+  color: #8a6d00;
+}
+
 .mostra-color {
   display: inline-block;
   flex: none;

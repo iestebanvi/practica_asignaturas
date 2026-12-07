@@ -8,7 +8,7 @@
 //   cursos: [{ id, ..., asignaturas: [{ id, ..., modos: [{ id, ..., banco }] }] }]
 //     (el "id" es el slug; "banco" es el slug del banco del modo, o null)
 //   bancos: [{ slug, nombre, formato, apartats?, preguntas: [{ orden, enunciado, respuesta,
-//             opciones?, alternativas?, tema?, activo? }] }]
+//             opciones?, alternativas?, tema?, activo?, esborrany? }] }]
 // El orden de los arrays se guarda como "orden".
 export async function sembrar(cliente, { cursos, bancos }) {
   const resumen = { cursos: 0, asignaturas: 0, modos: 0, bancos: 0, preguntas: 0 }
@@ -28,8 +28,8 @@ export async function sembrar(cliente, { cursos, bancos }) {
     if (n > 0) continue
     for (const p of banco.preguntas) {
       await cliente.query(
-        `INSERT INTO preguntas (banco_id, enunciado, respuesta, opciones, alternativas, orden, activo, tema)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+        `INSERT INTO preguntas (banco_id, enunciado, respuesta, opciones, alternativas, orden, activo, tema, esborrany)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
         [
           bancoId,
           p.enunciado,
@@ -39,6 +39,7 @@ export async function sembrar(cliente, { cursos, bancos }) {
           p.orden,
           p.activo ?? true,
           p.tema ?? null,
+          p.esborrany ?? false,
         ],
       )
       resumen.preguntas++

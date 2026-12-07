@@ -5,7 +5,7 @@ import { prepararEntorno } from './preparar.js'
 
 // Servidor MCP (/mcp) con el cliente oficial del SDK, como lo usaría Claude
 // Code: token de administrador (todo) y de profesor (solo Medi de 6è).
-describe.skipIf(!process.env.DATABASE_URL)('servidor MCP (solo lectura)', () => {
+describe.skipIf(!process.env.DATABASE_URL)('servidor MCP: lectura', () => {
   let pool, servidor, base, admin, profe, ids
 
   beforeAll(async () => {
@@ -54,13 +54,15 @@ describe.skipIf(!process.env.DATABASE_URL)('servidor MCP (solo lectura)', () => 
     await expect(connectar(token)).rejects.toThrow()
   })
 
-  it('ofrece las seis herramientas de lectura, todas marcadas como de solo lectura', async () => {
+  it('ofrece seis herramientas de lectura (marcadas como tales) y nueve de escritura', async () => {
     const client = await connectar(admin)
     const { tools } = await client.listTools()
-    expect(tools.map((t) => t.name).sort()).toEqual(
+    const lectura = tools.filter((t) => t.annotations?.readOnlyHint).map((t) => t.name)
+    expect(lectura.sort()).toEqual(
       ['cataleg_tipus', 'historial', 'llista_cursos', 'llista_preguntes', 'llista_temes', 'veure_tema'].sort(),
     )
-    expect(tools.every((t) => t.annotations?.readOnlyHint)).toBe(true)
+    expect(tools).toHaveLength(15)
+    expect(tools.find((t) => t.name === 'publica').description).toMatch(/NOMÉS SI EL PROFESSOR HO HA DEMANAT/)
     expect(client.getInstructions()).toMatch(/curs .*assignatura .*tema/)
     await client.close()
   })
