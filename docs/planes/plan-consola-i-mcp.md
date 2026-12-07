@@ -200,7 +200,7 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 1. ❓ (fase P) **Cómo entra cada profesor** (correo + contraseña creada por el administrador, propuesta).
 2. ❓ (C2–C4) "Receptes" (§3.2).
 
-## 7. Detalle de C1, M1 y M2 (lo primero que se hace)
+## 7. Detalle de C1, M1, M2 y C1b (lo primero que se hace)
 
 ### 7.1 C1: base común (hecha, 2026-12-07)
 - **Migración 009** (`backend/src/db/migraciones/009_canvis_tokens_apartats.sql`):
@@ -265,3 +265,4 @@ Cómo quedó:
 - Lo que se está viendo (un modo, una asignatura, un curso) se despliega solo, también al entrar por un enlace. Lo que el profesor abre o cierra se recuerda en el navegador (`localStorage`, clave `consola-arbre`). Arriba, "Desplega-ho tot" / "Plega-ho tot".
 - Código: `frontend/src/pages/profesorat/ArbreConsola.jsx` y la lógica en `frontend/src/logic/arbreConsola.js` (con test). Los bancos siguen abajo, sin plegar (desaparecen como sección en C2).
 - Tests: `arbreConsola.test.js` y un e2e nuevo en `e2e/profesorat.spec.js` ("árbol plegable"); los e2e que entraban en un modo desde el árbol ahora despliegan antes su asignatura.
+- **Desplegada el 2026-12-07** (commit a837581; solo frontend): `make test-e2e-prod` en verde.
