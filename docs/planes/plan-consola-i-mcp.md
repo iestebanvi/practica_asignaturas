@@ -178,7 +178,7 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 | **C5** | Retirar la consola antigua; Alumnes en sección propia | C4 |
 | **M3** | (Opcional) recursos y prompts del MCP; OAuth para claude.ai | M2 |
 
-**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → ~~M1~~ → ~~M2~~ → **C1b** (cuando se quiera) → (C1b cuando se quiera) → P → C2 → C3 → C4 → C5.
+**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → ~~M1~~ → ~~M2~~ → ~~C1b~~ → **P** → C2 → C3 → C4 → C5.
 
 ## 6. Decisiones
 ### Confirmadas (2026-12-07)
@@ -259,3 +259,9 @@ Cómo quedó:
 - **Permisos**: un profesor solo cambia un banco si todos los temas que lo usan son de sus asignaturas; el nombre y los niveles de su tema sí los cambia aunque el banco sea compartido.
 - Tests: `backend/test/mcp-escriptura.test.js` (borrador → publica, no reactiva lo desactivado, correcciones al momento con historial, CSV, banco compartido, asignaturas).
 - **Desplegada el 2026-12-07** (commit 4d527eb): `make migrate` (010) → push → comprobado en producción con un token temporal (15 herramientas; revocado después; sin escribir contenido) → `make test-e2e-prod` en verde (35) → la copia del contenido no cambia.
+
+### 7.5 C1b: árbol de la consola plegable (hecha, 2026-12-07)
+- Arreglo rápido en la consola actual (la redistribución completa sigue en C2). En el árbol de la izquierda, cada curso y cada asignatura llevan un botón ▸/▾. Por defecto: cursos activos abiertos, inactivos plegados, y **todas las asignaturas plegadas**, con el número de modos al lado.
+- Lo que se está viendo (un modo, una asignatura, un curso) se despliega solo, también al entrar por un enlace. Lo que el profesor abre o cierra se recuerda en el navegador (`localStorage`, clave `consola-arbre`). Arriba, "Desplega-ho tot" / "Plega-ho tot".
+- Código: `frontend/src/pages/profesorat/ArbreConsola.jsx` y la lógica en `frontend/src/logic/arbreConsola.js` (con test). Los bancos siguen abajo, sin plegar (desaparecen como sección en C2).
+- Tests: `arbreConsola.test.js` y un e2e nuevo en `e2e/profesorat.spec.js` ("árbol plegable"); los e2e que entraban en un modo desde el árbol ahora despliegan antes su asignatura.

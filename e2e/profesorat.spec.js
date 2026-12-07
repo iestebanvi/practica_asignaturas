@@ -75,9 +75,37 @@ test.describe('Consola del professorat', () => {
       await expect(arbre.getByRole('link', { name: /Vocabulari anglès \(6è\)/ })).toContainText('157/157')
     })
 
+    test('árbol plegable: asignaturas cerradas, se abren y se recuerda; lo que se ve se abre solo', async ({ page }) => {
+      await entrar(page)
+      const arbre = page.getByRole('navigation', { name: 'Contingut' })
+      const angles = arbre.getByRole('button', { name: 'Desplega Anglès' })
+      await expect(angles).toHaveAttribute('aria-expanded', 'false')
+      await expect(arbre.getByRole('link', { name: 'Vocabulari escrit' })).toHaveCount(0)
+
+      await angles.click()
+      await expect(arbre.getByRole('button', { name: 'Plega Anglès' })).toHaveAttribute('aria-expanded', 'true')
+      await expect(arbre.getByRole('link', { name: 'Vocabulari escrit' })).toBeVisible()
+      await page.reload()
+      await expect(arbre.getByRole('link', { name: 'Vocabulari escrit' })).toBeVisible()
+
+      await arbre.getByRole('button', { name: 'Plega-ho tot', exact: true }).click()
+      await expect(arbre.getByRole('link', { name: 'Vocabulari escrit' })).toHaveCount(0)
+      await expect(arbre.getByRole('link', { name: /Anglès/ })).toHaveCount(0)
+
+      // Al abrir un modo por su dirección, se despliegan su curso y su asignatura
+      const contingut = await (await page.request.get('/api/admin/contingut')).json()
+      const modo = contingut.cursos.flatMap((c) => c.asignaturas).flatMap((a) => a.modos).find((m) => m.slug === 'vocabulari-escrit')
+      await page.goto(`/profesorat/consola/mode/${modo.id}`)
+      await expect(arbre.getByRole('link', { name: 'Vocabulari escrit' })).toHaveClass(/active/)
+
+      await arbre.getByRole('button', { name: 'Desplega-ho tot' }).click()
+      await expect(arbre.getByRole('link', { name: /Potències/ })).toBeVisible()
+    })
+
     test('ficha de modo → su banco → tabla con todas las preguntas', async ({ page }) => {
       await entrar(page)
       const arbre = page.getByRole('navigation', { name: 'Contingut' })
+      await arbre.getByRole('button', { name: 'Desplega Anglès' }).first().click()
       await arbre.getByRole('link', { name: 'Vocabulari escrit' }).click()
 
       const fitxa = page.locator('.consola-fitxa')
@@ -105,6 +133,7 @@ test.describe('Consola del professorat', () => {
         await route.fulfill({ json: contenido })
       })
       await entrar(page)
+      await page.getByRole('navigation', { name: 'Contingut' }).getByRole('button', { name: 'Desplega Matemàtiques' }).last().click()
       const potencies = page.getByRole('navigation', { name: 'Contingut' }).getByRole('link', { name: /Potències/ })
       await expect(potencies).toContainText('inactiu')
       await potencies.click()
@@ -478,6 +507,8 @@ test.describe('Consola del professorat', () => {
 
     test('mezclar tipos de bancos de formatos distintos avisa, y el servidor lo rechaza', async ({ page }) => {
       const fitxa = await entrar(page)
+      // Las asignaturas del árbol empiezan plegadas
+      await menu(page).getByRole('button', { name: 'Desplega Repàs' }).click()
       await menu(page).getByRole('link', { name: 'Només sumes' }).click()
       await fitxa.getByRole('checkbox', { name: 'Problemes (del banc)' }).check()
       await fitxa.getByRole('checkbox', { name: 'Gramàtica (del banc)' }).check()
@@ -526,6 +557,7 @@ test.describe('Consola del professorat', () => {
       await menu(page).getByRole('link', { name: /Colors E2E/ }).click()
       await expect(fitxa.getByRole('button', { name: 'Esborra el banc' })).toBeDisabled()
 
+      await menu(page).getByRole('button', { name: 'Desplega Repàs' }).click()
       await menu(page).getByRole('link', { name: 'Colors', exact: true }).click()
       await fitxa.getByRole('button', { name: '↑ Puja' }).click()
       await expect(fitxa.getByRole('button', { name: '↑ Puja' })).toBeDisabled()

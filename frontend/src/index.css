@@ -1383,8 +1383,52 @@ button:active,
   color: inherit;
 }
 
-.arbre-consola > .boto-enllac {
+/* Árbol plegable: acciones de arriba y botón ▸/▾ delante de cursos y asignaturas */
+.arbre-accions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
   margin-bottom: 0.5rem;
+}
+
+.arbre-fila {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.arbre-fila > a {
+  flex: 1;
+  min-width: 0;
+}
+
+.plegador {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #757575;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.plegador:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.plegador:hover {
+  background: #f5f5f5;
+}
+
+.plegador:focus-visible {
+  outline: 2px solid #0288d1;
+  outline-offset: 1px;
 }
 
 /* Formulario de modo y nombre de banco (consola) */
