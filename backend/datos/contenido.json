@@ -206,6 +206,7 @@
                       "xifresB": 2
                     }
                   },
+                  "descripcio": "Nombres més grans: sumes i restes fins a 99.999, multiplicacions per 2 xifres i divisions entre 2 xifres.",
                   "operaciones": [
                     "suma",
                     "resta",
@@ -231,6 +232,7 @@
                       "xifresB": 3
                     }
                   },
+                  "descripcio": "Sumes i restes fins a 999.999, multiplicacions de 3 per 3 xifres i divisions amb quocient de 3 xifres.",
                   "operaciones": [
                     "suma",
                     "resta",
@@ -239,7 +241,7 @@
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Sumes i restes fins a 9.999, multiplicacions per 1 xifra i divisions entre 1 xifra.",
               "activo": true
             },
             {
@@ -272,6 +274,7 @@
                       "max": 99999
                     }
                   },
+                  "descripcio": "Nombres fins a 99.999.",
                   "operaciones": [
                     "suma",
                     "resta"
@@ -287,13 +290,14 @@
                       "max": 999999
                     }
                   },
+                  "descripcio": "Nombres fins a 999.999.",
                   "operaciones": [
                     "suma",
                     "resta"
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Nombres fins a 9.999.",
               "activo": true
             },
             {
@@ -330,6 +334,7 @@
                       "xifresB": 2
                     }
                   },
+                  "descripcio": "Multiplicacions de 3 xifres per 2 i divisions entre 2 xifres.",
                   "operaciones": [
                     "multiplicacion",
                     "division"
@@ -347,13 +352,14 @@
                       "xifresB": 3
                     }
                   },
+                  "descripcio": "Multiplicacions de 3 xifres per 3 i divisions entre 2 xifres amb quocient de 3 xifres.",
                   "operaciones": [
                     "multiplicacion",
                     "division"
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Multiplicacions de 2 xifres per 1 i divisions entre 1 xifra.",
               "activo": true
             },
             {
@@ -413,6 +419,7 @@
                       "inicialMax": 200
                     }
                   },
+                  "descripcio": "Salts de 5 a 50, començant fins a 200.",
                   "operaciones": [
                     "sucesion"
                   ]
@@ -426,12 +433,13 @@
                       "inicialMax": 2000
                     }
                   },
+                  "descripcio": "Salts grans (de 25 a 250), començant fins a 2.000.",
                   "operaciones": [
                     "sucesion"
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Salts petits (de 2 a 10), començant per nombres fins a 100.",
               "activo": true
             },
             {
@@ -459,6 +467,7 @@
                       "arrodonir": 100
                     }
                   },
+                  "descripcio": "Nombres de 3 xifres, a les centenes.",
                   "operaciones": [
                     "estimacion"
                   ]
@@ -471,12 +480,13 @@
                       "arrodonir": 1000
                     }
                   },
+                  "descripcio": "Nombres de 4 xifres, als milers.",
                   "operaciones": [
                     "estimacion"
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Arrodonir nombres de 2 xifres a les desenes.",
               "activo": true
             },
             {
@@ -495,6 +505,7 @@
                 {
                   "obert": true,
                   "params": {},
+                  "descripcio": "A més: triar si et demanen perímetre o àrea, i trobar el costat d'un quadrat.",
                   "operaciones": [
                     "perimetre",
                     "area",
@@ -503,7 +514,7 @@
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Calcular el perímetre o l'àrea d'una figura.",
               "activo": true
             },
             {
@@ -524,6 +535,7 @@
                 {
                   "obert": true,
                   "params": {},
+                  "descripcio": "A més: operacions combinades, comparar, sèries, consecutives i descomposició amb potències de 10.",
                   "operaciones": [
                     "potencia-calcul",
                     "potencia-combinada",
@@ -537,7 +549,7 @@
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Calcular potències, escriure-les, potències de 10 i llegir-les en un dibuix.",
               "activo": true
             },
             {
@@ -558,6 +570,7 @@
                 {
                   "obert": true,
                   "params": {},
+                  "descripcio": "A més: entre quins dos nombres està una arrel i el costat d'un quadrat a partir de l'àrea.",
                   "operaciones": [
                     "arrel-exacta",
                     "arrel-quadrat",
@@ -568,7 +581,7 @@
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Arrels exactes, relació amb les potències, quadrats perfectes i el costat d'una quadrícula.",
               "activo": true
             },
             {
@@ -647,6 +660,7 @@
                       "xifresEnteres": 2
                     }
                   },
+                  "descripcio": "Fins a les mil·lèsimes i 2 xifres enteres. A més: × i ÷ per 10, 100, 1.000 i decimal × natural.",
                   "operaciones": [
                     "decimal-posicio",
                     "decimal-comparar",
@@ -693,6 +707,7 @@
                       "xifresEnteres": 3
                     }
                   },
+                  "descripcio": "Com el 2, amb nombres de fins a 3 xifres enteres.",
                   "operaciones": [
                     "decimal-posicio",
                     "decimal-comparar",
@@ -705,7 +720,7 @@
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Fins a les centèsimes amb 1 xifra entera: valor de cada xifra, comparar, ordenar, arrodonir, sumes i restes.",
               "activo": true
             },
             {
@@ -761,6 +776,7 @@
                       "denominadorMax": 12
                     }
                   },
+                  "descripcio": "Denominadors fins a 12. A més: simplificar, sumes, restes i passar a decimal.",
                   "operaciones": [
                     "fraccio-dibuix",
                     "fraccio-equivalent",
@@ -797,6 +813,7 @@
                       "denominadorMax": 20
                     }
                   },
+                  "descripcio": "Com el 2, amb denominadors fins a 20.",
                   "operaciones": [
                     "fraccio-dibuix",
                     "fraccio-equivalent",
@@ -809,7 +826,7 @@
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Denominadors fins a 8: llegir un dibuix, equivalents, comparar i fracció d'una quantitat.",
               "activo": true
             },
             {
@@ -831,6 +848,7 @@
                 {
                   "obert": true,
                   "params": {},
+                  "descripcio": "A més: operacions amb parèntesis.",
                   "operaciones": [
                     "combinada",
                     "combinada-parentesi"
@@ -848,13 +866,14 @@
                       "operacions": 3
                     }
                   },
+                  "descripcio": "Tres operacions, amb i sense parèntesis, i nombres fins a 50.",
                   "operaciones": [
                     "combinada",
                     "combinada-parentesi"
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Dues operacions, sense parèntesis.",
               "activo": true
             },
             {
@@ -884,6 +903,7 @@
                 {
                   "obert": true,
                   "params": {},
+                  "descripcio": "A més: quin percentatge és i descomptes, amb més percentatges.",
                   "operaciones": [
                     "percentatge-quantitat",
                     "percentatge-quin",
@@ -945,6 +965,7 @@
                       ]
                     }
                   },
+                  "descripcio": "Percentatges variats (del 5 % al 80 %) i quantitats fins a 500.",
                   "operaciones": [
                     "percentatge-quantitat",
                     "percentatge-quin",
@@ -955,7 +976,7 @@
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "El 10 %, el 25 % i el 50 % d'una quantitat, fracció–decimal–%, taules de proporcionalitat i reducció a la unitat.",
               "activo": true
             },
             {
@@ -986,6 +1007,7 @@
                 {
                   "obert": true,
                   "params": {},
+                  "descripcio": "A més: nombres primers.",
                   "operaciones": [
                     "div-multiple",
                     "div-seguent-multiple",
@@ -1014,6 +1036,7 @@
                       "max": 200
                     }
                   },
+                  "descripcio": "Com el 2, amb nombres fins a 200.",
                   "operaciones": [
                     "div-multiple",
                     "div-seguent-multiple",
@@ -1024,7 +1047,7 @@
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Nombres fins a 50: múltiples, divisors i criteris del 2, 3, 5, 9 i 10.",
               "activo": true
             },
             {
@@ -1081,6 +1104,7 @@
                       "decimals": 2
                     }
                   },
+                  "descripcio": "A més: superfície, temps i comparar mesures, amb decimals.",
                   "operaciones": [
                     "mesura-longitud",
                     "mesura-massa",
@@ -1121,6 +1145,7 @@
                       "decimals": 2
                     }
                   },
+                  "descripcio": "A més: volum i escales de mapes i plànols; salts d'unitat més grans.",
                   "operaciones": [
                     "mesura-longitud",
                     "mesura-massa",
@@ -1133,7 +1158,7 @@
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Longitud, massa i capacitat, amb nombres enters.",
               "activo": true
             }
           ]
@@ -1223,6 +1248,7 @@
                 {
                   "obert": true,
                   "params": {},
+                  "descripcio": "A més: seguir una ruta, triar-la, completar-la i construir-la o ordenar-la amb botons.",
                   "operaciones": [
                     "vocabulario",
                     "vocabulario-escrito",
@@ -1237,6 +1263,7 @@
                 {
                   "obert": false,
                   "params": {},
+                  "descripcio": "A més: completar les rutes escrivint la paraula.",
                   "operaciones": [
                     "vocabulario",
                     "vocabulario-escrito",
@@ -1250,7 +1277,7 @@
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Vocabulari i on és cada lloc del mapa (next to, opposite, between…).",
               "activo": true
             }
           ]
@@ -1306,6 +1333,7 @@
                 {
                   "obert": true,
                   "params": {},
+                  "descripcio": "A més: com s'escriu, vocal oberta o tancada, diftongs i hiats, si porta accent i per què.",
                   "operaciones": [
                     "cat-tonica",
                     "cat-classifica",
@@ -1322,6 +1350,7 @@
                 {
                   "obert": false,
                   "params": {},
+                  "descripcio": "A més: la dièresi.",
                   "operaciones": [
                     "cat-tonica",
                     "cat-classifica",
@@ -1337,7 +1366,7 @@
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Síl·laba tònica, agudes/planes/esdrúixoles, separar en síl·labes i dígrafs.",
               "activo": true
             },
             {
@@ -1357,6 +1386,7 @@
                 {
                   "obert": true,
                   "params": {},
+                  "descripcio": "A més: dos forats de la mateixa parella, trobar la paraula que porta accent i les regles.",
                   "operaciones": [
                     "gramatica",
                     "cat-diacritic-frase",
@@ -1367,7 +1397,7 @@
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Completar una frase amb la paraula correcta i saber què vol dir.",
               "activo": true
             }
           ]
@@ -1397,6 +1427,7 @@
                 {
                   "obert": true,
                   "params": {},
+                  "descripcio": "Además: femenino y plural, grados del adjetivo, formar adjetivos y prefijos y sufijos intensivos.",
                   "operaciones": [
                     "cas-categoria",
                     "cas-nombre-clase",
@@ -1410,6 +1441,7 @@
                 {
                   "obert": false,
                   "params": {},
+                  "descripcio": "Además: formar adjetivos y superlativos escribiendo.",
                   "operaciones": [
                     "cas-categoria",
                     "cas-nombre-clase",
@@ -1423,7 +1455,7 @@
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Nombre, verbo o adjetivo; clases de nombres; sustantivos y adjetivos en una frase.",
               "activo": true
             },
             {
@@ -1442,6 +1474,7 @@
                 {
                   "obert": true,
                   "params": {},
+                  "descripcio": "Además: completar con un determinante, tablas de demostrativos y posesivos y el intruso.",
                   "operaciones": [
                     "cas-det-tipo",
                     "cas-det-significat",
@@ -1453,6 +1486,7 @@
                 {
                   "obert": false,
                   "params": {},
+                  "descripcio": "Además: completar las tablas escribiendo.",
                   "operaciones": [
                     "cas-det-tipo",
                     "cas-det-significat",
@@ -1463,7 +1497,7 @@
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "Tipo de determinante y qué indica.",
               "activo": true
             },
             {
@@ -1483,6 +1517,7 @@
                 {
                   "obert": true,
                   "params": {},
+                  "descripcio": "Además: partes del sintagma, a qué nombre se refiere el complemento y cambiarlo por un adjetivo.",
                   "operaciones": [
                     "cas-sn-nucleo",
                     "cas-sn-nucli-tipus",
@@ -1495,6 +1530,7 @@
                 {
                   "obert": false,
                   "params": {},
+                  "descripcio": "Además: cambiar el complemento escribiendo.",
                   "operaciones": [
                     "cas-sn-nucleo",
                     "cas-sn-nucli-tipus",
@@ -1506,7 +1542,7 @@
                   ]
                 }
               ],
-              "descripcio": null,
+              "descripcio": "El núcleo (y si es nombre común, propio o pronombre) y los complementos del nombre.",
               "activo": true
             }
           ]
@@ -1531,14 +1567,14 @@
               "banco": "reptes-expedient-1492-6",
               "bloc": null,
               "params": {
-                "reptes-pregunta": {
+                "mapa-punt": {
                   "temes": [
                     1,
                     2,
                     3
                   ]
                 },
-                "mapa-punt": {
+                "reptes-pregunta": {
                   "temes": [
                     1,
                     2,
@@ -1548,20 +1584,8 @@
               },
               "nivells": [
                 {
-                  "operaciones": [
-                    "reptes-pregunta",
-                    "mapa-punt",
-                    "mapa-numero"
-                  ],
+                  "obert": true,
                   "params": {
-                    "reptes-pregunta": {
-                      "temes": [
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    },
                     "mapa-punt": {
                       "temes": [
                         4,
@@ -1577,21 +1601,33 @@
                         6,
                         7
                       ]
+                    },
+                    "reptes-pregunta": {
+                      "temes": [
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
                     }
                   },
-                  "obert": true,
-                  "descripcio": "Colom i la conquesta: les noves rutes de Portugal i Castella, el viatge de Colom, la conquesta de Mèxic i del Perú i les conseqüències."
+                  "descripcio": "Colom i la conquesta: les noves rutes de Portugal i Castella, el viatge de Colom, la conquesta de Mèxic i del Perú i les conseqüències.",
+                  "operaciones": [
+                    "reptes-pregunta",
+                    "mapa-punt",
+                    "mapa-numero"
+                  ]
                 },
                 {
+                  "obert": true,
+                  "params": {},
+                  "descripcio": "Com l'examen: preguntes de tot el tema barrejades (també dels Reis Catòlics i altres dades de l'examen) i el mapa per completar.",
                   "operaciones": [
                     "reptes-pregunta",
                     "mapa-numero",
                     "mapa-taula",
                     "mapa-ruta"
-                  ],
-                  "params": {},
-                  "obert": true,
-                  "descripcio": "Com l'examen: preguntes de tot el tema barrejades (també dels Reis Catòlics i altres dades de l'examen) i el mapa per completar."
+                  ]
                 }
               ],
               "descripcio": "Abans de Colom: les etapes de la història i els segles, els invents per navegar, la Ruta de la Seda i Marco Polo.",

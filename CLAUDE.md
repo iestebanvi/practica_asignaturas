@@ -50,6 +50,7 @@ Web para que alumnos de primaria practiquen por curso y asignatura. React/Vite (
 | Castellà: nombres, determinantes, adjetivos y sintagma nominal (dossier, tipos, niveles, casos dudosos) | `docs/planes/plan-castella-sintagma-nominal.md`; temario y casos dudosos en `docs/castella/temari-sintagma-nominal-6e.md` |
 | Anglès: Past Simple (nivel 1: verbos regulares e irregulares, tipos; ideas para niveles 2 y 3) | `docs/planes/plan-angles-past-simple.md` (borrador) |
 | Reptes: "Expedient 1492" (Edat Moderna, Marco Polo, noves rutes, Colom, conquesta de Mèxic i Perú, conseqüències; test de 3 opcions) | `docs/planes/plan-reptes-expedient-1492.md` (vigente; cómo quedó en §8); preguntas en `docs/reptes/preguntes-expedient-1492.csv`; temario transcrito en `docs/reptes/temari-expedient-1492.md`; examen de ejemplo (5 opciones, estilo, contenido extra) en `docs/reptes/examen-exemple-america.md` |
+| Descripción de los niveles en todas las asignaturas (textos propuestos por modo, cómo aplicarlos) | `docs/planes/plan-descripcions-nivells.md` (hecho; script `backend/scripts/descripcions-nivells.js`) |
 | Contenido fuente: vocabulario Unit 3 | `docs/ingles/vocabulario-unit3-palabras-nuevas.txt` |
 | Contenido fuente: temario Medi "Canvis en el relleu" | `docs/medi/canvis-en-el-relleu-temari.txt` |
 | Cómo arrancar, testear y desplegar | `README.md` y `Makefile` (`make help`; `make test-e2e-prod` = e2e contra producción) |
