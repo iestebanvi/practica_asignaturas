@@ -227,6 +227,7 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 - El servidor da al agente unas instrucciones con la estructura (curso → asignatura → tema, niveles, bancos y apartados).
 - Alta en Claude Code: `claude mcp add --transport http practica https://practica-jungfrau.up.railway.app/mcp --header "Authorization: Bearer <token>"` (la pantalla de tokens ya da la orden hecha).
 - Tests: `backend/test/mcp.test.js` (cliente MCP del SDK contra el esquema `test`: 401, alcance de profesor, filtros, catálogo, historial) y `e2e/mcp.spec.js` (sin token, 401; también en producción).
+- **Desplegada el 2026-12-07** (commit b45248b, sin migraciones): prueba real contra producción con un token de administrador temporal (las 6 herramientas; Expedient 1492 con sus 8 apartados y 105 preguntas; token revocado después) y `make test-e2e-prod` en verde (35).
 
 ### 7.3 Tokens (confirmado 2026-12-07)
 - **Uno por persona**, creado desde la consola (hoy, quien entra con la contraseña es el administrador). Se enseña una sola vez; en la BD solo queda su hash. Si se pierde, se revoca y se crea otro.
