@@ -3335,36 +3335,36 @@
       "formato": "opcio_multiple",
       "apartats": [
         {
-          "num": 1,
-          "nom": "Ens situem en el temps"
+          "nom": "Ens situem en el temps",
+          "num": 1
         },
         {
-          "num": 2,
-          "nom": "Un món que canvia"
+          "nom": "Un món que canvia",
+          "num": 2
         },
         {
-          "num": 3,
-          "nom": "Ruta de la Seda i Marco Polo"
+          "nom": "Ruta de la Seda i Marco Polo",
+          "num": 3
         },
         {
-          "num": 4,
-          "nom": "Noves rutes"
+          "nom": "Noves rutes",
+          "num": 4
         },
         {
-          "num": 5,
-          "nom": "Colom: projecte i primer viatge"
+          "nom": "Colom: projecte i primer viatge",
+          "num": 5
         },
         {
-          "num": 6,
-          "nom": "Conquesta de Mèxic i del Perú"
+          "nom": "Conquesta de Mèxic i del Perú",
+          "num": 6
         },
         {
-          "num": 7,
-          "nom": "Conseqüències i canvis"
+          "nom": "Conseqüències i canvis",
+          "num": 7
         },
         {
-          "num": 8,
-          "nom": "Altres dades de l'examen"
+          "nom": "Altres dades de l'examen",
+          "num": 8
         }
       ],
       "preguntas": [

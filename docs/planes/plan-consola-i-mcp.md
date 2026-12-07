@@ -210,6 +210,7 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 - **Tokens**: `backend/src/db/tokens.js` (`crearToken` devuelve el token en claro una sola vez, `llistarTokens`, `revocarToken`, `comprovarToken`) y `backend/src/validacion/tokens.js`. API: `GET/POST /api/admin/tokens`, `POST /api/admin/tokens/:id/revoca`. Formato `pa_` + 43 caracteres; en la BD, SHA-256.
 - **Consola actual**: pantalla "🔑 Tokens d'agent" (`frontend/src/pages/profesorat/TokensAgent.jsx`): crear (nombre, administrador o profesor con sus asignaturas por curso), el token y la orden `claude mcp add …` solo al crearlo, último uso, revocar. En la ficha del banco, "Apartats" (`EditorApartats.jsx`) y la etiqueta de cada pregunta con el nombre ("3 · Ruta de la Seda i Marco Polo"). En la consola, "Tema" de las preguntas pasa a "Apartat".
 - Tests: `backend/test/canvis-tokens.test.js`, `e2e/tokens-apartats.spec.js`.
+- **Desplegada el 2026-12-07** (commit f7e03bd): `make migrate` → push → nombres de los apartados de Expedient 1492 puestos en la BD (autor `script`) → `make export-contenido` → `make test-e2e-prod` en verde.
 - **Movido a fases posteriores**: la capa de operaciones de tema (`backend/src/temes/`) se hace en M1, que es quien la usa; "desfés" va con la pestaña Historial (C2).
 
 ### 7.2 M1: MCP de solo lectura
