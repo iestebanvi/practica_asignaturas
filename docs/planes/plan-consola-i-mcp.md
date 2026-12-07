@@ -258,3 +258,4 @@ Cómo quedó:
   - `publica`: un tema (el tema y sus borradores), unas preguntas, o una asignatura. Avisa si algo más impide que los alumnos lo vean (asignatura sin publicar, curso inactivo). Su descripción y las instrucciones del servidor dicen al agente que solo la use si el profesor lo pide.
 - **Permisos**: un profesor solo cambia un banco si todos los temas que lo usan son de sus asignaturas; el nombre y los niveles de su tema sí los cambia aunque el banco sea compartido.
 - Tests: `backend/test/mcp-escriptura.test.js` (borrador → publica, no reactiva lo desactivado, correcciones al momento con historial, CSV, banco compartido, asignaturas).
+- **Desplegada el 2026-12-07** (commit 4d527eb): `make migrate` (010) → push → comprobado en producción con un token temporal (15 herramientas; revocado después; sin escribir contenido) → `make test-e2e-prod` en verde (35) → la copia del contenido no cambia.
