@@ -1,6 +1,6 @@
 # Plan: rehacer la consola del profesorado y servidor MCP para agentes de IA
 
-> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. C3a hecha (§9). Siguiente: C3b (§9). Cuentas de profesor (P) al final.
+> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. C3 entera hecha (§9). Siguiente: C4 (asistente "Nou tema"). Cuentas de profesor (P) al final.
 
 Dos retos relacionados:
 - **A. Consola**: hoy no es lo bastante clara para gestionar temas y preguntas. Se propone rehacerla alrededor del **tema**, no de las tablas de la BD.
@@ -178,7 +178,7 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 | **C5** | Retirar la consola antigua; Alumnes en sección propia | C4 |
 | **M3** | (Opcional) recursos y prompts del MCP; OAuth para claude.ai | M2 |
 
-**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → ~~M1~~ → ~~M2~~ → ~~C1b~~ → **C2** → C3 → C4 → C5 → P (movida al final el 2026-12-08). M3, opcional, cuando haga falta.
+**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → ~~M1~~ → ~~M2~~ → ~~C1b~~ → ~~C2~~ → ~~C3~~ → **C4** → C5 → P (movida al final el 2026-12-08). M3, opcional, cuando haga falta.
 
 ## 6. Decisiones
 ### Confirmadas (2026-12-07)
@@ -432,6 +432,19 @@ Una tabla con un nivel por columna (en el móvil, una tarjeta por nivel). Filas:
   - banco de preguntas (cuál es, si es compartido y con quién);
   - `Esborra el tema`, solo si no tiene bloques jugados; si no, se ofrece despublicar.
 - Con esto la ficha del tema deja de enlazar a la consola antigua para editar niveles.
+
+**Cómo quedó C3b (hecha, 2026-12-08)**:
+- **Opcions avançades** (plegado al pie de la pestaña Nivells; los cambios van con el mismo `Desa`). Una caja por nivel (`frontend/src/pages/profesorat/nova/TipusNivell.jsx`) con:
+  - **los tipos marcados**: cada uno con `Exemple` y `✕` (no deja un nivel sin tipos; quitar un tipo quita su dificultad);
+  - **`+ Afegeix un tipus`**: el catálogo por grupos con buscador sin acentos, ejemplo y `+`. Solo ofrece los tipos que caben en el tema: los generados, y los de banco solo si son del formato del banco del tema (`tipusPermes`). Al añadir un tipo que acepta apartados, recibe los que ya tiene el nivel (`ambTipus`);
+  - **Dificultat**: el `CampsParams` de siempre, sin el parámetro `temes` (ya lo llevan las casillas de Apartats, así no se desincroniza). Al guardar se convierte con `paramsPerDesar`, como en la consola antigua.
+- **Pestaña Avançat** (`AvancatTema.jsx`):
+  - dirección web (no cambia) y banco (nombre, formato y con quién se comparte);
+  - color y preguntas por bloque, con `Desa`;
+  - **Esborra el tema** solo si `blocsJugats` es 0. Si no, explica que se perderían las puntuaciones y que se puede despublicar. El banco no se borra.
+- Backend: `veureTema` da también `color` y `curs.bloc`.
+- La ficha del tema ya no enlaza a la consola antigua para nada (solo la cabecera "Consola antiga").
+- Tests: `nivellsTema.test.js` (`ambTipus`, `tipusPermes`); e2e "Opcions avançades" (no ofrece tipos de otro banco, añadir con ejemplo y dificultad, quitar, la API) y "Avançat" (preguntas por bloque, borrar) en `e2e/consola-nova.spec.js`.
 
 ### Decisiones de C3 (confirmadas 2026-12-08)
 1. **Receptes: no por ahora**; se vuelven a mirar después de C4 si se echan de menos (la ❓2 de §6 queda cerrada así).
