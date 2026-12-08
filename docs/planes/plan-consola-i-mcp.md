@@ -368,6 +368,7 @@ C2 es la primera parte de la consola nueva (§3.1): navegación por curso y la *
   - "Desfés" con confirmación; lo deshecho queda marcado «desfet».
 - **Consola de entrada**: el login lleva a `/profesorat/c` (la nueva), que enseña también "Sessió iniciada fins al…". En la antigua, el botón pasa a "Consola nova". Los e2e de la consola antigua, después de entrar, van a `/profesorat/consola`.
 - Tests: `backend/test/desfer.test.js` (cada caso, cambios posteriores, dos veces, deshacer en cadena), `frontend/src/logic/historial.test.js`, e2e "Historial" en `e2e/consola-nova.spec.js` y el login en `e2e/profesorat.spec.js`.
+- **Desplegada el 2026-12-08** (commit 4705097): `make migrate` (011) → push → `make test-e2e-prod` en verde (35).
 
 ### Tests
 - Backend: rutas nuevas, generalización de la capa de temas (los tests del MCP deben seguir pasando igual), "desfés" en cada caso y el rechazo si hay cambios posteriores.
