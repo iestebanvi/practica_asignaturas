@@ -589,3 +589,4 @@ Se reutilizan `FormEstructura` (cursos y asignaturas), `LlistaAlies`, `TokensAge
   - `nivells.spec.js` y `params.spec.js` trabajan en la pestaña Nivells del tema (tarjetas y Opcions avançades); `records.spec.js`, en Administració › Cursos; `tokens-apartats.spec.js`, en Administració › Tokens y en la pestaña Preguntes;
   - `profesorat.spec.js` reescrito sobre la nueva: entrar y salir, direcciones viejas, editar e importar preguntas (cada banco E2E en un tema de un curso de prueba), lo que ven los alumnos al crear cursos y asignaturas, montar un tema con el asistente y jugarlo, y la vista previa. Lo del árbol antiguo desaparece; mover y borrar cursos, asignaturas y temas ya lo prueba `consola-nova.spec.js`.
 
+- **Desplegada** el 2026-12-08 (commit `2457c93`): e2e contra producción en verde (35); el bundle ya no tiene la consola antigua.
