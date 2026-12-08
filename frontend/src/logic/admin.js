@@ -59,6 +59,15 @@ export function obtenerTemesCurs(cursId) {
   return peticion(`/api/admin/temes?curs=${encodeURIComponent(cursId)}`)
 }
 
+// Asistente "Nou tema": crear un tema (en borrador) o copiar uno.
+export function crearTema(datos) {
+  return peticion('/api/admin/temes', json('POST', datos))
+}
+
+export function copiarTema(id, datos) {
+  return peticion(`/api/admin/temes/${encodeURIComponent(id)}/copia`, json('POST', datos))
+}
+
 // Ficha de un tema (niveles, banco con apartados, bloques jugados, último cambio).
 export function obtenerTema(id) {
   return peticion(`/api/admin/temes/${encodeURIComponent(id)}`)

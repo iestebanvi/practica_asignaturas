@@ -7,6 +7,7 @@ import PreguntesTema from './PreguntesTema.jsx'
 import HistorialTema from './HistorialTema.jsx'
 import NivellsTema from './NivellsTema.jsx'
 import AvancatTema from './AvancatTema.jsx'
+import SeguentsPassos from './SeguentsPassos.jsx'
 
 // Ficha de un tema (C2b, C3a, C3b): cabecera con el estado, "Prova'l" y publicar, y las
 // pestañas Resum, Preguntes, Nivells, Historial y Avançat.
@@ -57,6 +58,7 @@ export default function FitxaTema() {
         ← {T.tornaContingut}
       </Link>
       <CapcaleraTema tema={tema} onCanvi={refresca} />
+      <SeguentsPassos key={tema.id} tema={tema} base={base} />
 
       <nav className="pestanyes" aria-label={T.pestanyesTema}>
         <NavLink to={base} end>

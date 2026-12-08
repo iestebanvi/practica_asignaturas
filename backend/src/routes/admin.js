@@ -17,7 +17,7 @@ import { llistarTokens, crearToken, revocarToken } from '../db/tokens.js'
 import { llistarCanvis } from '../db/canvis.js'
 import { llistarCursos, temesDelCurs, fitxaTema, historial, ErrorTema, NoTrobat } from '../temes/consulta.js'
 import { desferCanvi, historialAmbDesfer } from '../temes/desfer.js'
-import { publica, ACTOR_CONSOLA } from '../temes/escriptura.js'
+import { publica, creaTema, copiaTema, ACTOR_CONSOLA, ErrorValidacio } from '../temes/escriptura.js'
 
 export const COOKIE_SESION = 'sessio_professorat'
 
@@ -134,6 +134,7 @@ router.get(
 // con el mensaje en catalán.
 function respondreErrorTema(res, err) {
   if (err instanceof NoTrobat) return res.status(404).json({ error: 'tema_no_trobat' })
+  if (err instanceof ErrorValidacio) return res.status(400).json({ error: 'validacio', camps: err.camps, missatge: err.message })
   if (err instanceof ErrorTema) return res.status(400).json({ error: 'no_es_pot', missatge: err.message })
   throw err
 }
@@ -145,6 +146,46 @@ router.get(
     if (!id) return res.status(404).json({ error: 'tema_no_trobat' })
     try {
       res.json(await fitxaTema(null, id))
+    } catch (err) {
+      respondreErrorTema(res, err)
+    }
+  }),
+)
+
+// Tema nuevo (asistente "Nou tema", C4): en borrador, con su banco si los
+// tipos lo necesitan. La misma función que la herramienta crea_tema del MCP.
+router.post(
+  '/temes',
+  asyncHandler(async (req, res) => {
+    const { assignatura_id, nom, slug, color, tipus, nivells, apartats } = req.body ?? {}
+    try {
+      const r = await creaTema(ACTOR_CONSOLA, {
+        assignatura_id,
+        nom,
+        slug,
+        color,
+        tipus,
+        nivells,
+        ...(apartats?.length ? { banc: { nou: { apartats } } } : {}),
+      })
+      res.status(201).json(r.tema)
+    } catch (err) {
+      if (err instanceof NoTrobat) return res.status(404).json({ error: 'assignatura_no_trobada' })
+      respondreErrorTema(res, err)
+    }
+  }),
+)
+
+// Copia de un tema (con sus preguntas en un banco nuevo), en borrador.
+router.post(
+  '/temes/:id/copia',
+  asyncHandler(async (req, res) => {
+    const id = idDe(req)
+    if (!id) return res.status(404).json({ error: 'tema_no_trobat' })
+    const { assignatura_id, nom, slug } = req.body ?? {}
+    try {
+      const r = await copiaTema(ACTOR_CONSOLA, { tema_id: id, assignatura_id, nom, slug })
+      res.status(201).json(r.tema)
     } catch (err) {
       respondreErrorTema(res, err)
     }

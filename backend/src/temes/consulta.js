@@ -47,7 +47,7 @@ export async function llistarCursos(abast) {
 // Un curso con todas sus asignaturas (también las vacías) y los temas de
 // cada una: la pantalla "Contingut" de la consola. null si no existe.
 export async function temesDelCurs(abast, cursId) {
-  const { rows: cursos } = await pool.query('SELECT id::int, slug, nombre AS nom, icono AS icona, activo AS actiu FROM cursos WHERE id = $1', [cursId])
+  const { rows: cursos } = await pool.query('SELECT id::int, slug, nombre AS nom, icono AS icona, activo AS actiu, nivel AS nivell FROM cursos WHERE id = $1', [cursId])
   if (!cursos.length) return null
   const [{ rows: assignatures }, temes] = await Promise.all([
     pool.query(
@@ -76,7 +76,13 @@ export async function llistarTemes(abast, { cursId, assignaturaId } = {}) {
               'id', b.id::int, 'nom', b.nombre,
               'preguntes', (SELECT count(*)::int FROM preguntas p WHERE p.banco_id = b.id),
               'actives', (SELECT count(*)::int FROM preguntas p WHERE p.banco_id = b.id AND p.activo),
-              'esborranys', (SELECT count(*)::int FROM preguntas p WHERE p.banco_id = b.id AND p.esborrany)
+              'esborranys', (SELECT count(*)::int FROM preguntas p WHERE p.banco_id = b.id AND p.esborrany),
+              -- Quién dejó los borradores (de crear o importar preguntas en borrador)
+              'esborranysDe', (SELECT COALESCE(array_agg(DISTINCT c.autor), '{}') FROM canvis c
+                                WHERE c.banco_id = b.id AND (
+                                  (c.entitat = 'pregunta' AND c.accio = 'crea'
+                                   AND c.entitat_id IN (SELECT p.id FROM preguntas p WHERE p.banco_id = b.id AND p.esborrany))
+                                  OR (c.accio = 'importa' AND (c.despres->>'esborrany')::boolean)))
             ) END AS banc
        FROM modos m JOIN asignaturas a ON a.id = m.asignatura_id JOIN cursos c ON c.id = a.curso_id
        LEFT JOIN bancos b ON b.id = m.banco_id

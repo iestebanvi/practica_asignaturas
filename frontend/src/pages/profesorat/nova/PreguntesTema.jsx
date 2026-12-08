@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Navigate } from 'react-router-dom'
+import { Navigate, useSearchParams } from 'react-router-dom'
 import {
   obtenerBancoAdmin,
   crearPregunta,
@@ -19,7 +19,13 @@ import EditorApartats from '../EditorApartats.jsx'
 // borradores de un agente, borrar, importar y descargar el CSV.
 export default function PreguntesTema({ tema, onCanvi }) {
   const [estado, setEstado] = useState({ estado: 'carregant' })
-  const [filtres, setFiltres] = useState({ text: '', apartat: null, estat: 'totes' })
+  // "?estat=esborranys": se llega desde "Pendent de revisar".
+  const [cerca] = useSearchParams()
+  const [filtres, setFiltres] = useState(() => ({
+    text: '',
+    apartat: null,
+    estat: ['actives', 'inactives', 'esborranys'].includes(cerca.get('estat')) ? cerca.get('estat') : 'totes',
+  }))
   const [oberts, setOberts] = useState(() => new Set())
   const [editant, setEditant] = useState(null) // id de la pregunta, o { nova: apartat }
   const [confirmant, setConfirmant] = useState(null)
@@ -204,7 +210,7 @@ export default function PreguntesTema({ tema, onCanvi }) {
         </p>
       )}
 
-      {grups.length === 0 && <p>{T.cap}</p>}
+      {grups.length === 0 && <p>{banco.preguntas.length === 0 ? T.senseePreguntes : T.cap}</p>}
       {grups.map((g) => (
         <section key={g.num} className="grup-apartat" aria-label={g.num ? T.temaN(g.num, g.nom) : T.senseApartat}>
           <h3>

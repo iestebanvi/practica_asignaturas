@@ -3,9 +3,9 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { obtenerTemesCurs } from '../../../logic/admin.js'
 import { llegirEstat, desarEstat } from '../../../logic/arbreConsola.js'
 import { resumTema, textNivells } from '../../../logic/consolaNova.js'
+import { pendentsDeRevisar } from '../../../logic/nouTema.js'
 import { T } from '../../../textos.js'
 
-const ANTIGA = '/profesorat/consola'
 
 // "Contingut" de un curso: sus asignaturas, plegables (se recuerda cuáles
 // están abiertas, con el mismo estado que el árbol de la consola antigua), y
@@ -57,6 +57,7 @@ export default function Contingut() {
   return (
     <section className="contingut-curs" aria-label={T.contingutDe(curs.nom)}>
       {!curs.actiu && <p className="avis-inactiu">{T.cursInactiuAvis}</p>}
+      <PendentDeRevisar curs={curs} />
       {curs.assignatures.length === 0 && <p>{T.cursSenseAssignatures}</p>}
       {curs.assignatures.map((a) => {
         const oberta = Boolean(oberts[`a${a.id}`])
@@ -90,8 +91,8 @@ export default function Contingut() {
                 ) : (
                   <p className="camp-ajuda">{T.senseTemes}</p>
                 )}
-                <Link to={`${ANTIGA}/assignatura/${a.id}`} className="boto-enllac boto-petit boto-secundari" title={T.aLaConsolaAntiga}>
-                  {T.nouTema} ↗
+                <Link to={`/profesorat/c/curs/${curs.id}/nou-tema?assignatura=${a.id}`} className="boto-enllac boto-petit">
+                  {T.nouTema}
                 </Link>
               </>
             )}
@@ -114,5 +115,32 @@ function LiniaTema({ tema, cursId }) {
         {r.nivells && <span className="tema-nivells">{textNivells(r.nivells)}</span>}
       </Link>
     </li>
+  )
+}
+
+// Arriba de la lista: temas sin publicar o con borradores de un agente.
+function PendentDeRevisar({ curs }) {
+  const pendents = pendentsDeRevisar(curs)
+  if (pendents.length === 0) return null
+  return (
+    <section className="pendent-revisar" aria-label={T.pendentDeRevisar}>
+      <h2>{T.pendentDeRevisar}</h2>
+      <ul>
+        {pendents.map((p) => (
+          <li key={p.id}>
+            <Link to={`/profesorat/c/curs/${curs.id}/tema/${p.id}${p.esborranys ? '/preguntes?estat=esborranys' : ''}`}>
+              {p.assignatura} › {p.tema}
+            </Link>
+            {' · '}
+            {[
+              p.noPublicat && T.noPublicat,
+              p.esborranys > 0 && T.nEsborranysDe(p.esborranys, p.autors),
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }

@@ -3,6 +3,7 @@ import { crear as crearEstructura, actualizar as actualizarEstructura } from '..
 import { crearModo, actualizarModo, crearBanco, actualizarBanco, borrarBanco } from '../db/modos.js'
 import { actualizarPregunta, crearPreguntes, publicarPreguntes } from '../db/preguntas.js'
 import { importarPreguntas } from '../db/importar.js'
+import { registrarCanvi } from '../db/canvis.js'
 import { validarModo } from '../validacion/modos.js'
 import { abastDe, modoVisible, veureTema, ErrorTema, NoTrobat, MAX_PREGUNTES } from './consulta.js'
 
@@ -36,6 +37,8 @@ const CAMPS = {
 export class ErrorValidacio extends ErrorTema {
   constructor(errores, prefix = 'No és vàlid') {
     super(`${prefix}: ${Object.entries(errores).map(([camp, msg]) => `${CAMPS[camp] ?? camp}: ${msg}`).join(' ')}`)
+    // Por campo, con los nombres del agente (la consola los enseña bajo cada campo).
+    this.camps = Object.fromEntries(Object.entries(errores).map(([camp, msg]) => [CAMPS[camp] ?? camp, msg]))
   }
 }
 
@@ -117,14 +120,14 @@ export async function creaAssignatura(token, { curs_id, nom, slug, icona, color 
 
 // ——— Temas ———
 
-export async function creaTema(token, { assignatura_id, nom, slug, tipus, params, descripcio, bloc, nivells, banc }) {
+export async function creaTema(token, { assignatura_id, nom, slug, color, tipus, params, descripcio, bloc, nivells, banc }) {
   const abast = abastDe(token)
   const autor = autorDe(token)
   const assignatura = await assignaturaVisible(abast, assignatura_id)
   const datos = definits({
     nombre: nom,
     slug,
-    color: assignatura.color,
+    color: color ?? assignatura.color,
     operaciones: tipus,
     params,
     descripcio,
@@ -167,6 +170,69 @@ export async function creaTema(token, { assignatura_id, nom, slug, tipus, params
   const r = await crearModo(assignatura.id, { ...datos, bancoId }, { autor })
   if (r?.errores) {
     if (bancNou) await borrarBanco(bancNou.id, { autor })
+    throw new ErrorValidacio(r.errores)
+  }
+  return { tema: await veureTema(abast, r.fila.id), avís: AVIS_ESBORRANY }
+}
+
+// Copia de un tema (consola, C4): los mismos niveles, tipos, dificultad,
+// descripción y bloque, en borrador. Si tiene banco, las preguntas se copian a
+// un banco nuevo (con los nombres de los apartados): la copia es independiente.
+export async function copiaTema(token, { tema_id, assignatura_id, nom, slug }) {
+  const abast = abastDe(token)
+  const autor = autorDe(token)
+  const origen = await modoVisible(abast, tema_id)
+  const assignatura = await assignaturaVisible(abast, assignatura_id)
+  const datos = {
+    nombre: nom,
+    slug,
+    color: origen.color,
+    operaciones: origen.operaciones,
+    params: origen.params,
+    descripcio: origen.descripcio,
+    bloc: origen.bloc,
+    nivells: origen.nivells,
+    activo: false,
+  }
+  const previ = validarModo({ ...datos, bancoId: 0 }, { creando: true })
+  if (previ.errores) throw new ErrorValidacio(previ.errores)
+  const { rows: repetit } = await pool.query('SELECT 1 FROM modos WHERE asignatura_id = $1 AND slug = $2', [assignatura.id, previ.valores.slug])
+  if (repetit.length) throw new ErrorValidacio({ slug: 'Ja hi ha un tema amb aquesta adreça en aquesta assignatura.' })
+
+  let bancoId = null
+  if (origen.banco_id) {
+    const { rows } = await pool.query('SELECT formato, apartats FROM bancos WHERE id = $1', [origen.banco_id])
+    const r = await crearBanco(
+      { slug: await slugBancLliure(assignatura, previ.valores.slug), nombre: `${assignatura.nombre}: ${previ.valores.nombre}`, formato: rows[0].formato, apartats: rows[0].apartats },
+      { autor },
+    )
+    if (r.errores) throw new ErrorValidacio(r.errores, 'El banc no és vàlid')
+    bancoId = r.fila.id
+    const { rows: copiades } = await pool.query(
+      `INSERT INTO preguntas (banco_id, enunciado, respuesta, opciones, alternativas, tema, activo, esborrany, orden)
+       SELECT $1, enunciado, respuesta, opciones, alternativas, tema, activo, esborrany, orden
+         FROM preguntas WHERE banco_id = $2 ORDER BY orden, id
+       RETURNING id::int`,
+      [bancoId, origen.banco_id],
+    )
+    if (copiades.length) {
+      await registrarCanvi({
+        autor,
+        entitat: 'banco',
+        entitatId: bancoId,
+        bancoId,
+        accio: 'importa',
+        despres: { importadas: copiades.length, copiaDe: origen.banco_id, preguntes: copiades.map((p) => p.id) },
+      })
+    }
+  }
+
+  const r = await crearModo(assignatura.id, { ...datos, bancoId }, { autor })
+  if (r?.errores) {
+    if (bancoId) {
+      await pool.query('DELETE FROM preguntas WHERE banco_id = $1', [bancoId])
+      await borrarBanco(bancoId, { autor })
+    }
     throw new ErrorValidacio(r.errores)
   }
   return { tema: await veureTema(abast, r.fila.id), avís: AVIS_ESBORRANY }

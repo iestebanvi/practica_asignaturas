@@ -114,6 +114,63 @@ describe.skipIf(!process.env.DATABASE_URL)('consola nova: cursos i temes', () =>
     expect((await post(`/temes/${id}/publica`, { preguntes: 'tot' })).status).toBe(400)
   })
 
+  it('asistente: crear un tema de preguntas tipo test, en borrador, con banco y apartados', async () => {
+    const { rows } = await pool.query("SELECT a.id::int FROM asignaturas a JOIN cursos c ON c.id = a.curso_id WHERE c.slug = '6-primaria' AND a.slug = 'medi'")
+    const { status, body } = await post('/temes', {
+      assignatura_id: rows[0].id,
+      nom: 'El cos humà',
+      slug: 'cos-huma',
+      tipus: ['medi-test'],
+      apartats: [{ num: 1, nom: 'Ossos' }, { num: 2, nom: 'Músculs' }],
+    })
+    expect(status).toBe(201)
+    expect(body).toMatchObject({ nom: 'El cos humà', actiu: false, banc: { slug: 'medi-cos-huma-6', format: 'opcio_multiple' } })
+    expect(body.banc.apartats.map((a) => a.nom)).toEqual(['Ossos', 'Músculs'])
+    const { rows: canvis } = await pool.query("SELECT autor FROM canvis WHERE entitat = 'modo' AND entitat_id = $1", [body.id])
+    expect(canvis[0].autor).toBe('consola')
+
+    // Errores por campo (para enseñarlos bajo cada campo)
+    const repetit = await post('/temes', { assignatura_id: rows[0].id, nom: 'Altre', slug: 'cos-huma', tipus: ['medi-test'] })
+    expect(repetit.status).toBe(400)
+    expect(repetit.body.camps.slug).toBeTruthy()
+    const sensNom = await post('/temes', { assignatura_id: rows[0].id, nom: '', slug: 'x', tipus: ['suma'] })
+    expect(sensNom.body.camps.nom).toBeTruthy()
+    expect((await post('/temes', { assignatura_id: 999999, nom: 'X', slug: 'x', tipus: ['suma'] })).status).toBe(404)
+  })
+
+  it('copiar un tema: mismos niveles y una copia independiente de las preguntas y los apartados', async () => {
+    const { rows } = await pool.query(
+      `SELECT m.id::int, m.banco_id::int AS b, m.asignatura_id::int AS a,
+              (SELECT count(*)::int FROM preguntas p WHERE p.banco_id = m.banco_id) AS n
+         FROM modos m WHERE m.slug = 'expedient-1492'`,
+    )
+    const origen = rows[0]
+    const { status, body } = await post(`/temes/${origen.id}/copia`, { assignatura_id: origen.a, nom: 'Expedient (còpia)', slug: 'expedient-copia' })
+    expect(status).toBe(201)
+    expect(body).toMatchObject({ nom: 'Expedient (còpia)', actiu: false })
+    expect(body.nivells).toHaveLength(3)
+    expect(body.banc.id).not.toBe(origen.b)
+    expect(body.banc.preguntes).toBe(origen.n)
+    expect(body.banc.apartats.filter((a) => a.nom && a.num).length).toBe(8)
+
+    // Cambiar una pregunta de la copia no toca el original
+    const { rows: q } = await pool.query('SELECT id::int, enunciado FROM preguntas WHERE banco_id = $1 ORDER BY orden LIMIT 1', [body.banc.id])
+    await pool.query("UPDATE preguntas SET enunciado = 'Canviada a la còpia' WHERE id = $1", [q[0].id])
+    const { rows: orig } = await pool.query("SELECT count(*)::int AS n FROM preguntas WHERE banco_id = $1 AND enunciado = 'Canviada a la còpia'", [origen.b])
+    expect(orig[0].n).toBe(0)
+
+    expect((await post(`/temes/${origen.id}/copia`, { assignatura_id: origen.a, nom: 'Una altra', slug: 'expedient-copia' })).body.camps.slug).toBeTruthy()
+  })
+
+  it('quién dejó los borradores de un tema (esborranysDe)', async () => {
+    const { rows } = await pool.query("SELECT m.banco_id::int AS b, a.curso_id::int AS c FROM modos m JOIN asignaturas a ON a.id = m.asignatura_id WHERE m.slug = 'cos-huma'")
+    const { crearPreguntes } = await import('../src/db/preguntas.js')
+    await crearPreguntes(rows[0].b, [{ enunciado: 'Quants ossos?', respuesta: '206', opciones: ['206', '100'] }], { autor: 'token:Ismael', esborrany: true })
+    const { body } = await get(`/temes?curs=${rows[0].c}`)
+    const tema = body.assignatures.flatMap((a) => a.temes).find((t) => t.slug === 'cos-huma')
+    expect(tema.banc).toMatchObject({ esborranys: 1, esborranysDe: ['token:Ismael'] })
+  })
+
   it('un curso que no existe: 404', async () => {
     expect((await get('/temes?curs=999999')).status).toBe(404)
     expect((await get('/temes?curs=abc')).status).toBe(404)

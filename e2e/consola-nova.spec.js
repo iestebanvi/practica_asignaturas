@@ -107,7 +107,7 @@ test.describe('Consola nova: fitxa del tema', () => {
     const contingut = page.getByRole('region', { name: 'Contingut de 6è de primària' })
     const medi = contingut.getByRole('button', { name: /Medi/ })
     if ((await medi.getAttribute('aria-expanded')) === 'false') await medi.click()
-    await contingut.getByRole('link', { name: new RegExp(NOM) }).click()
+    await contingut.locator('.llista-temes').getByRole('link', { name: new RegExp(NOM) }).click()
     await expect(page.getByRole('heading', { name: new RegExp(NOM) })).toBeVisible()
     return page.locator('.fitxa-tema')
   }
@@ -241,7 +241,7 @@ test.describe('Consola nova: fitxa del tema', () => {
 
   test('Nivells: ejemplo, descripción, nuevo nivel cerrado con un apartado; Desa y Descarta', async ({ page }) => {
     const fitxa = await obrirTema(page)
-    await fitxa.getByRole('link', { name: 'Nivells' }).click()
+    await fitxa.getByRole('navigation', { name: 'Pestanyes del tema' }).getByRole('link', { name: 'Nivells' }).click()
     const n1 = fitxa.getByRole('article', { name: 'Nivell 1' })
     await expect(n1).toContainText('Medi: preguntes tipus test')
     await n1.getByRole('button', { name: "Mostra'n un exemple" }).click()
@@ -280,7 +280,7 @@ test.describe('Consola nova: fitxa del tema', () => {
 
   test('Opcions avançades: solo tipos que caben en el banco, añadir y quitar tipos, dificultad', async ({ page }) => {
     const fitxa = await obrirTema(page)
-    await fitxa.getByRole('link', { name: 'Nivells' }).click()
+    await fitxa.getByRole('navigation', { name: 'Pestanyes del tema' }).getByRole('link', { name: 'Nivells' }).click()
     await fitxa.getByText(/^Opcions avançades/).click()
     const av1 = fitxa.getByRole('group', { name: 'Opcions avançades del nivell 1' })
     await av1.getByRole('button', { name: '+ Afegeix un tipus' }).click()
@@ -329,5 +329,122 @@ test.describe('Consola nova: fitxa del tema', () => {
     await expect(page).toHaveURL(/\/profesorat\/c\/curs\/\d+$/)
     await page.getByRole('region', { name: 'Contingut de 6è de primària' }).getByRole('button', { name: /Medi/ }).waitFor()
     await expect(page.getByRole('link', { name: new RegExp(NOM) })).toHaveCount(0)
+  })
+})
+
+// C4: asistente "Nou tema", "Següents passos" y "Pendent de revisar".
+test.describe('Consola nova: nou tema', () => {
+  test.skip(({ baseURL }) => !/localhost|127\.0\.0\.1/.test(baseURL), 'solo contra el entorno e2e local')
+  test.describe.configure({ mode: 'serial' })
+
+  const sufix = Date.now()
+  const creats = []
+
+  async function obrirAssistent(page) {
+    await page.goto('/profesorat')
+    await page.getByLabel('Contrasenya').fill(PASSWORD)
+    await page.getByRole('button', { name: 'Entra' }).click()
+    await page.waitForURL(/\/profesorat\/c\//)
+    const valor = await page.getByLabel('Curs').getByRole('option', { name: /6è de primària/ }).getAttribute('value')
+    await page.getByLabel('Curs').selectOption(valor)
+    const contingut = page.getByRole('region', { name: 'Contingut de 6è de primària' })
+    const medi = contingut.getByRole('button', { name: /Medi/ })
+    if ((await medi.getAttribute('aria-expanded')) === 'false') await medi.click()
+    await contingut.locator('.assignatura-temes', { hasText: 'Medi' }).getByRole('link', { name: '+ Nou tema' }).click()
+    await expect(page.getByRole('heading', { name: 'Nou tema' })).toBeVisible()
+    await expect(page.getByLabel('Assignatura')).toHaveValue(/\d+/)
+  }
+
+  const idDeLaUrl = (page) => Number(page.url().match(/tema\/(\d+)/)[1])
+
+  test('preguntas tipo test con apartados: se crea en borrador y la ficha guía los pasos', async ({ page }) => {
+    await obrirAssistent(page)
+    // Sin elegir qué se practica, no se crea
+    await page.getByLabel('Nom del tema').fill(`Tema C4 ${sufix}`)
+    await page.getByRole('button', { name: "Crea l'esborrany" }).click()
+    await expect(page.getByText('Tria què es practica.')).toBeVisible()
+
+    await page.getByText('Preguntes tipus test', { exact: true }).click()
+    await page.getByLabel('Apartats (opcional)').fill('Ossos\nMúsculs')
+    await page.getByRole('button', { name: "Crea l'esborrany" }).click()
+    await expect(page.getByRole('heading', { name: new RegExp(`Tema C4 ${sufix}`) })).toBeVisible()
+    creats.push(idDeLaUrl(page))
+
+    const passos = page.getByRole('region', { name: 'Següents passos' })
+    await expect(passos).toContainText('Afegeix preguntes')
+    await expect(passos.locator('li.fet')).toHaveCount(0)
+    await passos.getByRole('button', { name: 'que ho faci un agent' }).click()
+    await expect(passos.locator('pre')).toContainText(`al tema ${creats[0]} («Tema C4 ${sufix}», Medi de 6è de primària)`)
+    await expect(passos.locator('pre')).toContainText('apartats: 1 Ossos, 2 Músculs.')
+
+    // Añadir una pregunta marca el paso
+    await page.getByRole('link', { name: 'Preguntes (0)' }).click()
+    await page.getByRole('button', { name: '+ Afegeix pregunta' }).click()
+    await page.getByLabel('Enunciat').fill('Quants ossos té el cos humà?')
+    await page.getByLabel('Opció 1', { exact: true }).fill('206')
+    await page.getByLabel('Opció 2', { exact: true }).fill('100')
+    await page.getByRole('button', { name: 'Treu l’opció 4' }).click()
+    await page.getByRole('button', { name: 'Treu l’opció 3' }).click()
+    await page.getByRole('button', { name: 'Desa', exact: true }).first().click()
+    await expect(page.getByRole('link', { name: 'Preguntes (1)' })).toBeVisible()
+    await expect(passos.locator('li.fet')).toHaveCount(1)
+  })
+
+  test('Pendent de revisar en Contingut, con enlace a la ficha', async ({ page }) => {
+    await obrirAssistent(page)
+    await page.getByRole('link', { name: '← Contingut' }).click()
+    const pendent = page.getByRole('region', { name: 'Pendent de revisar' })
+    await expect(pendent).toContainText(`Medi › Tema C4 ${sufix} · no publicat`)
+    await pendent.getByRole('link', { name: `Medi › Tema C4 ${sufix}` }).click()
+    await expect(page.getByRole('heading', { name: new RegExp(`Tema C4 ${sufix}`) })).toBeVisible()
+  })
+
+  test('ejercicios generados: se eligen en el catálogo; la dirección repetida se avisa', async ({ page }) => {
+    await obrirAssistent(page)
+    await page.getByLabel('Nom del tema').fill(`Tema C4 ${sufix}`)
+    await page.getByText('Exercicis que es generen sols', { exact: true }).click()
+    await page.getByRole('button', { name: "Crea l'esborrany" }).click()
+    await expect(page.getByText('Tria almenys un tipus d’exercici.')).toBeVisible()
+    await page.getByRole('button', { name: '+ Afegeix un tipus' }).click()
+    await page.getByRole('searchbox').fill('sumes')
+    await page.getByRole('button', { name: 'Afegeix Sumes' }).click()
+    // Mismo nombre → misma dirección que el anterior: error en "Més opcions"
+    await page.getByRole('button', { name: "Crea l'esborrany" }).click()
+    await expect(page.locator('.mes-opcions .camp-error')).toBeVisible()
+    await page.getByLabel('Adreça a la web').fill(`tema-c4-gen-${sufix}`)
+    await page.getByRole('button', { name: "Crea l'esborrany" }).click()
+    await expect(page.getByRole('heading', { name: new RegExp(`Tema C4 ${sufix}`) })).toBeVisible()
+    creats.push(idDeLaUrl(page))
+    await expect(page.getByRole('link', { name: /Preguntes/ })).toHaveCount(0)
+    await page.getByRole('navigation', { name: 'Pestanyes del tema' }).getByRole('link', { name: 'Nivells' }).click()
+    await expect(page.getByRole('article', { name: 'Nivell 1' })).toContainText('Sumes')
+  })
+
+  test('copiar un tema: los mismos niveles y una copia de las preguntas', async ({ page }) => {
+    await obrirAssistent(page)
+    await page.getByLabel('Nom del tema').fill(`Còpia C4 ${sufix}`)
+    await page.getByText('Copiar un tema que ja existeix', { exact: true }).click()
+    const valor = await page.getByLabel('Tema que es copia').getByRole('option', { name: 'Expedient 1492' }).getAttribute('value')
+    await page.getByLabel('Tema que es copia').selectOption(valor)
+    await page.getByRole('button', { name: "Crea l'esborrany" }).click()
+    await expect(page.getByRole('heading', { name: new RegExp(`Còpia C4 ${sufix}`) })).toBeVisible()
+    creats.push(idDeLaUrl(page))
+    const [copia, original] = await Promise.all(
+      [creats.at(-1), Number(valor)].map(async (id) => (await page.request.get(`/api/admin/temes/${id}`)).json()),
+    )
+    expect(copia.nivells).toHaveLength(original.nivells.length)
+    expect(copia.banc.preguntes).toBe(original.banc.preguntes)
+    expect(copia.banc.id).not.toBe(original.banc.id)
+  })
+
+  test.afterAll(async ({ browser }) => {
+    // Se borran los temas de prueba (nadie los ha jugado)
+    const page = await browser.newPage()
+    await page.goto('/profesorat')
+    await page.getByLabel('Contrasenya').fill(PASSWORD)
+    await page.getByRole('button', { name: 'Entra' }).click()
+    await page.waitForURL(/\/profesorat\/c\//)
+    for (const id of creats) await page.request.delete(`/api/admin/modes/${id}`)
+    await page.close()
   })
 })

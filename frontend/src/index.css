@@ -1513,6 +1513,157 @@ button:active,
   border: none;
 }
 
+/* Assistent «Nou tema» */
+.mes-opcions > summary {
+  cursor: pointer;
+  color: var(--color-text-suau);
+  font-weight: 700;
+}
+
+.mes-opcions[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.opcions-tema {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.opcions-tema > legend {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.form-pregunta .targeta-opcio {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: var(--radi);
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.targeta-opcio:hover {
+  border-color: #90caf9;
+}
+
+.targeta-opcio.triada {
+  border-color: #0288d1;
+  background: #e1f5fe;
+}
+
+.targeta-opcio input {
+  position: absolute;
+  opacity: 0;
+}
+
+.targeta-opcio:has(input:focus-visible) {
+  outline: 2px solid #0288d1;
+  outline-offset: 2px;
+}
+
+.opcio-nom {
+  font-weight: 700;
+}
+
+.opcio-exemple {
+  font-size: 0.88rem;
+  color: var(--color-text-suau);
+}
+
+/* Següents passos (fitxa d'un tema sense publicar) */
+.seguents-passos {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radi);
+  background: #e3f2fd;
+}
+
+.seguents-passos h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.seguents-passos ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.seguents-passos li {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.seguents-passos li.fet .pas-text {
+  color: var(--color-text-suau);
+  text-decoration: line-through;
+}
+
+.seguents-passos .marca {
+  width: 1.1rem;
+  color: #2e7d32;
+  font-weight: 700;
+}
+
+.boto-enllac-text {
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: #0277bd;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.boto-enllac-text:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.ordre-agent {
+  margin-top: 0.6rem;
+}
+
+.ordre-agent pre {
+  white-space: pre-wrap;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 0.88rem;
+}
+
+/* Pendent de revisar (Contingut) */
+.pendent-revisar {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radi);
+  background: #fff3cd;
+  color: #6b5400;
+}
+
+.pendent-revisar h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}
+
+.pendent-revisar ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
 .zona-perill {
   padding: 0.75rem 1rem;
   border: 1px solid #ffcdd2;

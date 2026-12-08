@@ -1,6 +1,6 @@
 # Plan: rehacer la consola del profesorado y servidor MCP para agentes de IA
 
-> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. C3 entera hecha (§9). Siguiente: C4, propuesta en §10 (pendiente de acuerdo). Cuentas de profesor (P) al final.
+> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. C3 entera hecha (§9). C4 hecha (§10). Siguiente: C5 (retirar la consola antigua; Alumnes y Administració en la nueva). Cuentas de profesor (P) al final.
 
 Dos retos relacionados:
 - **A. Consola**: hoy no es lo bastante clara para gestionar temas y preguntas. Se propone rehacerla alrededor del **tema**, no de las tablas de la BD.
@@ -178,7 +178,7 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 | **C5** | Retirar la consola antigua; Alumnes en sección propia | C4 |
 | **M3** | (Opcional) recursos y prompts del MCP; OAuth para claude.ai | M2 |
 
-**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → ~~M1~~ → ~~M2~~ → ~~C1b~~ → ~~C2~~ → ~~C3~~ → **C4** → C5 → P (movida al final el 2026-12-08). M3, opcional, cuando haga falta.
+**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → ~~M1~~ → ~~M2~~ → ~~C1b~~ → ~~C2~~ → ~~C3~~ → ~~C4~~ → **C5** → P (movida al final el 2026-12-08). M3, opcional, cuando haga falta.
 
 ## 6. Decisiones
 ### Confirmadas (2026-12-07)
@@ -489,6 +489,32 @@ Cada línea enlaza a su ficha (pestaña Preguntes, filtrada por borradores). Sus
 - `POST /api/admin/temes/:id/copia` (opción e).
 - `GET /api/admin/temes?curs=` ya da todo lo de "Pendent de revisar". El autor de los borradores sale del historial: un campo más, `esborranysDe`.
 
-### Pendientes ❓ (C4)
-1. ❓ **Forma del asistente**: propuesta, **asistente corto (nombre + qué se practica) y "següents passos" en la ficha**. La alternativa es un asistente largo de 5 pasos que también pide preguntas y niveles. Tiene más pantallas, duplica lo que ya hace la ficha y, si se deja a medias, no queda nada guardado.
-2. ❓ **Copiar un tema: ¿y las preguntas?** Propuesta, **copiarlas a un banco nuevo** (con los nombres de los apartados): el tema nuevo es independiente y se puede cambiar sin tocar el original. La alternativa es **compartir el banco**: no se duplica nada, pero cualquier cambio en las preguntas afecta a los dos temas, y eso confunde.
+**Cómo quedó C4 (hecha, 2026-12-08)**:
+- **Asistente** (`frontend/src/pages/profesorat/nova/NouTema.jsx`, ruta `/profesorat/c/curs/<curso>/nou-tema?assignatura=<id>`):
+  - asignatura y nombre; "Més opcions": la dirección (propuesta sola) y el color;
+  - las cinco tarjetas de "Què es practica?", con un ejemplo cada una. "Preguntes tipus test" pide los apartados, uno por línea. "Exercicis que es generen sols" usa el catálogo de C3b (`TipusNivell`). "Copiar" elige un tema del curso;
+  - `Crea l'esborrany` abre la ficha;
+  - los errores salen bajo cada campo: el servidor devuelve `camps` con los nombres del agente (`nom`, `slug`…).
+- Qué crea cada opción: `frontend/src/logic/nouTema.js` (`OPCIONS_TEMA`, `dadesNouTema`), con test.
+- **Següents passos** (`SeguentsPassos.jsx`), en la ficha mientras no está publicado:
+  - preguntas (marcado si hay alguna);
+  - "Què inclou" del nivel 1 (marcado si tiene descripción);
+  - probarlo (se marca al pulsar `Prova'l` y se recuerda en el navegador);
+  - publicarlo.
+
+  "Que ho faci un agent" enseña la orden para Claude Code (`ordreAgent`: id del tema, asignatura, curso, qué preguntas según el formato del banco, apartados, en borrador) con `Copia l'ordre`.
+- **Pendent de revisar** (arriba de Contingut): temas sin publicar o con borradores, con quién los dejó. Enlaza a la ficha, a Preguntes filtrada por borradores (`?estat=esborranys`) si los hay. `llistarTemes` da `banc.esborranysDe` (autores, del historial).
+- **Backend**:
+  - `POST /api/admin/temes`: `creaTema` del MCP con `ACTOR_CONSOLA`; acepta `color` y `apartats`.
+  - `POST /api/admin/temes/:id/copia`: `copiaTema`. Banco nuevo con los apartados, `INSERT … SELECT` de las preguntas (también su estado) y un cambio `importa` con `copiaDe`. Si el tema no se puede crear, se deshace lo creado.
+  - `ErrorValidacio` lleva `camps`.
+  - `temesDelCurs` da el `nivell` del curso.
+- "+ Nou tema" de Contingut ya abre el asistente (no la consola antigua).
+- Tests:
+  - `backend/test/consola-temes.test.js`: crear, errores por campo, copiar e independencia de la copia, `esborranysDe`.
+  - `frontend/src/logic/nouTema.test.js`.
+  - e2e "nou tema" en `e2e/consola-nova.spec.js`: test con apartados y pasos; Pendent de revisar; generados con dirección repetida; copiar. Al final borra sus temas.
+
+### Decisiones de C4 (confirmadas 2026-12-08)
+1. **Asistente corto** (nombre + qué se practica) y "següents passos" en la ficha.
+2. **Copiar un tema copia las preguntas a un banco nuevo** (con los nombres de los apartados): el tema nuevo es independiente.
