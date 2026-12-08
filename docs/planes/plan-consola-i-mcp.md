@@ -1,6 +1,6 @@
 # Plan: rehacer la consola del profesorado y servidor MCP para agentes de IA
 
-> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. C3 entera hecha (§9). C4 hecha (§10). Siguiente: C5 (retirar la consola antigua; Alumnes y Administració en la nueva). Cuentas de profesor (P) al final.
+> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. C3 entera hecha (§9). C4 hecha (§10). Siguiente: C5, propuesta en §11 (pendiente de acuerdo). Cuentas de profesor (P) al final.
 
 Dos retos relacionados:
 - **A. Consola**: hoy no es lo bastante clara para gestionar temas y preguntas. Se propone rehacerla alrededor del **tema**, no de las tablas de la BD.
@@ -519,3 +519,37 @@ Cada línea enlaza a su ficha (pestaña Preguntes, filtrada por borradores). Sus
 ### Decisiones de C4 (confirmadas 2026-12-08)
 1. **Asistente corto** (nombre + qué se practica) y "següents passos" en la ficha.
 2. **Copiar un tema copia las preguntas a un banco nuevo** (con los nombres de los apartados): el tema nuevo es independiente.
+
+## 11. C5: Alumnes, Administració y retirar la consola antigua (propuesta, 2026-12-08)
+
+Objetivo: que la consola nueva haga **todo** lo que hace la antigua y quitar la antigua. Hoy la nueva enlaza a la antigua para Alumnes, Administració y crear asignaturas.
+
+### Qué falta en la nueva (inventario)
+| Hoy, en la antigua | En la nueva (§3.1) |
+|---|---|
+| Asignaturas: crear, editar (nombre, icono, color, activa), ordenar, borrar si está vacía | **Contingut**: "+ Assignatura" y, en la cabecera de cada asignatura, "Edita" (con ↑↓ y borrar si no tiene temas) |
+| Ordenar los modos de una asignatura | **Contingut**: "Ordena" en cada asignatura (↑↓ en cada tema). Hoy la nueva no lo permite |
+| Cursos: crear, editar (nombre, icono, color, dificultad, preguntas por bloque, mayúsculas, celebración, récords del curso, activo), ordenar, borrar si está vacío | **Administració › Cursos** |
+| Àlies de los alumnos de un curso (renombrar, PIN nuevo, borrar) | **Alumnes** (del curso elegido arriba) |
+| Bancos: lista, crear, borrar si está vacío y sin uso | **Administració › Bancs**: los compartidos (con quién) y los que no usa ningún tema (ver ❓2). Los bancos se crean solos con el tema (C4) |
+| Tokens de agente | **Administració › Tokens** (la misma pantalla) |
+| — | **Administració › Historial**: todos los cambios (con enlace a cada tema y "Desfés") |
+| Copia completa (JSON) | **Administració › Còpia** |
+
+Se reutilizan `FormEstructura` (cursos y asignaturas), `LlistaAlies`, `TokensAgent`, la lógica del historial (`historial.js`, `historialAmbDesfer`) y la API de siempre (`/api/admin/cursos`, `/assignatures`, `/modes/:id/mou`, `/alumnes`, `/tokens`, `/export`). Backend nuevo: casi nada (ver ❓2 y el historial global con `potDesfer`).
+
+### Tres entregas
+- **C5a · Contingut completo y Alumnes**:
+  - en Contingut, crear, editar, ordenar y borrar asignaturas, y ordenar los temas;
+  - sección Alumnes con los àlies del curso elegido.
+- **C5b · Administració**: Cursos, Bancs, Tokens, Historial y Còpia, con un menú lateral propio.
+- **C5c · Retirar la consola antigua**:
+  - se borran sus pantallas (`ArbreConsola`, `FitxaCurs`, `FitxaAssignatura`, `FitxaMode`, `FormModo`, `FitxaBanc`, `NouBanc`, `Consola.jsx`) y lo que solo usaban ellas;
+  - las direcciones viejas (`/profesorat/consola/...`) llevan a su sitio en la nueva (❓3);
+  - la vista previa vuelve a la nueva;
+  - los e2e: los que solo entraban por la antigua pasan a entrar por la nueva, y lo que probaba `profesorat.spec.js` de la antigua que no esté ya cubierto se reescribe sobre la nueva.
+
+### Pendientes ❓ (C5)
+1. ❓ **Asignaturas y orden de los temas en Contingut**: propuesta, **en Contingut** (como decía §3.1), con un modo "Ordena" por asignatura para no llenar la lista de flechas. La alternativa es llevarlo todo a Administració.
+2. ❓ **Bancos que ya no usa ningún tema** (p. ej. tras borrar un tema; hoy no se pueden borrar si tienen preguntas): propuesta, en Administració › Bancs, **"Esborra el banc i les seves N preguntes"** con confirmación, solo si ningún tema lo usa. La alternativa es dejarlos para siempre, o poder "adoptarlos" en un tema nuevo.
+3. ❓ **Direcciones viejas** (favoritos, enlaces): propuesta, **redirigir cada una a su equivalente**: un modo a la ficha de su tema, un curso a su Contingut, un banco a Administració › Bancs, el resto a la portada de la consola. La alternativa, más simple, es llevar todo a la portada de la consola nueva.
