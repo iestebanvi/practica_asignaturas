@@ -438,7 +438,9 @@ test.describe('Consola nova: nou tema', () => {
   })
 
   test.afterAll(async ({ browser }) => {
-    // Se borran los temas de prueba (nadie los ha jugado)
+    // Se borran los temas de prueba (nadie los ha jugado). Contra producción
+    // los tests se saltan y no hay nada que borrar (ni hay que entrar).
+    if (creats.length === 0) return
     const page = await browser.newPage()
     await page.goto('/profesorat')
     await page.getByLabel('Contrasenya').fill(PASSWORD)

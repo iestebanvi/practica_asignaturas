@@ -514,6 +514,7 @@ Cada línea enlaza a su ficha (pestaña Preguntes, filtrada por borradores). Sus
   - `backend/test/consola-temes.test.js`: crear, errores por campo, copiar e independencia de la copia, `esborranysDe`.
   - `frontend/src/logic/nouTema.test.js`.
   - e2e "nou tema" en `e2e/consola-nova.spec.js`: test con apartados y pasos; Pendent de revisar; generados con dirección repetida; copiar. Al final borra sus temas.
+- **Desplegada el 2026-12-08** (commit c0ee453; sin migraciones). `make test-e2e-prod` falló al principio por el `afterAll` del e2e nuevo, que entraba (con la contraseña de e2e) aunque contra producción los tests se saltan. Corregido: no hace nada si no ha creado temas. Después, en verde (35).
 
 ### Decisiones de C4 (confirmadas 2026-12-08)
 1. **Asistente corto** (nombre + qué se practica) y "següents passos" en la ficha.
