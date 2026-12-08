@@ -228,12 +228,6 @@ export const GRUPOS_TIPOS = [
   { nombre: 'Del banc de preguntes', tipos: ['problema', 'vocabulario', 'vocabulario-escrito', 'gramatica', 'medi-pregunta', 'medi-test'] },
 ]
 
-// Formatos de banco que piden los tipos elegidos (0, 1 o —si se mezclan
-// mal— varios).
-export function formatosRequeridos(tipos) {
-  return [...new Set(tipos.map((t) => FORMATO_BANCO_TIPO[t]).filter(Boolean))]
-}
-
 export function nombreTipo(tipo) {
   return NOMBRES_TIPOS[tipo] ?? `${tipo} (desconegut)`
 }

@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test'
 import { PASSWORD_E2E as PASSWORD } from './entorno.js'
 
-// Consola: tokens de agente (MCP) y nombres de los apartados de un banco.
+// Consola: tokens de agente (MCP, en Administració) y nombres de los apartados
+// de un banco (pestaña Preguntes del tema).
 test.describe('Consola: tokens i apartats', () => {
   test.skip(({ baseURL }) => !/localhost|127\.0\.0\.1/.test(baseURL), 'solo contra el entorno e2e local')
 
@@ -9,15 +10,12 @@ test.describe('Consola: tokens i apartats', () => {
     await page.goto('/profesorat')
     await page.getByLabel('Contrasenya').fill(PASSWORD)
     await page.getByRole('button', { name: 'Entra' }).click()
-    // Se entra a la consola nueva; estos tests son de la antigua
     await page.waitForURL(/\/profesorat\/c\//)
-    await page.goto('/profesorat/consola')
-    await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
   }
 
   test('crear un token de professor: se enseña una vez con la orden de Claude Code, y se puede revocar', async ({ page }) => {
     await entrar(page)
-    await page.getByRole('link', { name: /Tokens d'agent/ }).click()
+    await page.goto('/profesorat/c/admin/tokens')
     const nom = `Profe e2e ${Date.now()}`
 
     // Sin asignaturas no deja crearlo
@@ -47,10 +45,15 @@ test.describe('Consola: tokens i apartats', () => {
     await expect(page.getByText(token)).toHaveCount(0)
   })
 
-  test('los apartados del banco tienen nombre y salen en la etiqueta de cada pregunta', async ({ page }) => {
+  test('los apartados del banco tienen nombre y agrupan las preguntas', async ({ page }) => {
     await entrar(page)
-    await page.getByRole('navigation', { name: 'Contingut' }).getByRole('link', { name: /Medi: Expedient 1492/ }).click()
-    await expect(page.locator('.etiqueta-tema').first()).toHaveText('1 · Ens situem en el temps')
+    // Pestaña Preguntes de Expedient 1492: las preguntas, agrupadas por apartado
+    const contingut = await (await page.request.get('/api/admin/contingut')).json()
+    const curs = contingut.cursos.find((c) => c.slug === '6-primaria')
+    const tema = curs.asignaturas.flatMap((a) => a.modos).find((m) => m.slug === 'expedient-1492')
+    await page.goto(`/profesorat/c/curs/${curs.id}/tema/${tema.id}/preguntes`)
+    const apartat1 = page.locator('.preguntes-tema h3').first()
+    await expect(apartat1).toContainText('1 · Ens situem en el temps')
 
     await page.getByText('Apartats (8)').click()
     const nom1 = page.getByLabel('Nom de l’apartat 1')
@@ -58,7 +61,7 @@ test.describe('Consola: tokens i apartats', () => {
     await nom1.fill('Etapes i segles')
     await page.locator('.editor-apartats').getByRole('button', { name: 'Desa' }).click()
     await expect(page.locator('.editor-apartats').getByRole('status')).toHaveText('Desat.')
-    await expect(page.locator('.etiqueta-tema').first()).toHaveText('1 · Etapes i segles')
+    await expect(apartat1).toContainText('1 · Etapes i segles')
 
     // Un nombre vacío no se guarda
     await nom1.fill('')
@@ -69,6 +72,6 @@ test.describe('Consola: tokens i apartats', () => {
     await nom1.fill('Ens situem en el temps')
     await page.getByLabel('Nom de l’apartat 2').fill('Un món que canvia')
     await page.locator('.editor-apartats').getByRole('button', { name: 'Desa' }).click()
-    await expect(page.locator('.etiqueta-tema').first()).toHaveText('1 · Ens situem en el temps')
+    await expect(apartat1).toContainText('1 · Ens situem en el temps')
   })
 })

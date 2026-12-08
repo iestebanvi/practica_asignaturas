@@ -6,7 +6,6 @@ import {
   esTipoDeBanco,
   FORMATO_BANCO_TIPO,
   GRUPOS_TIPOS,
-  formatosRequeridos,
   NOMBRES_FORMATOS,
 } from './tiposEjercicio.js'
 // El servidor valida los modos con su propia copia de la lista de tipos.
@@ -46,11 +45,5 @@ describe('tiposEjercicio', () => {
   it('los grupos del formulario contienen cada tipo exactamente una vez', () => {
     const agrupados = GRUPOS_TIPOS.flatMap((g) => g.tipos)
     expect(agrupados.sort()).toEqual(tiposConocidos().sort())
-  })
-
-  it('formatosRequeridos', () => {
-    expect(formatosRequeridos(['suma', 'resta'])).toEqual([])
-    expect(formatosRequeridos(['vocabulario', 'vocabulario-escrito', 'suma'])).toEqual(['traduccio'])
-    expect(formatosRequeridos(['problema', 'gramatica']).sort()).toEqual(['numerica', 'opcio_multiple'])
   })
 })

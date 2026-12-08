@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, Navigate, NavLink, Route, Routes, useMatch, useNavigate } from 'react-router-dom'
+import { Navigate, NavLink, Route, Routes, useMatch, useNavigate } from 'react-router-dom'
 import Pagina from '../../../components/Pagina.jsx'
 import { comprobarSesion, cerrarSesion, obtenerCursosTemes } from '../../../logic/admin.js'
 import { cursPerDefecte, desarCurs, llegirCurs } from '../../../logic/consolaNova.js'
@@ -11,13 +11,11 @@ import AlumnesCurs from './AlumnesCurs.jsx'
 import Administracio from './Administracio.jsx'
 
 export const RUTA_NOVA = '/profesorat/c'
-const ANTIGA = '/profesorat/consola'
 
-// Consola nueva (por temas), fase C2: la de entrada desde C2c; la antigua
-// (/profesorat/consola) sigue enlazada hasta C5c (Alumnes desde C5a,
-// Administració desde C5b).
-// Cabecera con las secciones y el curso; lo que aún no está aquí se abre en
-// la antigua. Ver docs/planes/plan-consola-i-mcp.md §8.
+// Consola del profesorado (por temas). Cabecera con las secciones (Contingut,
+// Alumnes, Administració) y el curso. Desde C5c es la única: las direcciones
+// de la antigua (/profesorat/consola/...) llevan aquí (RedireccioAntiga).
+// Ver docs/planes/plan-consola-i-mcp.md §8–§11.
 export default function ConsolaNova() {
   const navigate = useNavigate()
   const [estado, setEstado] = useState({ estado: 'carregant' })
@@ -67,9 +65,6 @@ export default function ConsolaNova() {
       <div className="consola-capcalera">
         <h1>{T.consola}</h1>
         <div className="consola-capcalera-accions">
-          <Link to={ANTIGA} className="boto-enllac boto-petit boto-secundari">
-            {T.consolaAntiga}
-          </Link>
           {estado.estado === 'ok' && (
             <button className="boto-petit boto-secundari" onClick={salir}>
               {T.tancaSessio}

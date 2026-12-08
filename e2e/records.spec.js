@@ -15,10 +15,7 @@ test.describe('Rècords', () => {
     await page.goto('/profesorat')
     await page.getByLabel('Contrasenya').fill(PASSWORD_E2E)
     await page.getByRole('button', { name: 'Entra' }).click()
-    // Se entra a la consola nueva; estos tests son de la antigua
     await page.waitForURL(/\/profesorat\/c\//)
-    await page.goto('/profesorat/consola')
-    await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
     const contingut = await (await page.request.get('/api/admin/contingut')).json()
     const estimacions = contingut.cursos
       .find((c) => c.slug === '6-primaria')
@@ -100,15 +97,18 @@ test.describe('Rècords', () => {
     await page.goto('/profesorat')
     await page.getByLabel('Contrasenya').fill(PASSWORD_E2E)
     await page.getByRole('button', { name: 'Entra' }).click()
-    // Se entra a la consola nueva; estos tests son de la antigua
     await page.waitForURL(/\/profesorat\/c\//)
-    await page.goto('/profesorat/consola')
-    await page.getByRole('navigation', { name: 'Contingut' }).getByRole('link', { name: /6è de primària/ }).click()
-    const fitxa = page.locator('.consola-fitxa')
+    // Administració › Cursos › Edita 6è
+    const obreCurs = async () => {
+      await page.goto('/profesorat/c/admin/cursos')
+      await page.getByRole('button', { name: 'Edita 6è de primària' }).click()
+      return page.locator('.llista-admin > li', { hasText: '6è de primària' })
+    }
+    let fitxa = await obreCurs()
     const casilla = fitxa.getByLabel(/Mostra els rècords del curs/)
     await expect(casilla).toBeChecked()
     await casilla.uncheck()
-    await fitxa.locator('.form-pregunta').getByRole('button', { name: 'Desa', exact: true }).click()
+    await fitxa.getByRole('button', { name: 'Desa', exact: true }).click()
     await expect(fitxa.getByRole('status')).toHaveText('Desat.')
 
     try {
@@ -118,10 +118,9 @@ test.describe('Rècords', () => {
       await page.goto('/6-primaria/records')
       await expect(page.getByText('No hem trobat aquesta pàgina.')).toBeVisible()
     } finally {
-      await page.goto('/profesorat/consola')
-      await page.getByRole('navigation', { name: 'Contingut' }).getByRole('link', { name: /6è de primària/ }).click()
+      fitxa = await obreCurs()
       await fitxa.getByLabel(/Mostra els rècords del curs/).check()
-      await fitxa.locator('.form-pregunta').getByRole('button', { name: 'Desa', exact: true }).click()
+      await fitxa.getByRole('button', { name: 'Desa', exact: true }).click()
       await expect(fitxa.getByRole('status')).toHaveText('Desat.')
     }
   })

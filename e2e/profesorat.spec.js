@@ -1,10 +1,22 @@
 import { test, expect } from '@playwright/test'
 import { PASSWORD_E2E as PASSWORD } from './entorno.js'
 
-// El backend de los e2e arranca con una contraseña de prueba (ver entorno.js),
-// así que no hace falta la real. Contra producción estos tests se saltan.
+// Consola del profesorado: entrar y salir, las direcciones de la consola
+// antigua (retirada en C5c), editar e importar preguntas en la pestaña
+// Preguntes de un tema, cursos y asignaturas, montar un tema y jugarlo, y la
+// vista previa. El backend de los e2e arranca con una contraseña de prueba
+// (ver entorno.js); contra producción estos tests se saltan.
 test.describe('Consola del professorat', () => {
   test.skip(({ baseURL }) => !/localhost|127\.0\.0\.1/.test(baseURL), 'solo contra el entorno e2e local')
+
+  async function entrar(page) {
+    await page.goto('/profesorat')
+    await page.getByLabel('Contrasenya').fill(PASSWORD)
+    await page.getByRole('button', { name: 'Entra' }).click()
+    await page.waitForURL(/\/profesorat\/c\//)
+  }
+
+  const contingutAdmin = async (page) => (await page.request.get('/api/admin/contingut')).json()
 
   test('se llega desde el pie de inicio; login, consola y cerrar sesión', async ({ page }) => {
     await page.goto('/')
@@ -13,10 +25,11 @@ test.describe('Consola del professorat', () => {
 
     await page.getByLabel('Contrasenya').fill(PASSWORD)
     await page.getByRole('button', { name: 'Entra' }).click()
-    // Desde C2c se entra a la consola nueva (por temas), en el último curso elegido
+    // Se entra en el último curso elegido
     await expect(page).toHaveURL(/\/profesorat\/c\/curs\/\d+$/)
     await expect(page.getByRole('heading', { name: 'Consola del professorat' })).toBeVisible()
     await expect(page.getByText(/Sessió iniciada fins al/)).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Consola antiga' })).toHaveCount(0)
 
     // La sesión se mantiene al recargar, y /profesorat redirige a la consola
     await page.reload()
@@ -24,15 +37,9 @@ test.describe('Consola del professorat', () => {
     await page.goto('/profesorat')
     await expect(page).toHaveURL(/\/profesorat\/c\/curs\/\d+$/)
 
-    // La antigua sigue a un clic, y desde ella se vuelve a la nueva
-    await page.getByRole('link', { name: 'Consola antiga' }).click()
-    await expect(page).toHaveURL(/\/profesorat\/consola$/)
-    await page.getByRole('link', { name: 'Consola nova' }).click()
-    await expect(page).toHaveURL(/\/profesorat\/c\/curs\/\d+$/)
-
     await page.getByRole('button', { name: 'Tanca la sessió' }).click()
     await expect(page).toHaveURL(/\/profesorat$/)
-    await page.goto('/profesorat/consola')
+    await page.goto('/profesorat/c')
     await expect(page).toHaveURL(/\/profesorat$/)
   })
 
@@ -45,146 +52,96 @@ test.describe('Consola del professorat', () => {
     await expect(page.getByLabel('Contrasenya')).toHaveValue('')
   })
 
-  test('sin sesión, cualquier ruta de la consola lleva al login', async ({ page }) => {
-    await page.goto('/profesorat/consola/qualsevol-cosa')
-    await expect(page).toHaveURL(/\/profesorat$/)
-    await expect(page.getByLabel('Contrasenya')).toBeVisible()
+  test('sin sesión, cualquier ruta de la consola (también las antiguas) lleva al login', async ({ page }) => {
+    for (const ruta of ['/profesorat/c/qualsevol-cosa', '/profesorat/c/admin/bancs', '/profesorat/consola/mode/1']) {
+      await page.goto(ruta)
+      await expect(page).toHaveURL(/\/profesorat$/)
+      await expect(page.getByLabel('Contrasenya')).toBeVisible()
+    }
   })
 
   test('la cookie de sesión no es accesible desde JavaScript', async ({ page, context }) => {
-    await page.goto('/profesorat')
-    await page.getByLabel('Contrasenya').fill(PASSWORD)
-    await page.getByRole('button', { name: 'Entra' }).click()
-    await expect(page).toHaveURL(/\/profesorat\/c\/curs\/\d+$/)
-
+    await entrar(page)
     expect(await page.evaluate(() => document.cookie)).not.toContain('sessio_professorat')
     const cookie = (await context.cookies()).find((c) => c.name === 'sessio_professorat')
     expect(cookie).toMatchObject({ httpOnly: true, sameSite: 'Strict', path: '/api/admin' })
   })
 
-  test.describe('consola de solo lectura', () => {
-    async function entrar(page) {
-      await page.goto('/profesorat')
-      await page.getByLabel('Contrasenya').fill(PASSWORD)
-      await page.getByRole('button', { name: 'Entra' }).click()
-      // Se entra a la consola nueva; estos tests son de la antigua
-      await page.waitForURL(/\/profesorat\/c\//)
-      await page.goto('/profesorat/consola')
-      await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
+  test('las direcciones de la consola antigua llevan a su sitio en la nueva', async ({ page }) => {
+    await entrar(page)
+    const contingut = await contingutAdmin(page)
+    const curs = contingut.cursos.find((c) => c.slug === '6-primaria')
+    const medi = curs.asignaturas.find((a) => a.slug === 'medi')
+    const tema = medi.modos.find((m) => m.slug === 'expedient-1492')
+    const casos = [
+      ['/profesorat/consola', /\/profesorat\/c\/curs\/\d+$/],
+      [`/profesorat/consola/curs/${curs.id}`, new RegExp(`/profesorat/c/curs/${curs.id}$`)],
+      [`/profesorat/consola/assignatura/${medi.id}`, new RegExp(`/profesorat/c/curs/${curs.id}$`)],
+      [`/profesorat/consola/mode/${tema.id}`, new RegExp(`/profesorat/c/curs/${curs.id}/tema/${tema.id}$`)],
+      [`/profesorat/consola/banc/${tema.bancoId}`, /\/profesorat\/c\/admin\/bancs$/],
+      ['/profesorat/consola/tokens', /\/profesorat\/c\/admin\/tokens$/],
+      ['/profesorat/consola/curs/nou', /\/profesorat\/c\/admin\/cursos$/],
+      ['/profesorat/consola/mode/999999', /\/profesorat\/c\/curs\/\d+$/],
+    ]
+    for (const [antiga, nova] of casos) {
+      await page.goto(antiga)
+      await expect(page, antiga).toHaveURL(nova)
     }
+    await expect(page.getByRole('region', { name: /^Contingut de / })).toBeVisible()
 
-    test('muestra el resumen y el árbol de cursos, asignaturas, modos y bancos', async ({ page }) => {
-      await entrar(page)
-      // Los números varían: otros tests crean cursos, modos y bancos en paralelo
-      await expect(page.getByText(/\d+ cursos · \d+ modes · \d+ bancs · \d+ preguntes/)).toBeVisible()
-      const arbre = page.getByRole('navigation', { name: 'Contingut' })
-      await expect(arbre.getByRole('heading', { name: /6è de primària/ })).toBeVisible()
-      await expect(arbre.getByRole('heading', { name: /Anglès/ })).toBeVisible()
-      // Los cursos inactivos se ven, marcados (el de prueba del entorno e2e)
-      await expect(arbre.getByRole('heading', { name: /Curs inactiu E2E/ })).toContainText('inactiu')
-      await expect(arbre.getByRole('link', { name: /Vocabulari anglès \(6è\)/ })).toContainText('157/157')
-    })
-
-    test('árbol plegable: asignaturas cerradas, se abren y se recuerda; lo que se ve se abre solo', async ({ page }) => {
-      await entrar(page)
-      const arbre = page.getByRole('navigation', { name: 'Contingut' })
-      const angles = arbre.getByRole('button', { name: 'Desplega Anglès' })
-      await expect(angles).toHaveAttribute('aria-expanded', 'false')
-      await expect(arbre.getByRole('link', { name: 'Vocabulari escrit' })).toHaveCount(0)
-
-      await angles.click()
-      await expect(arbre.getByRole('button', { name: 'Plega Anglès' })).toHaveAttribute('aria-expanded', 'true')
-      await expect(arbre.getByRole('link', { name: 'Vocabulari escrit' })).toBeVisible()
-      await page.reload()
-      await expect(arbre.getByRole('link', { name: 'Vocabulari escrit' })).toBeVisible()
-
-      await arbre.getByRole('button', { name: 'Plega-ho tot', exact: true }).click()
-      await expect(arbre.getByRole('link', { name: 'Vocabulari escrit' })).toHaveCount(0)
-      await expect(arbre.getByRole('link', { name: /Anglès/ })).toHaveCount(0)
-
-      // Al abrir un modo por su dirección, se despliegan su curso y su asignatura
-      const contingut = await (await page.request.get('/api/admin/contingut')).json()
-      const modo = contingut.cursos.flatMap((c) => c.asignaturas).flatMap((a) => a.modos).find((m) => m.slug === 'vocabulari-escrit')
-      await page.goto(`/profesorat/consola/mode/${modo.id}`)
-      await expect(arbre.getByRole('link', { name: 'Vocabulari escrit' })).toHaveClass(/active/)
-
-      await arbre.getByRole('button', { name: 'Desplega-ho tot' }).click()
-      await expect(arbre.getByRole('link', { name: /Potències/ })).toBeVisible()
-    })
-
-    test('ficha de modo → su banco → tabla con todas las preguntas', async ({ page }) => {
-      await entrar(page)
-      const arbre = page.getByRole('navigation', { name: 'Contingut' })
-      await arbre.getByRole('button', { name: 'Desplega Anglès' }).first().click()
-      await arbre.getByRole('link', { name: 'Vocabulari escrit' }).click()
-
-      const fitxa = page.locator('.consola-fitxa')
-      await expect(fitxa.getByRole('heading', { name: 'Vocabulari escrit' })).toBeVisible()
-      await expect(fitxa.getByText('/6-primaria/angles/vocabulari-escrit')).toBeVisible()
-      await expect(fitxa.getByText('Vocabulari, escriure (del banc)')).toBeVisible()
-      await expect(arbre.getByRole('link', { name: 'Vocabulari escrit' })).toHaveClass(/active/)
-
-      await fitxa.getByRole('link', { name: /Vocabulari anglès \(6è\)/ }).click()
-      await expect(page).toHaveURL(/\/profesorat\/consola\/banc\/\d+$/)
-      await expect(fitxa.getByText('Traducció (anglès → català)')).toBeVisible()
-      await expect(fitxa.getByText('157 actives de 157')).toBeVisible()
-      await expect(fitxa.locator('tbody tr')).toHaveCount(157)
-      // Los dos modos que comparten el banco
-      await expect(fitxa.getByRole('link', { name: /Anglès › Vocabulari$/ })).toBeVisible()
-      await expect(fitxa.getByRole('link', { name: /Anglès › Vocabulari escrit$/ })).toBeVisible()
-    })
-
-    test('lo inactivo aparece en el árbol, marcado como inactiu', async ({ page }) => {
-      // Se simula con la respuesta de la API (los e2e corren en paralelo sobre
-      // el mismo esquema: desactivar algo de verdad afectaría a otros tests).
-      await page.route('**/api/admin/contingut', async (route) => {
-        const contenido = await (await route.fetch()).json()
-        contenido.cursos.find((c) => c.slug === '6-primaria').asignaturas[0].modos.find((m) => m.slug === 'potencies').activo = false
-        await route.fulfill({ json: contenido })
-      })
-      await entrar(page)
-      await page.getByRole('navigation', { name: 'Contingut' }).getByRole('button', { name: 'Desplega Matemàtiques' }).last().click()
-      const potencies = page.getByRole('navigation', { name: 'Contingut' }).getByRole('link', { name: /Potències/ })
-      await expect(potencies).toContainText('inactiu')
-      await potencies.click()
-      await expect(page.locator('.consola-fitxa').getByLabel('Actiu (visible per als alumnes)')).not.toBeChecked()
-      // Un modo inactivo no ofrece el enlace a la web (los alumnos no lo ven)
-      await expect(page.getByRole('link', { name: 'Obre a la web ↗' })).toHaveCount(0)
-    })
-
-    test('un banco o modo inexistente muestra un aviso, sin romper la consola', async ({ page }) => {
-      await entrar(page)
-      await page.goto('/profesorat/consola/banc/999999')
-      await expect(page.getByText('Aquest banc no existeix.')).toBeVisible()
-      await page.goto('/profesorat/consola/mode/999999')
-      await expect(page.getByText('Aquest mode no existeix.')).toBeVisible()
-      await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
-    })
+    // Un tema que no existe: aviso, sin romper la consola
+    await page.goto(`/profesorat/c/curs/${curs.id}/tema/999999`)
+    await expect(page.getByText('Aquest tema no existeix.')).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'Seccions de la consola' })).toBeVisible()
   })
 
-  test.describe('editar preguntas (solo sobre los bancos de prueba E2E)', () => {
+  // Sobre los bancos de prueba E2E: cada uno, en un tema de un curso de prueba
+  // (inactivo), y se edita en la pestaña Preguntes del tema.
+  test.describe('editar e importar preguntas (bancos de prueba E2E)', () => {
     // En serie: comparten bancos y cuentan preguntas.
     test.describe.configure({ mode: 'serial' })
+    const temes = {} // slug del banco → ruta de la pestaña Preguntes
 
-    async function abrirBanco(page, nombre) {
-      await page.goto('/profesorat')
-      await page.getByLabel('Contrasenya').fill(PASSWORD)
-      await page.getByRole('button', { name: 'Entra' }).click()
-      // Se entra a la consola nueva; estos tests son de la antigua
-      await page.waitForURL(/\/profesorat\/c\//)
-      await page.goto('/profesorat/consola')
-      await page.getByRole('navigation', { name: 'Contingut' }).getByRole('link', { name: new RegExp(nombre) }).click()
-      await expect(page.locator('.consola-fitxa').getByRole('heading', { name: nombre })).toBeVisible()
-      return page.locator('.consola-fitxa')
+    test('preparar: un tema para cada banco E2E', async ({ page }) => {
+      await entrar(page)
+      const api = async (ruta, data) => {
+        const res = await page.request.post(`/api/admin${ruta}`, { data })
+        expect(res.ok(), ruta).toBe(true)
+        return res.json()
+      }
+      const contingut = await contingutAdmin(page)
+      const banc = (slug) => contingut.bancos.find((b) => b.slug === slug).id
+      const curs = await api('/cursos', { nombre: 'Preguntes E2E', slug: `preguntes-e2e-${Date.now()}` })
+      const asig = await api(`/cursos/${curs.id}/assignatures`, { nombre: 'Bancs', slug: 'bancs' })
+      for (const [slug, tipus] of [
+        ['e2e-traduccio', 'vocabulario'],
+        ['e2e-numerica', 'problema'],
+        ['e2e-opcions', 'gramatica'],
+        ['e2e-importar', 'gramatica'],
+      ]) {
+        const modo = await api(`/assignatures/${asig.id}/modes`, { nombre: slug, slug, operaciones: [tipus], bancoId: banc(slug) })
+        temes[slug] = `/profesorat/c/curs/${curs.id}/tema/${modo.id}/preguntes`
+      }
+      // El vocabulario de 6è (157 palabras), para el buscador
+      const curs6 = contingut.cursos.find((c) => c.slug === '6-primaria')
+      const vocabulari = curs6.asignaturas.flatMap((a) => a.modos).find((m) => m.slug === 'vocabulari')
+      temes.vocabulari = `/profesorat/c/curs/${curs6.id}/tema/${vocabulari.id}/preguntes`
+    })
+
+    async function obrir(page, clau) {
+      await entrar(page)
+      await page.goto(temes[clau])
+      const fitxa = page.locator('.fitxa-tema')
+      await expect(fitxa.locator('.preguntes-tema')).toBeVisible()
+      return fitxa
     }
-    const fila = (fitxa, texto) => fitxa.locator('tbody tr', { hasText: texto })
-    const publicas = async (request, slug) =>
-      (await (await request.get(`/api/bancos/${slug}/preguntas`)).json()).preguntas
+    const fila = (fitxa, texto) => fitxa.locator('.pregunta-item', { hasText: texto })
+    const formulari = (fitxa) => fitxa.locator('.form-pregunta')
+    const publicas = async (request, slug) => (await (await request.get(`/api/bancos/${slug}/preguntas`)).json()).preguntas
 
-    test('traducción: añadir una palabra (con aviso si lleva "/") y verla en la API de alumnos y en el menú', async ({ page, request }) => {
-      const fitxa = await abrirBanco(page, 'E2E traducció')
-      const menu = page.getByRole('navigation', { name: 'Contingut' }).getByRole('link', { name: /E2E traducció/ })
-      await expect(menu).toContainText('2/2')
+    test('traducción: añadir una palabra (con aviso si lleva "/") y verla en la API de alumnos', async ({ page, request }) => {
+      const fitxa = await obrir(page, 'e2e-traduccio')
+      await expect(fitxa.getByRole('link', { name: 'Preguntes (2)' })).toBeVisible()
 
       await fitxa.getByRole('button', { name: '+ Afegeix pregunta' }).click()
       await fitxa.getByLabel('Paraula en anglès').fill('CAT/S')
@@ -192,58 +149,58 @@ test.describe('Consola del professorat', () => {
       await fitxa.getByLabel('Paraula en anglès').fill('CAT')
       await expect(fitxa.getByText(/no sortirà a «Vocabulari escrit»/)).toHaveCount(0)
       await fitxa.getByLabel('Traducció al català').fill('gat, moix')
-      await fitxa.locator('.form-pregunta').getByRole('button', { name: 'Desa', exact: true }).click()
+      await formulari(fitxa).getByRole('button', { name: 'Desa', exact: true }).click()
 
       await expect(fila(fitxa, 'CAT')).toContainText('gat, moix')
-      await expect(menu).toContainText('3/3')
+      await expect(fitxa.getByRole('link', { name: 'Preguntes (3)' })).toBeVisible()
       expect((await publicas(request, 'e2e-traduccio')).map((p) => p.enunciado)).toContain('CAT')
     })
 
     test('numérica: el servidor rechaza una respuesta que no es un número, y acepta la coma decimal', async ({ page }) => {
-      const fitxa = await abrirBanco(page, 'E2E numèrica')
+      const fitxa = await obrir(page, 'e2e-numerica')
       await fitxa.getByRole('button', { name: '+ Afegeix pregunta' }).click()
       await fitxa.getByLabel('Enunciat del problema').fill('La meitat de 7?')
       await fitxa.getByLabel('Resposta (número)').fill('tres i mig')
-      await fitxa.locator('.form-pregunta').getByRole('button', { name: 'Desa', exact: true }).click()
-      await expect(fitxa.getByRole('alert')).toHaveText('La resposta ha de ser un número.')
+      await formulari(fitxa).getByRole('button', { name: 'Desa', exact: true }).click()
+      await expect(formulari(fitxa).getByRole('alert')).toHaveText('La resposta ha de ser un número.')
 
       await fitxa.getByLabel('Resposta (número)').fill('3,5')
-      await fitxa.locator('.form-pregunta').getByRole('button', { name: 'Desa', exact: true }).click()
+      await formulari(fitxa).getByRole('button', { name: 'Desa', exact: true }).click()
       await expect(fila(fitxa, 'La meitat de 7?')).toContainText('3.5')
     })
 
     test('opción múltiple: editar opciones y marcar la correcta con el círculo', async ({ page, request }) => {
-      const fitxa = await abrirBanco(page, 'E2E opcions')
+      const fitxa = await obrir(page, 'e2e-opcions')
       await fila(fitxa, 'There ___ a castle.').getByRole('button', { name: 'Edita' }).click()
       await fitxa.getByRole('button', { name: '+ opció' }).click()
       await fitxa.getByLabel('Opció 3', { exact: true }).fill('were')
       await fitxa.getByLabel('L’opció 3 és la correcta').check()
-      await fitxa.locator('.form-pregunta').getByRole('button', { name: 'Desa', exact: true }).click()
+      await formulari(fitxa).getByRole('button', { name: 'Desa', exact: true }).click()
 
-      await expect(fila(fitxa, 'There ___ a castle.')).toContainText('is · are · were')
+      await expect(fila(fitxa, 'There ___ a castle.')).toContainText('✔ were · is · are')
       const [pregunta] = await publicas(request, 'e2e-opcions')
       expect(pregunta).toMatchObject({ respuesta: 'were', opciones: ['is', 'are', 'were'] })
 
       // Opciones repetidas: error del servidor, no se guarda
       await fila(fitxa, 'There ___ a castle.').getByRole('button', { name: 'Edita' }).click()
       await fitxa.getByLabel('Opció 2', { exact: true }).fill('is')
-      await fitxa.locator('.form-pregunta').getByRole('button', { name: 'Desa', exact: true }).click()
-      await expect(fitxa.getByRole('alert')).toHaveText('Hi ha opcions repetides.')
+      await formulari(fitxa).getByRole('button', { name: 'Desa', exact: true }).click()
+      await expect(formulari(fitxa).getByRole('alert')).toHaveText('Hi ha opcions repetides.')
       await fitxa.getByRole('button', { name: 'Cancel·la' }).click()
-      await expect(fila(fitxa, 'There ___ a castle.')).toContainText('is · are · were')
+      await expect(fila(fitxa, 'There ___ a castle.')).toContainText('✔ were · is · are')
     })
 
     test('solo se edita una cosa a la vez: abrir "Edita" cierra el formulario de pregunta nueva', async ({ page }) => {
-      const fitxa = await abrirBanco(page, 'E2E opcions')
+      const fitxa = await obrir(page, 'e2e-opcions')
       await fitxa.getByRole('button', { name: '+ Afegeix pregunta' }).click()
       await expect(fitxa.locator('.pregunta-nova')).toBeVisible()
       await fila(fitxa, 'There ___ a castle.').getByRole('button', { name: 'Edita' }).click()
       await expect(fitxa.locator('.pregunta-nova')).toHaveCount(0)
-      await expect(fitxa.locator('.form-pregunta')).toHaveCount(1)
+      await expect(formulari(fitxa)).toHaveCount(1)
     })
 
     test('desactivar oculta la pregunta a los alumnos; borrar pide confirmación', async ({ page, request }) => {
-      const fitxa = await abrirBanco(page, 'E2E traducció')
+      const fitxa = await obrir(page, 'e2e-traduccio')
       await fila(fitxa, 'HOUSE').getByRole('button', { name: 'Desactiva' }).click()
       await expect(fila(fitxa, 'HOUSE')).toContainText('inactiva')
       expect((await publicas(request, 'e2e-traduccio')).map((p) => p.enunciado)).not.toContain('HOUSE')
@@ -262,35 +219,18 @@ test.describe('Consola del professorat', () => {
     })
 
     test('el buscador filtra por enunciado, respuesta u opciones, sin distinguir acentos', async ({ page }) => {
-      const fitxa = await abrirBanco(page, 'Vocabulari anglès')
-      await expect(fitxa.locator('tbody tr')).toHaveCount(157)
+      const fitxa = await obrir(page, 'vocabulari')
+      await expect(fitxa.locator('.pregunta-item')).toHaveCount(157)
       await fitxa.getByLabel('Cerca…').fill('ESMORZAR')
-      await expect(fitxa.locator('tbody tr')).toHaveCount(1)
-      await expect(fitxa.locator('tbody tr')).toContainText('BREAKFAST')
+      await expect(fitxa.locator('.pregunta-item')).toHaveCount(1)
+      await expect(fitxa.locator('.pregunta-item')).toContainText('BREAKFAST')
       await fitxa.getByLabel('Cerca…').fill('zzzz')
       await expect(fitxa.getByText('Cap pregunta coincideix amb la cerca.')).toBeVisible()
     })
-  })
 
-  test.describe('importar y exportar (sobre el banco de prueba E2E importar)', () => {
-    test.describe.configure({ mode: 'serial' })
-
-    async function abrirBanco(page, nombre) {
-      await page.goto('/profesorat')
-      await page.getByLabel('Contrasenya').fill(PASSWORD)
-      await page.getByRole('button', { name: 'Entra' }).click()
-      // Se entra a la consola nueva; estos tests son de la antigua
-      await page.waitForURL(/\/profesorat\/c\//)
-      await page.goto('/profesorat/consola')
-      await page.getByRole('navigation', { name: 'Contingut' }).getByRole('link', { name: new RegExp(nombre) }).click()
-      await expect(page.locator('.consola-fitxa').getByRole('heading', { name: nombre })).toBeVisible()
-      return page.locator('.consola-fitxa')
-    }
-
-    test('pegar → revisar (correctas, errores y repetidas) → importar como inactivas', async ({ page, request }) => {
-      const fitxa = await abrirBanco(page, 'E2E importar')
-      const menu = page.getByRole('navigation', { name: 'Contingut' }).getByRole('link', { name: /E2E importar/ })
-      await expect(menu).toContainText('1/1')
+    test('importar: pegar → revisar (correctas, errores y repetidas) → importar como inactivas', async ({ page, request }) => {
+      const fitxa = await obrir(page, 'e2e-importar')
+      await expect(fitxa.getByRole('link', { name: 'Preguntes (1)' })).toBeVisible()
 
       await fitxa.getByRole('button', { name: 'Importa', exact: true }).click()
       const panel = fitxa.getByRole('region', { name: 'Importa preguntes' })
@@ -320,37 +260,37 @@ test.describe('Consola del professorat', () => {
       await panel.getByRole('button', { name: 'Importa 2 preguntes' }).click()
       await expect(fitxa.getByRole('status')).toHaveText('S’han importat 2 preguntes.')
       await expect(fitxa.getByRole('region', { name: 'Importa preguntes' })).toHaveCount(0)
-      await expect(fitxa.locator('tbody tr', { hasText: 'There ___ two dogs.' })).toContainText('inactiva')
-      await expect(menu).toContainText('1/3')
+      await expect(fila(fitxa, 'There ___ two dogs.')).toContainText('inactiva')
+      await expect(fitxa.getByRole('link', { name: 'Preguntes (3)' })).toBeVisible()
 
       const { preguntas } = await (await request.get('/api/bancos/e2e-importar/preguntas')).json()
       expect(preguntas.map((p) => p.enunciado)).toEqual(['There ___ a castle.'])
     })
 
     test('importar desde un fichero', async ({ page }) => {
-      const fitxa = await abrirBanco(page, 'E2E importar')
+      const fitxa = await obrir(page, 'e2e-importar')
       await fitxa.getByRole('button', { name: 'Importa', exact: true }).click()
       const panel = fitxa.getByRole('region', { name: 'Importa preguntes' })
       await panel.getByLabel('O tria un fitxer').setInputFiles({
         name: 'preguntes.csv',
         mimeType: 'text/csv',
-        buffer: Buffer.from('\uFEFFThere ___ a river.;was;were;is\r\n', 'utf-8'),
+        buffer: Buffer.from('﻿There ___ a river.;was;were;is\r\n', 'utf-8'),
       })
       await expect(panel.getByLabel('Text a importar')).toHaveValue(/There ___ a river\./)
       await panel.getByRole('button', { name: 'Revisa' }).click()
       await panel.getByRole('button', { name: 'Importa 1 pregunta' }).click()
-      await expect(fitxa.locator('tbody tr', { hasText: 'There ___ a river.' })).toContainText('was · were · is')
+      await expect(fila(fitxa, 'There ___ a river.')).toContainText('✔ was · were · is')
     })
 
     test('descargar el CSV del banco y la copia completa en JSON', async ({ page }) => {
-      const fitxa = await abrirBanco(page, 'E2E importar')
+      const fitxa = await obrir(page, 'e2e-importar')
       const [csv] = await Promise.all([page.waitForEvent('download'), fitxa.getByRole('link', { name: 'Descarrega CSV' }).click()])
       expect(csv.suggestedFilename()).toBe('e2e-importar.csv')
       const contenidoCsv = (await import('node:fs')).readFileSync(await csv.path(), 'utf-8')
       expect(contenidoCsv).toContain('enunciat;correcta;incorrecta;incorrecta')
       expect(contenidoCsv).toContain('There ___ a river.;was;were;is')
 
-      await page.goto('/profesorat/consola')
+      await page.goto('/profesorat/c/admin/copia')
       const [json] = await Promise.all([
         page.waitForEvent('download'),
         page.getByRole('link', { name: 'Descarrega còpia completa (JSON)' }).click(),
@@ -361,60 +301,52 @@ test.describe('Consola del professorat', () => {
     })
   })
 
-  test.describe('cursos y asignaturas (solo cursos de prueba creados aquí)', () => {
+  // Lo que ven los alumnos al crear un curso y una asignatura (el resto de
+  // Cursos y de las asignaturas en Contingut está en consola-nova.spec.js).
+  test.describe('cursos y asignaturas: lo que ven los alumnos', () => {
     test.describe.configure({ mode: 'serial' })
+    const SLUG = `prova-e2e-${Date.now()}`
 
-    async function entrar(page) {
-      await page.goto('/profesorat')
-      await page.getByLabel('Contrasenya').fill(PASSWORD)
-      await page.getByRole('button', { name: 'Entra' }).click()
-      // Se entra a la consola nueva; estos tests son de la antigua
-      await page.waitForURL(/\/profesorat\/c\//)
-      await page.goto('/profesorat/consola')
-      await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
-      return page.locator('.consola-fitxa')
+    // "ambSessio": ya se ha entrado antes en el mismo test
+    async function cursos(page, { ambSessio = false } = {}) {
+      if (!ambSessio) await entrar(page)
+      await page.goto('/profesorat/c/admin/cursos')
+      return page.locator('.admin-pantalla')
     }
-    const menu = (page) => page.getByRole('navigation', { name: 'Contingut' })
 
-    test('crear un curso: se propone la adreça, se crea inactivo y los alumnos no lo ven', async ({ page }) => {
-      const fitxa = await entrar(page)
-      await menu(page).getByRole('link', { name: '+ Nou curs' }).click()
-      await fitxa.getByLabel('Nom', { exact: true }).fill('Prova E2E')
-      await expect(fitxa.getByLabel('Adreça (part de la URL)')).toHaveValue('prova-e2e')
-      await fitxa.getByLabel('Icona (un emoji)').fill('🧪')
-      await fitxa.getByRole('radio', { name: 'Fàcil' }).check()
-      await fitxa.getByLabel('Tot en majúscules').check()
-      await fitxa.getByRole('button', { name: 'Crea' }).click()
+    test('crear un curso: se propone la adreça (la repetida o reservada se rechaza), se crea inactivo y los alumnos no lo ven', async ({ page }) => {
+      const pantalla = await cursos(page)
+      await pantalla.getByRole('button', { name: '+ Nou curs' }).click()
+      await pantalla.getByLabel('Nom', { exact: true }).fill('Prova E2E')
+      await expect(pantalla.getByLabel('Adreça (part de la URL)')).toHaveValue('prova-e2e')
+      await pantalla.getByLabel('Adreça (part de la URL)').fill('6-primaria')
+      await pantalla.getByRole('button', { name: 'Crea', exact: true }).click()
+      await expect(pantalla.getByRole('alert')).toHaveText('Ja hi ha un element amb aquesta adreça.')
+      await pantalla.getByLabel('Adreça (part de la URL)').fill('profesorat')
+      await pantalla.getByRole('button', { name: 'Crea', exact: true }).click()
+      await expect(pantalla.getByRole('alert')).toContainText('reservat')
 
-      await expect(page).toHaveURL(/\/profesorat\/consola\/curs\/\d+$/)
-      await expect(fitxa.getByRole('heading', { name: '🧪 Prova E2E' })).toBeVisible()
-      await expect(fitxa.getByText('/prova-e2e')).toBeVisible()
-      await expect(menu(page).getByRole('link', { name: /Prova E2E/ })).toContainText('inactiu')
+      await pantalla.getByLabel('Adreça (part de la URL)').fill(SLUG)
+      await pantalla.getByLabel('Icona (un emoji)').fill('🧪')
+      await pantalla.getByRole('radio', { name: 'Fàcil' }).check()
+      await pantalla.getByLabel('Tot en majúscules').check()
+      await pantalla.getByRole('button', { name: 'Crea', exact: true }).click()
+      const fila = pantalla.locator('.llista-admin > li', { hasText: 'Prova E2E' })
+      await expect(fila).toContainText('inactiu')
+      await expect(fila.getByText(`/${SLUG}`)).toBeVisible()
 
       await page.goto('/')
       await expect(page.getByRole('link', { name: /6è de primària/ })).toBeVisible()
       await expect(page.getByRole('link', { name: /Prova E2E/ })).toHaveCount(0)
     })
 
-    test('una adreça repetida o reservada se rechaza en el propio campo', async ({ page }) => {
-      const fitxa = await entrar(page)
-      await menu(page).getByRole('link', { name: '+ Nou curs' }).click()
-      await fitxa.getByLabel('Nom', { exact: true }).fill('Un altre')
-      await fitxa.getByLabel('Adreça (part de la URL)').fill('6-primaria')
-      await fitxa.getByRole('button', { name: 'Crea' }).click()
-      await expect(fitxa.getByRole('alert')).toHaveText('Ja hi ha un element amb aquesta adreça.')
-      await fitxa.getByLabel('Adreça (part de la URL)').fill('profesorat')
-      await fitxa.getByRole('button', { name: 'Crea' }).click()
-      await expect(fitxa.getByRole('alert')).toContainText('reservat')
-    })
-
-    test('activar el curso: aviso de que no tiene asignaturas, y aparece en el inicio con ese mensaje', async ({ page }) => {
-      const fitxa = await entrar(page)
-      await menu(page).getByRole('link', { name: /Prova E2E/ }).click()
-      await fitxa.getByLabel('Actiu (visible per als alumnes)').check()
-      await fitxa.locator('.form-pregunta').getByRole('button', { name: 'Desa', exact: true }).click()
-      await expect(fitxa.getByRole('status')).toHaveText('Desat.')
-      await expect(fitxa.getByText(/no té cap assignatura activa/)).toBeVisible()
+    test('activarlo sin asignaturas: sale en el inicio con ese aviso, en majúsculas', async ({ page }) => {
+      const pantalla = await cursos(page)
+      await pantalla.getByRole('button', { name: 'Edita Prova E2E' }).click()
+      const fila = pantalla.locator('.llista-admin > li', { hasText: 'Prova E2E' })
+      await fila.getByLabel('Actiu (visible per als alumnes)').check()
+      await fila.getByRole('button', { name: 'Desa', exact: true }).click()
+      await expect(fila.getByRole('status')).toHaveText('Desat.')
 
       await page.goto('/')
       await page.getByRole('link', { name: /Prova E2E/ }).click()
@@ -423,193 +355,121 @@ test.describe('Consola del professorat', () => {
       await expect(page.locator('.app')).toHaveClass(/peque/)
     })
 
-    test('añadir una asignatura activa: aparece en el curso, todavía sin modos', async ({ page }) => {
-      const fitxa = await entrar(page)
-      await menu(page).getByRole('link', { name: /Prova E2E/ }).click()
-      await fitxa.getByRole('button', { name: '+ Nova assignatura' }).click()
-      await fitxa.getByLabel('Nom', { exact: true }).last().fill('Música')
-      await expect(fitxa.getByLabel('Adreça (part de la URL)')).toHaveValue('musica')
-      await fitxa.getByLabel('Actiu (visible per als alumnes)').last().check()
-      await fitxa.getByRole('button', { name: 'Crea' }).click()
+    test('una asignatura activa sin temas: los alumnos ven que aún no hay ejercicios; después se borra todo', async ({ page }) => {
+      const pantalla = await cursos(page)
+      await pantalla.locator('.llista-admin > li', { hasText: 'Prova E2E' }).getByRole('link', { name: 'Contingut' }).click()
+      const contingut = page.getByRole('region', { name: 'Contingut de Prova E2E' })
+      await contingut.getByRole('button', { name: '+ Nova assignatura' }).click()
+      await contingut.getByLabel('Nom', { exact: true }).fill('Música')
+      await expect(contingut.getByLabel('Adreça (part de la URL)')).toHaveValue('musica')
+      await contingut.getByLabel('Actiu (visible per als alumnes)').check()
+      await contingut.getByRole('button', { name: 'Crea', exact: true }).click()
+      await expect(contingut.getByRole('button', { name: /Música/ })).toBeVisible()
 
-      await expect(page).toHaveURL(/\/profesorat\/consola\/assignatura\/\d+$/)
-      await expect(fitxa.getByText(/no té cap mode actiu/)).toBeVisible()
-      await expect(fitxa.getByRole('button', { name: 'Esborra l’assignatura' })).toBeEnabled()
-
-      await page.goto('/prova-e2e')
+      await page.goto(`/${SLUG}`)
       await page.getByRole('link', { name: /Música/i }).click()
       await expect(page.getByText(/Encara no hi ha exercicis en aquesta assignatura/i)).toBeVisible()
+
+      // Borrar: primero la asignatura, después el curso
+      const curs = await cursos(page, { ambSessio: true })
+      await curs.getByRole('button', { name: 'Edita Prova E2E' }).click()
+      const fila = curs.locator('.llista-admin > li', { hasText: 'Prova E2E' })
+      await expect(fila.getByRole('button', { name: 'Esborra el curs' })).toBeDisabled()
+      await fila.getByRole('link', { name: 'Contingut' }).click()
+      const bloc = contingut.locator('.assignatura-temes', { has: page.getByRole('button', { name: /Música/ }) })
+      await bloc.getByRole('button', { name: 'Edita l’assignatura' }).click()
+      await bloc.getByRole('button', { name: 'Esborra l’assignatura' }).click()
+      await bloc.getByRole('button', { name: 'Sí, esborra' }).click()
+      await expect(contingut).toContainText('Aquest curs encara no té assignatures.')
+
+      await cursos(page, { ambSessio: true })
+      await curs.getByRole('button', { name: 'Edita Prova E2E' }).click()
+      await fila.getByRole('button', { name: 'Esborra el curs' }).click()
+      await fila.getByRole('button', { name: 'Sí, esborra' }).click()
+      await expect(curs.locator('.llista-admin > li', { hasText: 'Prova E2E' })).toHaveCount(0)
     })
 
-    test('reordenar: "Puja" cambia la posición en el menú; en el primero no se puede subir', async ({ page }) => {
-      const fitxa = await entrar(page)
-      const titulos = () => menu(page).getByRole('heading', { level: 2 }).allInnerTexts()
-      const antes = await titulos()
-      const i = antes.findIndex((t) => t.includes('Prova E2E'))
-      await menu(page).getByRole('link', { name: /Prova E2E/ }).click()
-      await fitxa.getByRole('button', { name: '↑ Puja' }).click()
-      await expect.poll(async () => (await titulos()).findIndex((t) => t.includes('Prova E2E'))).toBe(i - 1)
-
-      await menu(page).getByRole('link', { name: /1r de primària/ }).click()
-      await expect(fitxa.getByRole('button', { name: '↑ Puja' })).toBeDisabled()
-    })
-
-    test('borrar solo si está vacío: primero la asignatura, después el curso', async ({ page }) => {
-      const fitxa = await entrar(page)
-      await menu(page).getByRole('link', { name: /Prova E2E/ }).click()
-      await expect(fitxa.getByRole('button', { name: 'Esborra el curs' })).toBeDisabled()
-      await expect(fitxa.getByText(/primer esborra’n les assignatures/)).toBeVisible()
-
-      await fitxa.getByRole('link', { name: /Música/ }).click()
-      await fitxa.getByRole('button', { name: 'Esborra l’assignatura' }).click()
-      await fitxa.getByRole('button', { name: 'Sí, esborra' }).click()
-      await expect(fitxa.getByRole('heading', { name: '🧪 Prova E2E' })).toBeVisible()
-
-      await fitxa.getByRole('button', { name: 'Esborra el curs' }).click()
-      await fitxa.getByRole('button', { name: 'Sí, esborra' }).click()
-      await expect(page).toHaveURL(/\/profesorat\/consola$/)
-      await expect(menu(page).getByRole('link', { name: /Prova E2E/ })).toHaveCount(0)
-    })
-
-    test('las fichas de 6è muestran sus asignaturas y no dejan borrarlo', async ({ page }) => {
-      const fitxa = await entrar(page)
-      await menu(page).getByRole('link', { name: /6è de primària/ }).click()
-      await expect(fitxa.getByRole('link', { name: /Matemàtiques/ })).toContainText('Matemàtiques')
-      // El número de modos depende del contenido (y otros tests añaden en paralelo)
-      await expect(fitxa.locator('.llista-fills li', { hasText: 'Matemàtiques' })).toContainText(/\d+ modes/)
-      await expect(fitxa.getByRole('button', { name: 'Esborra el curs' })).toBeDisabled()
+    test('6è no se puede borrar (tiene asignaturas)', async ({ page }) => {
+      const pantalla = await cursos(page)
+      await pantalla.getByRole('button', { name: 'Edita 6è de primària' }).click()
+      const fila = pantalla.locator('.llista-admin > li', { hasText: '6è de primària' })
+      await expect(fila).toContainText(/\d+ assignatures/)
+      await expect(fila.getByRole('button', { name: 'Esborra el curs' })).toBeDisabled()
     })
   })
 
-  test.describe('modos y bancos: montar un tema completo y jugarlo como alumno', () => {
+  // De principio a fin: el asistente crea el tema, se publica y lo juega un alumno.
+  test.describe('montar un tema y jugarlo como alumno', () => {
     test.describe.configure({ mode: 'serial' })
+    const SLUG = `jocs-e2e-${Date.now()}`
 
-    async function entrar(page) {
-      await page.goto('/profesorat')
-      await page.getByLabel('Contrasenya').fill(PASSWORD)
-      await page.getByRole('button', { name: 'Entra' }).click()
-      // Se entra a la consola nueva; estos tests son de la antigua
-      await page.waitForURL(/\/profesorat\/c\//)
-      await page.goto('/profesorat/consola')
-      await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
-      return page.locator('.consola-fitxa')
+    async function nouTema(page, nom) {
+      await entrar(page)
+      const contingut = await contingutAdmin(page)
+      const curs = contingut.cursos.find((c) => c.slug === SLUG)
+      await page.goto(`/profesorat/c/curs/${curs.id}/nou-tema`)
+      await page.getByLabel('Nom del tema').fill(nom)
     }
-    const menu = (page) => page.getByRole('navigation', { name: 'Contingut' })
+
+    async function publica(page) {
+      await page.getByRole('button', { name: 'Publica', exact: true }).click()
+      await page.getByRole('button', { name: 'Sí, publica' }).click()
+      await expect(page.locator('.fitxa-tema .etiqueta-estat')).toHaveText('publicat')
+    }
 
     test('preparar: curso y asignatura activos de prueba', async ({ page }) => {
-      const fitxa = await entrar(page)
-      await menu(page).getByRole('link', { name: '+ Nou curs' }).click()
-      await fitxa.getByLabel('Nom', { exact: true }).fill('Jocs E2E')
-      await fitxa.getByLabel('Actiu (visible per als alumnes)').check()
-      await fitxa.getByRole('button', { name: 'Crea' }).click()
-      await fitxa.getByRole('button', { name: '+ Nova assignatura' }).click()
-      await fitxa.getByLabel('Nom', { exact: true }).last().fill('Repàs')
-      await fitxa.getByLabel('Actiu (visible per als alumnes)').last().check()
-      await fitxa.getByRole('button', { name: 'Crea' }).click()
-      await expect(page).toHaveURL(/\/assignatura\/\d+$/)
+      await entrar(page)
+      const api = async (ruta, data) => (await page.request.post(`/api/admin${ruta}`, { data })).json()
+      const curs = await api('/cursos', { nombre: 'Jocs E2E', slug: SLUG, activo: true })
+      await api(`/cursos/${curs.id}/assignatures`, { nombre: 'Repàs', slug: 'repas', activo: true })
     })
 
-    test('modo de ejercicios generados: se crea, se activa y un alumno lo juega', async ({ page }) => {
-      const fitxa = await entrar(page)
-      await menu(page).getByRole('link', { name: /Repàs/ }).click()
-      await fitxa.getByRole('button', { name: '+ Nou mode' }).click()
-      await fitxa.getByLabel('Nom', { exact: true }).last().fill('Només sumes')
-      await expect(fitxa.getByLabel('Adreça (part de la URL)')).toHaveValue('nomes-sumes')
-      await fitxa.getByRole('checkbox', { name: 'Sumes', exact: true }).check()
-      // Sin tipos de banco no se pide banco
-      await expect(fitxa.getByLabel('Banc de preguntes')).toHaveCount(0)
-      await fitxa.getByLabel('Actiu (visible per als alumnes)').last().check()
-      await fitxa.getByRole('button', { name: 'Crea' }).click()
-      await expect(page).toHaveURL(/\/mode\/\d+$/)
-      await expect(fitxa.getByText('/jocs-e2e/repas/nomes-sumes')).toBeVisible()
+    test('ejercicios generados: se crea en borrador, los alumnos no lo ven; publicado, lo juegan', async ({ page }) => {
+      await nouTema(page, 'Només sumes')
+      await page.getByText('Exercicis que es generen sols', { exact: true }).click()
+      await page.getByRole('button', { name: '+ Afegeix un tipus' }).click()
+      await page.getByRole('searchbox').fill('sumes')
+      await page.getByRole('button', { name: 'Afegeix Sumes' }).click()
+      await page.getByRole('button', { name: "Crea l'esborrany" }).click()
+      await expect(page.getByRole('heading', { name: /Només sumes/ })).toBeVisible()
 
-      await page.goto('/jocs-e2e/repas/nomes-sumes')
-      await expect(page.locator('.enunciado')).toContainText('+')
+      const alumne = await page.context().newPage()
+      await alumne.goto(`/${SLUG}/repas/nomes-sumes`)
+      await expect(alumne.getByText('No hem trobat aquesta pàgina.')).toBeVisible()
+
+      await publica(page)
+      await alumne.goto(`/${SLUG}/repas/nomes-sumes`)
+      await expect(alumne.locator('.enunciado')).toContainText('+')
     })
 
-    test('mezclar tipos de bancos de formatos distintos avisa, y el servidor lo rechaza', async ({ page }) => {
-      const fitxa = await entrar(page)
-      // Las asignaturas del árbol empiezan plegadas
-      await menu(page).getByRole('button', { name: 'Desplega Repàs' }).click()
-      await menu(page).getByRole('link', { name: 'Només sumes' }).click()
-      await fitxa.getByRole('checkbox', { name: 'Problemes (del banc)' }).check()
-      await fitxa.getByRole('checkbox', { name: 'Gramàtica (del banc)' }).check()
-      await expect(fitxa.getByText(/formats diferents/)).toBeVisible()
-      await fitxa.locator('.form-pregunta').getByRole('button', { name: 'Desa', exact: true }).click()
-      await expect(fitxa.getByRole('alert')).toContainText('barrejar')
-    })
+    test('vocabulario: banco nuevo → una palabra → publicar → lo juega un alumno', async ({ page }) => {
+      await nouTema(page, 'Colors')
+      await page.getByText('Vocabulari', { exact: true }).click()
+      await page.getByRole('button', { name: "Crea l'esborrany" }).click()
+      await expect(page.getByRole('heading', { name: /Colors/ })).toBeVisible()
 
-    test('banco nuevo → pregunta → modo que lo usa (solo se ofrecen bancos compatibles) → lo juega un alumno', async ({ page }) => {
-      const fitxa = await entrar(page)
-      await menu(page).getByRole('link', { name: '+ Nou banc' }).click()
-      await fitxa.getByLabel('Nom', { exact: true }).fill('Colors E2E')
-      await expect(fitxa.getByLabel('Identificador')).toHaveValue('colors-e2e')
-      await fitxa.getByRole('radio', { name: 'Traducció (anglès → català)' }).check()
-      await fitxa.getByRole('button', { name: 'Crea' }).click()
-      await expect(fitxa.getByRole('heading', { name: 'Colors E2E' })).toBeVisible()
-      await expect(fitxa.getByText('0 actives de 0')).toBeVisible()
+      await page.getByRole('link', { name: 'Preguntes (0)' }).click()
+      await page.getByRole('button', { name: '+ Afegeix pregunta' }).click()
+      await page.getByLabel('Paraula en anglès').fill('RED')
+      await page.getByLabel('Traducció al català').fill('vermell')
+      await page.locator('.form-pregunta').getByRole('button', { name: 'Desa', exact: true }).click()
+      await expect(page.getByRole('link', { name: 'Preguntes (1)' })).toBeVisible()
+      await publica(page)
 
-      await fitxa.getByRole('button', { name: '+ Afegeix pregunta' }).click()
-      await fitxa.getByLabel('Paraula en anglès').fill('RED')
-      await fitxa.getByLabel('Traducció al català').fill('vermell')
-      await fitxa.locator('.form-pregunta').getByRole('button', { name: 'Desa', exact: true }).click()
-      await expect(fitxa.locator('tbody tr', { hasText: 'RED' })).toBeVisible()
-
-      await menu(page).getByRole('link', { name: /Repàs/ }).click()
-      await fitxa.getByRole('button', { name: '+ Nou mode' }).click()
-      await fitxa.getByLabel('Nom', { exact: true }).last().fill('Colors')
-      await fitxa.getByRole('checkbox', { name: 'Vocabulari, triar (del banc)' }).check()
-      const select = fitxa.getByLabel('Banc de preguntes')
-      const opciones = await select.locator('option').allInnerTexts()
-      expect(opciones.some((o) => o.startsWith('Colors E2E'))).toBe(true)
-      expect(opciones.some((o) => o.startsWith('Problemes'))).toBe(false)
-      await select.selectOption({ label: 'Colors E2E (1 actives de 1)' })
-      await fitxa.getByLabel('Actiu (visible per als alumnes)').last().check()
-      await fitxa.getByRole('button', { name: 'Crea' }).click()
-      await expect(page).toHaveURL(/\/mode\/\d+$/)
-
-      await page.goto('/jocs-e2e/repas/colors')
-      await expect(page.locator('.enunciado')).toHaveText('RED')
-      await page.getByRole('button', { name: 'vermell' }).click()
+      // El asistente pone dos niveles (triar y escribir) y se juega el más
+      // alto, que pregunta en los dos sentidos (RED → vermell o vermell → RED)
+      await page.goto(`/${SLUG}/repas/colors`)
+      const enunciat = page.locator('.enunciado')
+      await expect(enunciat).toHaveText(/^(RED|vermell)$/)
+      await page.locator('.ejercicio input').fill((await enunciat.innerText()) === 'RED' ? 'vermell' : 'RED')
+      await page.getByRole('button', { name: 'Comprova' }).click()
       await expect(page.locator('.feedback.correcto')).toBeVisible()
-    })
-
-    test('un banco en uso no se puede borrar; reordenar y borrar modos no toca el banco', async ({ page }) => {
-      const fitxa = await entrar(page)
-      await menu(page).getByRole('link', { name: /Colors E2E/ }).click()
-      await expect(fitxa.getByRole('button', { name: 'Esborra el banc' })).toBeDisabled()
-
-      await menu(page).getByRole('button', { name: 'Desplega Repàs' }).click()
-      await menu(page).getByRole('link', { name: 'Colors', exact: true }).click()
-      await fitxa.getByRole('button', { name: '↑ Puja' }).click()
-      await expect(fitxa.getByRole('button', { name: '↑ Puja' })).toBeDisabled()
-      await fitxa.getByRole('button', { name: 'Esborra el mode' }).click()
-      await fitxa.getByRole('button', { name: 'Sí, esborra' }).click()
-      await expect(page).toHaveURL(/\/assignatura\/\d+$/)
-
-      await menu(page).getByRole('link', { name: /Colors E2E/ }).click()
-      await expect(fitxa.getByText('1 actives de 1')).toBeVisible()
-      // Renombrar el banco
-      await fitxa.getByLabel('Nom', { exact: true }).first().fill('Colors E2E (bis)')
-      await fitxa.locator('.form-nom-banc').getByRole('button', { name: 'Desa' }).click()
-      await expect(fitxa.getByRole('heading', { name: 'Colors E2E (bis)' })).toBeVisible()
-      await expect(menu(page).getByRole('link', { name: /Colors E2E \(bis\)/ })).toBeVisible()
     })
   })
 
-  test.describe('vista previa de un modo inactivo', () => {
+  test.describe('vista previa de un tema sin publicar', () => {
     test.describe.configure({ mode: 'serial' })
-    let modoId
-
-    async function entrar(page) {
-      await page.goto('/profesorat')
-      await page.getByLabel('Contrasenya').fill(PASSWORD)
-      await page.getByRole('button', { name: 'Entra' }).click()
-      // Se entra a la consola nueva; estos tests son de la antigua
-      await page.waitForURL(/\/profesorat\/c\//)
-      await page.goto('/profesorat/consola')
-      await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
-    }
+    let modoId, cursId
 
     test('preparar (por la API de la consola): curso, asignatura, banco y modo, todo inactivo', async ({ page }) => {
       await entrar(page)
@@ -627,22 +487,20 @@ test.describe('Consola del professorat', () => {
         nombre: 'Astres escrit', slug: 'astres-escrit', operaciones: ['vocabulario-escrito'], bancoId: banco.id,
       })
       modoId = modo.id
+      cursId = curso.id
     })
 
-    test('los alumnos no lo ven; "Prova aquest mode" lo abre en otra pestaña y se juega', async ({ page, context }) => {
+    test('los alumnos no lo ven; "Prova\'l" desde la ficha del tema lo abre y se juega', async ({ page }) => {
       await page.goto('/previa-e2e/astres/astres-escrit')
       await expect(page.getByText('No hem trobat aquesta pàgina.')).toBeVisible()
 
       await entrar(page)
-      await page.goto(`/profesorat/consola/mode/${modoId}`)
-      const [previa] = await Promise.all([
-        context.waitForEvent('page'),
-        page.getByRole('link', { name: 'Prova aquest mode ↗' }).click(),
-      ])
-      await expect(previa).toHaveURL(new RegExp(`/profesorat/prova/${modoId}$`))
-      await expect(previa.getByRole('note')).toContainText('encara no el veuen els alumnes')
+      await page.goto(`/profesorat/c/curs/${cursId}/tema/${modoId}`)
+      await page.locator('.fitxa-tema').getByRole('link', { name: "Prova'l" }).first().click()
+      await expect(page).toHaveURL(new RegExp(`/profesorat/prova/${modoId}$`))
+      await expect(page.getByRole('note')).toContainText('encara no el veuen els alumnes')
       // Solo la pregunta activa: SUN/sol
-      await expect(previa.locator('.enunciado')).toHaveText(/^(SUN|sol)$/)
+      await expect(page.locator('.enunciado')).toHaveText(/^(SUN|sol)$/)
     })
 
     test('con "Inclou també les preguntes inactives" sale también la inactiva', async ({ page }) => {
@@ -660,7 +518,7 @@ test.describe('Consola del professorat', () => {
       expect(vistos).toContain('MOON')
     })
 
-    test('la vista previa no apunta fallos en "Per repassar" y su resumen vuelve a la consola', async ({ page }) => {
+    test('la vista previa no apunta fallos en "Per repassar" y su resumen vuelve a la ficha del tema', async ({ page }) => {
       await entrar(page)
       await page.goto(`/profesorat/prova/${modoId}`)
       await page.locator('input[type="text"]').fill('xxxxx')
@@ -672,7 +530,7 @@ test.describe('Consola del professorat', () => {
       await expect(page.locator('.detalle')).toHaveText('Encerts: 0 · Errors: 1')
       await expect(page.getByRole('link', { name: /Per repassar/ })).toHaveCount(0)
       await page.getByRole('link', { name: 'Tria un altre exercici' }).click()
-      await expect(page).toHaveURL(new RegExp(`/profesorat/consola/mode/${modoId}$`))
+      await expect(page).toHaveURL(new RegExp(`/profesorat/c/curs/${cursId}/tema/${modoId}$`))
     })
 
     test('sin sesión, la vista previa lleva al login', async ({ page }) => {

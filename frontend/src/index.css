@@ -845,8 +845,7 @@ button:active,
 }
 
 /* Consola del professorat */
-.login-targeta,
-.consola-avis {
+.login-targeta {
   background: #ffffff;
   border-radius: var(--radi);
   box-shadow: var(--ombra-panell);
@@ -1679,99 +1678,19 @@ button:active,
   margin: 0 0 0.5rem;
 }
 
-.llista-nivells {
-  margin: 0;
-  padding-left: 1.2rem;
-}
-
-.llista-nivells li + li {
-  margin-top: 0.4rem;
-}
-
 .consola-sessio {
   color: var(--color-text-suau);
-}
-
-.consola-avis {
-  padding: 1.5rem;
 }
 
 /* Consola: árbol a la izquierda, ficha a la derecha. En móvil, apilados con
    la ficha primero (el árbol es largo y la empujaría fuera de la pantalla).
    minmax(0, 1fr): una tabla ancha hace scroll dentro, no ensancha la página. */
-.consola-cos {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1rem, 2vw, 2rem);
-  align-items: start;
-}
 
-@media (max-width: 899px) {
-  .consola-fitxa {
-    order: -1;
-  }
-}
-
-@media (min-width: 900px) {
-  .consola-cos {
-    grid-template-columns: clamp(260px, 24vw, 340px) minmax(0, 1fr);
-  }
-
-  .arbre-consola {
-    position: sticky;
-    top: 5rem;
-    max-height: calc(100vh - 6rem);
-    overflow-y: auto;
-  }
-}
-
-.arbre-consola,
 .fitxa {
   background: #ffffff;
   border-radius: var(--radi);
   box-shadow: var(--ombra-panell);
   padding: 1.25rem;
-}
-
-.arbre-consola h2 {
-  font-size: 1.15rem;
-  margin: 0.5rem 0 0.25rem;
-}
-
-.arbre-consola h3 {
-  font-size: 1rem;
-  margin: 0.5rem 0 0.1rem 0.5rem;
-  color: #616161;
-}
-
-.arbre-consola ul {
-  list-style: none;
-  margin: 0 0 0.5rem;
-  padding: 0 0 0 0.5rem;
-}
-
-.arbre-consola a {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.3rem 0.6rem;
-  border-radius: 10px;
-  color: #2b2b2b;
-  text-decoration: none;
-}
-
-.arbre-consola a:hover {
-  background: #f5f5f5;
-}
-
-.arbre-consola a.active {
-  background: #e1f5fe;
-  font-weight: 700;
-}
-
-.arbre-consola section + section {
-  border-top: 1px solid #eeeeee;
-  margin-top: 0.5rem;
 }
 
 .es-inactiu,
@@ -1794,20 +1713,6 @@ button:active,
   color: #8a6d00;
 }
 
-.mostra-color {
-  display: inline-block;
-  flex: none;
-  width: 0.8rem;
-  height: 0.8rem;
-  border-radius: 4px;
-  vertical-align: middle;
-}
-
-.mostra-color.gran {
-  width: 1.2rem;
-  height: 1.2rem;
-}
-
 .compte {
   margin-left: auto;
   font-size: 0.85rem;
@@ -1818,7 +1723,6 @@ button:active,
   margin: 0 0 1rem;
 }
 
-.fitxa-cami,
 .fitxa-resum {
   margin: 0 0 0.25rem;
   color: var(--color-text-suau);
@@ -1842,11 +1746,6 @@ button:active,
 
 .fitxa-dades dd {
   margin: 0;
-}
-
-.llista-tipus {
-  margin: 0;
-  padding-left: 1.2rem;
 }
 
 .taula-desplacable {
@@ -1891,8 +1790,7 @@ button:active,
   border: 2px solid #e0e0e0;
 }
 
-.pregunta-nova,
-.fila-editant td {
+.pregunta-nova {
   background: #f1f8e9;
 }
 
@@ -2076,17 +1974,6 @@ button:active,
 }
 
 /* Fichas de curso y asignatura (consola) */
-.fitxa-capcalera {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.fitxa-capcalera h2 {
-  margin: 0;
-}
 
 .accions-element {
   display: flex;
@@ -2145,77 +2032,10 @@ button:active,
   font-weight: 700;
 }
 
-.llista-fills {
-  padding-left: 1.2rem;
-}
-
-.arbre-consola h2 a,
-.arbre-consola h3 a {
-  padding: 0.2rem 0.4rem;
-  font-weight: inherit;
-  color: inherit;
-}
-
 /* Árbol plegable: acciones de arriba y botón ▸/▾ delante de cursos y asignaturas */
-.arbre-accions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 0.5rem;
-}
-
-.arbre-fila {
-  display: flex;
-  align-items: center;
-  gap: 0.1rem;
-}
-
-.arbre-fila > a {
-  flex: 1;
-  min-width: 0;
-}
-
-.plegador {
-  flex: none;
-  width: 1.6rem;
-  height: 1.6rem;
-  padding: 0;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: #757575;
-  font-size: 0.9rem;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: none;
-}
-
-.plegador:active {
-  transform: none;
-  box-shadow: none;
-}
-
-.plegador:hover {
-  background: #f5f5f5;
-}
-
-.plegador:focus-visible {
-  outline: 2px solid #0288d1;
-  outline-offset: 1px;
-}
 
 /* Formulario de modo y nombre de banco (consola) */
 /* .form-pregunta .camp-tipus: tiene que ganar a ".form-pregunta fieldset" (columna) */
-.form-pregunta .camp-tipus {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-  gap: 0.75rem 1.5rem;
-}
-
-.form-pregunta .camp-tipus > .camp-ajuda,
-.form-pregunta .camp-tipus > legend {
-  grid-column: 1 / -1;
-}
 
 .grup-tipus {
   display: flex;
@@ -2632,15 +2452,6 @@ button:active,
 }
 
 /* Apartado de una pregunta en la consola (FitxaBanc) */
-.etiqueta-tema {
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.05rem 0.45rem;
-  border-radius: 999px;
-  background: #e3f2fd;
-  color: #1565c0;
-  white-space: nowrap;
-}
 
 /* Nombres de los apartados de un banco (EditorApartats) */
 .editor-apartats {
@@ -2692,12 +2503,6 @@ button:active,
 }
 
 /* Niveles de un modo en la consola (FormModo) */
-.nivell-mode {
-  border: 2px dashed #b0bec5;
-  border-radius: 12px;
-  padding: 0.75rem 1rem;
-  margin-bottom: 0.75rem;
-}
 
 /* Routes and directions: el mapa arriba, a todo el ancho */
 .mapa-ciutat {

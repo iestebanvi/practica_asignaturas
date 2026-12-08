@@ -8,16 +8,13 @@ test.describe('Nivells d’un mode', () => {
   test.describe.configure({ mode: 'serial', timeout: 120_000 })
 
   const RUTA = '/6-primaria/matematiques/nivells-e2e'
-  let modoId
+  let modoId, fitxaNivells
 
   async function entrarConsola(page) {
     await page.goto('/profesorat')
     await page.getByLabel('Contrasenya').fill(PASSWORD_E2E)
     await page.getByRole('button', { name: 'Entra' }).click()
-    // Se entra a la consola nueva; estos tests son de la antigua
     await page.waitForURL(/\/profesorat\/c\//)
-    await page.goto('/profesorat/consola')
-    await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
   }
 
   // Responde bien la operación que haya ("a + b" o "a - b")
@@ -29,30 +26,39 @@ test.describe('Nivells d’un mode', () => {
     await expect(page.locator('.feedback')).toHaveCount(0)
   }
 
-  test('el profesor añade el nivel 2 (otros tipos, abierto) desde la ficha del modo', async ({ page }) => {
+  async function desa(page) {
+    await page.getByRole('button', { name: 'Desa', exact: true }).click()
+    await expect(page.getByRole('region', { name: 'Hi ha canvis sense desar.' })).toHaveCount(0)
+  }
+
+  test('el profesor añade el nivel 2 (otros tipos, abierto) en la pestaña Nivells del tema', async ({ page }) => {
     await entrarConsola(page)
     const contingut = await (await page.request.get('/api/admin/contingut')).json()
-    const mates = contingut.cursos.find((c) => c.slug === '6-primaria').asignaturas.find((a) => a.slug === 'matematiques')
+    const curs = contingut.cursos.find((c) => c.slug === '6-primaria')
+    const mates = curs.asignaturas.find((a) => a.slug === 'matematiques')
     const res = await page.request.post(`/api/admin/assignatures/${mates.id}/modes`, {
       data: { nombre: 'Nivells', slug: 'nivells-e2e', operaciones: ['suma'], bloc: 5, activo: true },
     })
     modoId = (await res.json()).id
+    fitxaNivells = `/profesorat/c/curs/${curs.id}/tema/${modoId}/nivells`
 
-    await page.goto(`/profesorat/consola/mode/${modoId}`)
+    await page.goto(fitxaNivells)
     await page.getByRole('button', { name: '+ Afegeix el nivell 2' }).click()
-    const nivell2 = page.getByRole('group', { name: 'Nivell 2', exact: true })
+    const nivell2 = page.getByRole('article', { name: 'Nivell 2' })
     // Empieza como el nivel 1 (Sumes) y cerrado: lo cambiamos a Restes y abierto
-    await expect(nivell2.getByLabel('Sumes', { exact: true })).toBeChecked()
-    await nivell2.getByLabel('Sumes', { exact: true }).uncheck()
-    await nivell2.getByLabel('Restes', { exact: true }).check()
-    await nivell2.getByLabel(/Obert/).check()
-    await page.getByRole('button', { name: 'Desa', exact: true }).click()
-    await expect(page.getByRole('status')).toHaveText('Desat.')
+    await expect(nivell2).toContainText('Sumes')
+    await nivell2.getByLabel('Obert als alumnes').check()
+    await page.getByText(/^Opcions avançades/).click()
+    const av2 = page.getByRole('group', { name: 'Opcions avançades del nivell 2' })
+    await av2.getByRole('button', { name: '+ Afegeix un tipus' }).click()
+    await av2.getByRole('searchbox').fill('restes')
+    await av2.getByRole('button', { name: 'Afegeix Restes' }).click()
+    await av2.getByRole('button', { name: 'Treu Sumes' }).click()
+    await desa(page)
 
-    const modo = (await (await page.request.get('/api/admin/contingut')).json()).cursos
-      .flatMap((c) => c.asignaturas.flatMap((a) => a.modos))
-      .find((m) => m.id === modoId)
-    expect(modo.nivells).toEqual([{ operaciones: ['resta'], params: {}, obert: true }])
+    const tema = await (await page.request.get(`/api/admin/temes/${modoId}`)).json()
+    expect(tema.nivells[1]).toMatchObject({ num: 2, obert: true })
+    expect(tema.nivells[1].tipus.map((t) => t.id)).toEqual(['resta'])
     await expect(page.getByRole('button', { name: '+ Afegeix el nivell 3' })).toBeVisible()
   })
 
@@ -95,10 +101,9 @@ test.describe('Nivells d’un mode', () => {
 
   test('si el profesor cierra el nivel 2, el selector desaparece y se juega el 1', async ({ page }) => {
     await entrarConsola(page)
-    await page.goto(`/profesorat/consola/mode/${modoId}`)
-    await page.getByRole('group', { name: 'Nivell 2', exact: true }).getByLabel(/Obert/).uncheck()
-    await page.getByRole('button', { name: 'Desa', exact: true }).click()
-    await expect(page.getByRole('status')).toHaveText('Desat.')
+    await page.goto(fitxaNivells)
+    await page.getByRole('article', { name: 'Nivell 2' }).getByLabel('Obert als alumnes').uncheck()
+    await desa(page)
 
     // En la vista previa se pueden probar todos, también el cerrado
     await page.goto(`/profesorat/prova/${modoId}?nivell=2`)

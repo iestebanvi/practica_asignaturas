@@ -167,10 +167,6 @@ export function proponerSlug(nombre) {
     .replace(/^-+|-+$/g, '')
 }
 
-export function crearModo(asignaturaId, datos) {
-  return peticion(`/api/admin/assignatures/${encodeURIComponent(asignaturaId)}/modes`, json('POST', datos))
-}
-
 // Administració › Bancs: todos, con sus preguntas y los temas que los usan.
 export function obtenerBancs() {
   return peticion('/api/admin/bancs')
@@ -186,10 +182,6 @@ export function borrarBancAmbPreguntes(id) {
 export function obtenerHistorial({ abans, limit = 50 } = {}) {
   const q = new URLSearchParams({ limit: String(limit), ...(abans ? { abans: String(abans) } : {}) })
   return peticion(`/api/admin/historial?${q}`)
-}
-
-export function crearBanco(datos) {
-  return peticion('/api/admin/bancs', json('POST', datos))
 }
 
 // Àlies de los alumnos de un curso (moderación desde la consola).

@@ -37,10 +37,7 @@ test.describe('Medi: completar la taula del mapa', () => {
     await page.goto('/profesorat')
     await page.getByLabel('Contrasenya').fill(PASSWORD_E2E)
     await page.getByRole('button', { name: 'Entra' }).click()
-    // Se entra a la consola nueva; estos tests son de la antigua
     await page.waitForURL(/\/profesorat\/c\//)
-    await page.goto('/profesorat/consola')
-    await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
     const contingut = await (await page.request.get('/api/admin/contingut')).json()
     const medi = contingut.cursos.find((c) => c.slug === '6-primaria').asignaturas.find((a) => a.slug === 'medi')
     const existent = medi.modos.find((m) => m.slug === 'taula-e2e')

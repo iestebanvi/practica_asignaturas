@@ -24,7 +24,7 @@ export default function VistaPrevia() {
   if (estado.estado === 'sense-sessio') return <Navigate to="/profesorat" replace />
   if (estado.estado !== 'ok' || !estado.trobat) {
     return (
-      <Pagina molles={[{ nom: T.consola, to: '/profesorat/consola' }, { nom: T.vistaPrevia }]}>
+      <Pagina molles={[{ nom: T.consola, to: '/profesorat/c' }, { nom: T.vistaPrevia }]}>
         <p className="practica-avis">
           {estado.estado === 'carregant' ? T.carregant : estado.estado === 'error' ? T.errorCarrega : T.modeNoTrobat}
         </p>
@@ -34,7 +34,7 @@ export default function VistaPrevia() {
 
   const { curso, asignatura, modo } = estado.trobat
   const visible = curso.activo && asignatura.activo && modo.activo
-  const rutaFitxa = `/profesorat/consola/mode/${modo.id}`
+  const rutaFitxa = `/profesorat/c/curs/${curso.id}/tema/${modo.id}`
 
   // Mismas formas que la API pública (ids = slugs, "banco" del modo), que es lo
   // que espera la pantalla de práctica.
@@ -80,7 +80,7 @@ export default function VistaPrevia() {
       cabecera={cabecera}
       senseAlies
       molles={[
-        { nom: T.consola, to: '/profesorat/consola' },
+        { nom: T.consola, to: '/profesorat/c' },
         { nom: modo.nombre, to: rutaFitxa },
         { nom: T.vistaPrevia },
       ]}

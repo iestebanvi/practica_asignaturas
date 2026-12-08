@@ -7,9 +7,9 @@ import ParaRepasar from './pages/ParaRepasar.jsx'
 import NoTrobat from './pages/NoTrobat.jsx'
 import RecordsCurs from './pages/RecordsCurs.jsx'
 import Login from './pages/profesorat/Login.jsx'
-import Consola from './pages/profesorat/Consola.jsx'
 import VistaPrevia from './pages/profesorat/VistaPrevia.jsx'
 import ConsolaNova from './pages/profesorat/nova/ConsolaNova.jsx'
+import RedireccioAntiga from './pages/profesorat/nova/RedireccioAntiga.jsx'
 
 // Cada pantalla tiene su URL: el botón "atrás" del navegador funciona y se
 // puede guardar en favoritos el curso de cada niño. "repassar" es un segmento
@@ -23,7 +23,8 @@ export default function App() {
           "profesorat"; lo impide la BD). Ojo: "/profesorat/*" a secas perdería
           contra "/:cursoId/:asignaturaId/:modoId" en el ranking de rutas. */}
       <Route path="/profesorat" element={<Login />} />
-      <Route path="/profesorat/consola/*" element={<Consola />} />
+      {/* La consola antigua (retirada en C5c): cada dirección, a su sitio en la nueva */}
+      <Route path="/profesorat/consola/*" element={<RedireccioAntiga />} />
       <Route path="/profesorat/c/*" element={<ConsolaNova />} />
       <Route path="/profesorat/prova/:modoId" element={<VistaPrevia />} />
       <Route path="/:cursoId" element={<Curso />} />

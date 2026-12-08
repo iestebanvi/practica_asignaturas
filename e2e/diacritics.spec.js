@@ -54,10 +54,7 @@ test.describe('Català: diacrítics', () => {
     await page.goto('/profesorat')
     await page.getByLabel('Contrasenya').fill(PASSWORD_E2E)
     await page.getByRole('button', { name: 'Entra' }).click()
-    // Se entra a la consola nueva; estos tests son de la antigua
     await page.waitForURL(/\/profesorat\/c\//)
-    await page.goto('/profesorat/consola')
-    await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
     const contingut = await (await page.request.get('/api/admin/contingut')).json()
     const curs = contingut.cursos.find((c) => c.slug === '6-primaria')
     let catala = curs.asignaturas.find((a) => a.slug === 'catala-dia-e2e')

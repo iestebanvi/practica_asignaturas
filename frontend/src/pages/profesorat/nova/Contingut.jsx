@@ -7,16 +7,14 @@ import {
   moverEstructura,
   borrarEstructura,
 } from '../../../logic/admin.js'
-import { llegirEstat, desarEstat } from '../../../logic/arbreConsola.js'
-import { resumTema, textNivells } from '../../../logic/consolaNova.js'
+import { resumTema, textNivells, llegirEstat, desarEstat } from '../../../logic/consolaNova.js'
 import { pendentsDeRevisar } from '../../../logic/nouTema.js'
 import { T } from '../../../textos.js'
 import FormEstructura from '../FormEstructura.jsx'
 import AccionsElement from '../AccionsElement.jsx'
 
 // "Contingut" de un curso: sus asignaturas, plegables (se recuerda cuáles
-// están abiertas, con el mismo estado que el árbol de la consola antigua), y
-// los temas de cada una en una línea. Desde C5a también se crean, editan,
+// están abiertas), y los temas de cada una en una línea. Desde C5a también se crean, editan,
 // ordenan y borran las asignaturas, y se ordenan sus temas ("Ordena").
 export default function Contingut() {
   const cursId = Number(useParams().cursId)

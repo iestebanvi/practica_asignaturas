@@ -1,6 +1,6 @@
 # Plan: rehacer la consola del profesorado y servidor MCP para agentes de IA
 
-> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. C3 entera hecha (§9). C4 hecha (§10). C5 acordada (§11): C5a y C5b hechas; siguiente C5c (retirar la consola antigua). Cuentas de profesor (P) al final.
+> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. C3 entera hecha (§9). C4 hecha (§10). C5 hecha entera (§11): la consola nueva es la única. Queda la fase P (cuentas de profesor) y M3 (opcional). Cuentas de profesor (P) al final.
 
 Dos retos relacionados:
 - **A. Consola**: hoy no es lo bastante clara para gestionar temas y preguntas. Se propone rehacerla alrededor del **tema**, no de las tablas de la BD.
@@ -178,7 +178,7 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 | **C5** | Retirar la consola antigua; Alumnes en sección propia | C4 |
 | **M3** | (Opcional) recursos y prompts del MCP; OAuth para claude.ai | M2 |
 
-**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → ~~M1~~ → ~~M2~~ → ~~C1b~~ → ~~C2~~ → ~~C3~~ → ~~C4~~ → **C5** → P (movida al final el 2026-12-08). M3, opcional, cuando haga falta.
+**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → ~~M1~~ → ~~M2~~ → ~~C1b~~ → ~~C2~~ → ~~C3~~ → ~~C4~~ → ~~C5~~ → **P** (movida al final el 2026-12-08). M3, opcional, cuando haga falta.
 
 ## 6. Decisiones
 ### Confirmadas (2026-12-07)
@@ -520,7 +520,7 @@ Cada línea enlaza a su ficha (pestaña Preguntes, filtrada por borradores). Sus
 1. **Asistente corto** (nombre + qué se practica) y "següents passos" en la ficha.
 2. **Copiar un tema copia las preguntas a un banco nuevo** (con los nombres de los apartados): el tema nuevo es independiente.
 
-## 11. C5: Alumnes, Administració y retirar la consola antigua (acordada, 2026-12-08)
+## 11. C5: Alumnes, Administració y retirar la consola antigua (hecha, 2026-12-08)
 
 Objetivo: que la consola nueva haga **todo** lo que hace la antigua y quitar la antigua. Hoy la nueva enlaza a la antigua para Alumnes, Administració y crear asignaturas.
 
@@ -578,3 +578,14 @@ Se reutilizan `FormEstructura` (cursos y asignaturas), `LlistaAlies`, `TokensAge
 - **e2e** (`consola-nova.spec.js`, "Administració"): menú, cursos (crear, editar, mover, borrar y el selector), historial con enlace al tema, y el banco de un tema borrado que se borra desde Bancs. Como otros tests escriben a la vez en el historial, se busca cada cambio por su texto, no por su posición.
 
 - **Desplegada** el 2026-12-08 (commit `8c811b8`): e2e contra producción en verde (35); `/api/admin/historial` sin sesión da 401.
+
+### Cómo quedó C5c (hecha, 2026-12-08)
+- **Borrado**: `Consola.jsx`, `ArbreConsola.jsx`, `FitxaCurs.jsx`, `FitxaAssignatura.jsx`, `FitxaMode.jsx`, `FormModo.jsx`, `FitxaBanc.jsx`, `NouBanc.jsx` y `logic/arbreConsola.js` (con su test). Lo que solo usaban ellas también: `crearModo` y `crearBanco` del cliente, `formatosRequeridos`, 48 textos y las reglas CSS del árbol y de las fichas. Se quedan las piezas que usa la nueva (`FormPregunta`, `FormEstructura`, `AccionsElement`, `PanelImportar`, `EditorApartats`, `CampsParams`, `LlistaAlies`, `TokensAgent`, `VistaPrevia`). El backend no cambia: la API de la consola antigua sigue (la usan la nueva, los e2e y los scripts).
+- **Lo que guardaba qué asignaturas están abiertas** pasa a `consolaNova.js` (`llegirEstat`/`desarEstat`), con la misma clave del navegador (`consola-arbre`): no se pierde lo que cada uno tenía abierto.
+- **Direcciones viejas** (decisión 3): `/profesorat/consola/*` → `nova/RedireccioAntiga.jsx`, que pide el contenido y usa `rutaNovaDe` (con test): un modo → la ficha de su tema; un curso o una asignatura → el Contingut del curso; un banco (o "banc/nou") → Administració › Bancs; "tokens" → Administració › Tokens; "curs/nou" → Administració › Cursos; lo demás (o lo que ya no existe) → la portada. Sin sesión, al login.
+- **Vista previa**: la miga y "Tria un altre exercici" vuelven a la ficha del tema en la nueva. Ya no hay enlace "Consola antiga".
+- **e2e**:
+  - los que solo entraban por la antigua para esperar al login (accents, arrels, castella, combinades, decimals, diacritics, direccions, divisibilitat, expedient-1492, fraccions, mesura, percentatges…) ya no la visitan;
+  - `nivells.spec.js` y `params.spec.js` trabajan en la pestaña Nivells del tema (tarjetas y Opcions avançades); `records.spec.js`, en Administració › Cursos; `tokens-apartats.spec.js`, en Administració › Tokens y en la pestaña Preguntes;
+  - `profesorat.spec.js` reescrito sobre la nueva: entrar y salir, direcciones viejas, editar e importar preguntas (cada banco E2E en un tema de un curso de prueba), lo que ven los alumnos al crear cursos y asignaturas, montar un tema con el asistente y jugarlo, y la vista previa. Lo del árbol antiguo desaparece; mover y borrar cursos, asignaturas y temas ya lo prueba `consola-nova.spec.js`.
+

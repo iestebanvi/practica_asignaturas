@@ -1,5 +1,18 @@
 import { describe, it, expect } from 'vitest'
-import { resumTema, textNivells, cursPerDefecte, llegirCurs, desarCurs, CLAU_CURS, agruparPreguntes, estatPregunta } from './consolaNova.js'
+import {
+  resumTema,
+  textNivells,
+  cursPerDefecte,
+  llegirCurs,
+  desarCurs,
+  CLAU_CURS,
+  agruparPreguntes,
+  estatPregunta,
+  llegirEstat,
+  desarEstat,
+  CLAU_OBERTES,
+  rutaNovaDe,
+} from './consolaNova.js'
 
 describe('consola nova', () => {
   it('resumen de un tema: publicado o no, borradores, preguntas o generado, niveles', () => {
@@ -70,5 +83,31 @@ describe('consola nova', () => {
     expect(agruparPreguntes(preguntes, apartats, { estat: 'inactives' }).flatMap((g) => g.preguntes.map((p) => p.id))).toEqual([2, 3])
     // El total del grupo no depende del filtro
     expect(agruparPreguntes(preguntes, apartats, { estat: 'actives' }).find((g) => g.num === 5).total).toBe(2)
+  })
+
+  it('asignaturas abiertas: se guardan y se leen (y lo que no es un objeto se ignora)', () => {
+    const dades = {}
+    const s = { getItem: (k) => dades[k] ?? null, setItem: (k, v) => (dades[k] = v) }
+    desarEstat({ a10: true }, s)
+    expect(llegirEstat(s)).toEqual({ a10: true })
+    dades[CLAU_OBERTES] = 'no és json'
+    expect(llegirEstat(s)).toEqual({})
+    dades[CLAU_OBERTES] = '[1,2]'
+    expect(llegirEstat(s)).toEqual({})
+  })
+
+  it('direcciones de la consola antigua → su sitio en la nueva', () => {
+    const contenido = { cursos: [{ id: 6, asignaturas: [{ id: 60, modos: [{ id: 600 }] }] }] }
+    expect(rutaNovaDe('', contenido)).toBe('/profesorat/c')
+    expect(rutaNovaDe('curs/6', contenido)).toBe('/profesorat/c/curs/6')
+    expect(rutaNovaDe('assignatura/60', contenido)).toBe('/profesorat/c/curs/6')
+    expect(rutaNovaDe('mode/600', contenido)).toBe('/profesorat/c/curs/6/tema/600')
+    expect(rutaNovaDe('banc/5', contenido)).toBe('/profesorat/c/admin/bancs')
+    expect(rutaNovaDe('banc/nou', contenido)).toBe('/profesorat/c/admin/bancs')
+    expect(rutaNovaDe('tokens', contenido)).toBe('/profesorat/c/admin/tokens')
+    expect(rutaNovaDe('curs/nou', contenido)).toBe('/profesorat/c/admin/cursos')
+    // Lo que ya no existe (o no se entiende), a la portada
+    expect(rutaNovaDe('mode/999', contenido)).toBe('/profesorat/c')
+    expect(rutaNovaDe('qualsevol-cosa', contenido)).toBe('/profesorat/c')
   })
 })
