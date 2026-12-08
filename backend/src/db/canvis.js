@@ -20,7 +20,8 @@ export async function registrarCanvi(
 
 // Últimos cambios: de una entidad, de un banco (sus preguntas y él mismo), o
 // de todo si no se filtra. Más recientes primero.
-export async function llistarCanvis({ entitat, entitatId, bancoId, limit = 50 } = {}) {
+// "abans": solo los anteriores a ese id (para pedir más, de página en página).
+export async function llistarCanvis({ entitat, entitatId, bancoId, abans, limit = 50 } = {}) {
   const condiciones = []
   const params = []
   if (entitat && entitatId) {
@@ -31,12 +32,17 @@ export async function llistarCanvis({ entitat, entitatId, bancoId, limit = 50 } 
     params.push(bancoId)
     condiciones.push(`c.banco_id = $${params.length}`)
   }
+  const filtres = condiciones.length ? [`(${condiciones.join(' OR ')})`] : []
+  if (abans) {
+    params.push(abans)
+    filtres.push(`c.id < $${params.length}`)
+  }
   params.push(Math.min(Math.max(Number(limit) || 50, 1), 500))
   const { rows } = await pool.query(
     `SELECT c.id::int, c.quan, c.autor, c.entitat, c.entitat_id::int AS "entitatId", c.banco_id::int AS "bancoId",
             c.accio, c.abans, c.despres, c.desfa::int AS desfa,
             (SELECT d.id::int FROM canvis d WHERE d.desfa = c.id) AS "desfetPer"
-       FROM canvis c ${condiciones.length ? `WHERE ${condiciones.join(' OR ')}` : ''}
+       FROM canvis c ${filtres.length ? `WHERE ${filtres.join(' AND ')}` : ''}
       ORDER BY c.quan DESC, c.id DESC LIMIT $${params.length}`,
     params,
   )

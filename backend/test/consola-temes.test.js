@@ -171,6 +171,54 @@ describe.skipIf(!process.env.DATABASE_URL)('consola nova: cursos i temes', () =>
     expect(tema.banc).toMatchObject({ esborranys: 1, esborranysDe: ['token:Ismael'] })
   })
 
+  const esborra = async (ruta) => {
+    const res = await fetch(`${base}/api/admin${ruta}`, { method: 'DELETE', headers: { Cookie: cookie } })
+    return { status: res.status }
+  }
+
+  it('bancos (Administració): preguntas y temas que los usan; borrar uno sin temas con sus preguntas', async () => {
+    // Un banco que ya no usa ningún tema: el del tema "cos-huma", que se borra
+    const { rows: m } = await pool.query("SELECT id::int, banco_id::int AS b FROM modos WHERE slug = 'cos-huma'")
+    const banc = m[0].b
+    const enUs = await get('/bancs')
+    expect(enUs.status).toBe(200)
+    expect(enUs.body.find((b) => b.id === banc)).toMatchObject({ preguntes: 1, temes: [{ id: m[0].id, nom: 'El cos humà', curs: '6è de primària', assignatura: 'Medi' }] })
+    // En uso: no se borra, ni con sus preguntas
+    expect((await esborra(`/bancs/${banc}?ambPreguntes=1`)).status).toBe(409)
+
+    await esborra(`/modes/${m[0].id}`)
+    const sensUs = (await get('/bancs')).body.find((b) => b.id === banc)
+    expect(sensUs).toMatchObject({ preguntes: 1, temes: [] })
+    // Sin "ambPreguntes", con preguntas no se borra (lo de siempre)
+    expect((await esborra(`/bancs/${banc}`)).status).toBe(409)
+    expect((await esborra(`/bancs/${banc}?ambPreguntes=1`)).status).toBe(204)
+    const { rows: q } = await pool.query('SELECT count(*)::int AS n FROM preguntas WHERE banco_id = $1', [banc])
+    expect(q[0].n).toBe(0)
+    // Las preguntas quedan en el historial
+    const { rows: c } = await pool.query("SELECT abans FROM canvis WHERE entitat = 'banco' AND entitat_id = $1 AND accio = 'borra'", [banc])
+    expect(c[0].abans.preguntes.map((p) => p.enunciado)).toEqual(['Quants ossos?'])
+    expect((await esborra(`/bancs/${banc}?ambPreguntes=1`)).status).toBe(404)
+  })
+
+  it('historial de todo (Administració): con los temas que toca, el curso y "Desfés"; de página en página', async () => {
+    const { status, body } = await get('/historial?limit=5')
+    expect(status).toBe(200)
+    expect(body).toHaveLength(5)
+    for (const c of body) expect(c).toHaveProperty('potDesfer')
+    // Del más nuevo al más viejo; el borrado del banco de antes, sin temas
+    expect(body[0]).toMatchObject({ entitat: 'banco', accio: 'borra', temes: [], potDesfer: false })
+    // El tema copiado (Expedient còpia) se enlaza con su curso
+    const { rows } = await pool.query("SELECT id::int FROM modos WHERE slug = 'expedient-copia'")
+    const tot = (await get('/historial?limit=200')).body
+    const delTema = tot.find((c) => c.entitat === 'modo' && c.entitatId === rows[0].id)
+    expect(delTema.temes).toMatchObject([{ id: rows[0].id, nom: 'Expedient (còpia)', assignatura: 'Medi' }])
+    expect(delTema.temes[0].cursId).toBeGreaterThan(0)
+
+    const seguents = (await get(`/historial?limit=5&abans=${body.at(-1).id}`)).body
+    expect(seguents[0].id).toBeLessThan(body.at(-1).id)
+    expect((await get('/historial', false)).status).toBe(401)
+  })
+
   it('un curso que no existe: 404', async () => {
     expect((await get('/temes?curs=999999')).status).toBe(404)
     expect((await get('/temes?curs=abc')).status).toBe(404)

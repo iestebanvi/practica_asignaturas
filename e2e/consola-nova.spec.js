@@ -528,3 +528,124 @@ test.describe('Consola nova: nou tema', () => {
     await page.close()
   })
 })
+
+// C5b: Administració (Cursos, Bancs, Tokens, Historial, Còpia).
+test.describe('Consola nova: Administració', () => {
+  test.skip(({ baseURL }) => !/localhost|127\.0\.0\.1/.test(baseURL), 'solo contra el entorno e2e local')
+  test.describe.configure({ mode: 'serial' })
+
+  const sufix = Date.now()
+
+  async function entrar(page, seccio) {
+    await page.goto('/profesorat')
+    await page.getByLabel('Contrasenya').fill(PASSWORD)
+    await page.getByRole('button', { name: 'Entra' }).click()
+    await page.waitForURL(/\/profesorat\/c\//)
+    await anarA(page, seccio)
+  }
+
+  // Ya dentro de la consola
+  async function anarA(page, seccio) {
+    await page.getByRole('navigation', { name: 'Seccions de la consola' }).getByRole('link', { name: 'Administració' }).click()
+    await expect(page.getByRole('navigation', { name: "Menú d'administració" })).toBeVisible()
+    // Administració no es de un curso
+    await expect(page.getByRole('combobox', { name: 'Curs', exact: true })).toHaveCount(0)
+    if (seccio) await page.getByRole('navigation', { name: "Menú d'administració" }).getByRole('link', { name: seccio }).click()
+  }
+
+  test('menú: entra en Cursos; Tokens y Còpia; Contingut vuelve al curso', async ({ page }) => {
+    await entrar(page)
+    await expect(page).toHaveURL(/\/profesorat\/c\/admin\/cursos$/)
+    await expect(page.getByRole('heading', { name: 'Cursos' })).toBeVisible()
+    await page.getByRole('link', { name: "Tokens d'agent" }).click()
+    await expect(page.getByRole('heading', { name: "Tokens d'agent (IA)" })).toBeVisible()
+    await page.getByRole('link', { name: 'Còpia de seguretat' }).click()
+    await expect(page.getByRole('link', { name: 'Descarrega còpia completa (JSON)' })).toHaveAttribute('href', '/api/admin/export')
+    await page.getByRole('navigation', { name: 'Seccions de la consola' }).getByRole('link', { name: 'Contingut' }).click()
+    await expect(page.getByRole('region', { name: /^Contingut de / })).toBeVisible()
+  })
+
+  test('Cursos: crear, editar, mover y borrar; el selector de curso se actualiza', async ({ page }) => {
+    const NOM = `Curs C5 ${sufix}`
+    await entrar(page)
+    const pantalla = page.locator('.admin-pantalla')
+    await pantalla.getByRole('button', { name: '+ Nou curs' }).click()
+    await pantalla.getByLabel('Nom', { exact: true }).fill(NOM)
+    await pantalla.getByRole('button', { name: 'Crea', exact: true }).click()
+    // Se abre para editarlo; es el último
+    const fila = pantalla.locator('.llista-admin > li', { hasText: NOM })
+    await expect(fila.getByRole('button', { name: `Edita ${NOM}` })).toHaveAttribute('aria-expanded', 'true')
+    await expect(fila).toContainText('inactiu')
+    await expect(fila.getByRole('button', { name: '↓ Baixa' })).toBeDisabled()
+
+    await fila.getByLabel('Preguntes per bloc').fill('12')
+    await fila.getByLabel('Actiu (visible per als alumnes)').check()
+    await fila.getByRole('button', { name: 'Desa', exact: true }).click()
+    await expect(fila.getByRole('status')).toHaveText('Desat.')
+    await expect(fila).not.toContainText('inactiu')
+
+    await fila.getByRole('button', { name: '↑ Puja' }).click()
+    await expect(pantalla.locator('.llista-admin > li').last()).not.toContainText(NOM)
+
+    // Está en el selector de la consola (en Contingut)
+    await fila.getByRole('link', { name: 'Contingut' }).click()
+    await expect(page.getByRole('combobox', { name: 'Curs', exact: true })).toContainText(NOM)
+    await expect(page.getByRole('region', { name: `Contingut de ${NOM}` })).toContainText('Aquest curs encara no té assignatures.')
+
+    await anarA(page)
+    await pantalla.getByRole('button', { name: `Edita ${NOM}` }).click()
+    await fila.getByRole('button', { name: 'Esborra el curs' }).click()
+    await fila.getByRole('button', { name: 'Sí, esborra' }).click()
+    await expect(pantalla.locator('.llista-admin > li', { hasText: NOM })).toHaveCount(0)
+  })
+
+  test('Historial enlaza con el tema; Bancs: el de un tema borrado sale "sin tema" y se borra', async ({ page }) => {
+    const TEMA = `Tema C5b ${sufix}`
+    // Un tema de preguntas tipo test (con su banco) que se borra
+    await entrar(page)
+    await page.getByRole('navigation', { name: 'Seccions de la consola' }).getByRole('link', { name: 'Contingut' }).click()
+    const valor = await page.getByLabel('Curs').getByRole('option', { name: /6è de primària/ }).getAttribute('value')
+    await page.getByLabel('Curs').selectOption(valor)
+    const contingut = page.getByRole('region', { name: 'Contingut de 6è de primària' })
+    const medi = contingut.getByRole('button', { name: /Medi/ })
+    if ((await medi.getAttribute('aria-expanded')) === 'false') await medi.click()
+    await contingut.locator('.assignatura-temes', { hasText: 'Medi' }).getByRole('link', { name: '+ Nou tema' }).click()
+    await page.getByLabel('Nom del tema').fill(TEMA)
+    await page.getByText('Preguntes tipus test', { exact: true }).click()
+    await page.getByRole('button', { name: "Crea l'esborrany" }).click()
+    await expect(page.getByRole('heading', { name: new RegExp(TEMA) })).toBeVisible()
+    const fitxa = page.url()
+
+    // Historial: el tema recién creado, con enlace a su historial (otros
+    // tests escriben a la vez: se busca el suyo)
+    await anarA(page, 'Historial')
+    const canvis = page.locator('.llista-canvis > li')
+    const creat = canvis.filter({ hasText: 'ha creat el tema (sense publicar)' }).filter({ hasText: TEMA })
+    await creat.getByRole('link', { name: `6è de primària › Medi › ${TEMA}` }).click()
+    await expect(page).toHaveURL(/\/profesorat\/c\/curs\/\d+\/tema\/\d+\/historial$/)
+
+    // Se borra el tema: su banco se queda sin tema
+    await page.goto(`${fitxa}/avancat`)
+    await page.getByRole('button', { name: 'Esborra el tema' }).click()
+    await page.getByRole('button', { name: 'Sí, esborra' }).click()
+    await expect(contingut).toBeVisible()
+
+    await anarA(page, 'Bancs de preguntes')
+    const sensTema = page.getByRole('region', { name: 'Sense cap tema' })
+    const fila = sensTema.locator('li', { hasText: `Medi: ${TEMA}` })
+    await expect(fila).toContainText('0 preguntes')
+    await fila.getByRole('button', { name: 'Esborra el banc' }).click()
+    await expect(fila).toContainText('No es pot desfer')
+    await fila.getByRole('button', { name: 'Sí, esborra' }).click()
+    await expect(page.getByRole('status')).toHaveText(`S’ha esborrat «Medi: ${TEMA}».`)
+    await expect(sensTema.locator('li', { hasText: `Medi: ${TEMA}` })).toHaveCount(0)
+    await expect(page.getByRole('region', { name: 'Compartits entre diversos temes' })).toBeVisible()
+
+    // Historial: el banco y el tema borrados, con su nombre y sin enlace (ya no existen)
+    await page.getByRole('link', { name: 'Historial' }).click()
+    await expect(canvis.filter({ hasText: 'ha esborrat el banc de preguntes' }).filter({ hasText: `banc «Medi: ${TEMA}»` })).toHaveCount(1)
+    const esborrat = canvis.filter({ hasText: 'ha esborrat el tema' }).filter({ hasText: `tema «${TEMA}»` })
+    await expect(esborrat).toHaveCount(1)
+    await expect(esborrat.getByRole('link')).toHaveCount(0)
+  })
+})

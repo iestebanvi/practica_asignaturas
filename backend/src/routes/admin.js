@@ -15,7 +15,7 @@ import { validarAlies } from '../validacion/alies.js'
 import { PARAMETRES } from '../catalogo/parametres.js'
 import { llistarTokens, crearToken, revocarToken } from '../db/tokens.js'
 import { llistarCanvis } from '../db/canvis.js'
-import { llistarCursos, temesDelCurs, fitxaTema, historial, ErrorTema, NoTrobat } from '../temes/consulta.js'
+import { llistarCursos, temesDelCurs, fitxaTema, historial, historialGlobal, llistarBancs, ErrorTema, NoTrobat } from '../temes/consulta.js'
 import { desferCanvi, historialAmbDesfer } from '../temes/desfer.js'
 import { publica, creaTema, copiaTema, ACTOR_CONSOLA, ErrorValidacio } from '../temes/escriptura.js'
 
@@ -377,11 +377,31 @@ router.patch(
   }),
 )
 
+// ?ambPreguntes=1 (Administració › Bancs): también con sus preguntas, si
+// ningún tema lo usa.
 router.delete(
   '/bancs/:id',
   asyncHandler(async (req, res) => {
     const id = idDe(req)
-    responderEstructura(res, id && (await borrarBanco(id)), 204, 'banc_no_trobat')
+    const ambPreguntes = req.query.ambPreguntes === '1'
+    responderEstructura(res, id && (await borrarBanco(id, { ambPreguntes })), 204, 'banc_no_trobat')
+  }),
+)
+
+// Administració › Bancs: todos, con sus preguntas y los temas que los usan.
+router.get(
+  '/bancs',
+  asyncHandler(async (req, res) => {
+    res.json(await llistarBancs())
+  }),
+)
+
+// Administració › Historial: todos los cambios, con "Desfés" y enlaces.
+router.get(
+  '/historial',
+  asyncHandler(async (req, res) => {
+    const abans = Number.isInteger(Number(req.query.abans)) && Number(req.query.abans) > 0 ? Number(req.query.abans) : undefined
+    res.json(await historialAmbDesfer(await historialGlobal({ limit: req.query.limit, abans })))
   }),
 )
 

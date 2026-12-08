@@ -8,12 +8,14 @@ import Contingut from './Contingut.jsx'
 import FitxaTema from './FitxaTema.jsx'
 import NouTema from './NouTema.jsx'
 import AlumnesCurs from './AlumnesCurs.jsx'
+import Administracio from './Administracio.jsx'
 
 export const RUTA_NOVA = '/profesorat/c'
 const ANTIGA = '/profesorat/consola'
 
 // Consola nueva (por temas), fase C2: la de entrada desde C2c; la antigua
-// (/profesorat/consola) sigue enlazada hasta C5 (Alumnes desde C5a).
+// (/profesorat/consola) sigue enlazada hasta C5c (Alumnes desde C5a,
+// Administració desde C5b).
 // Cabecera con las secciones y el curso; lo que aún no está aquí se abre en
 // la antigua. Ver docs/planes/plan-consola-i-mcp.md §8.
 export default function ConsolaNova() {
@@ -23,6 +25,7 @@ export default function ConsolaNova() {
   const cursId = match ? Number(match.params.cursId) : null
   // Sección activa: Alumnes, o Contingut (que incluye las fichas de los temas)
   const aAlumnes = match?.params['*'] === 'alumnes'
+  const aAdmin = Boolean(useMatch(`${RUTA_NOVA}/admin/*`))
 
   const carregar = useCallback(async () => {
     setEstado({ estado: 'carregant' })
@@ -38,6 +41,12 @@ export default function ConsolaNova() {
   useEffect(() => {
     carregar()
   }, [carregar])
+
+  // Después de tocar los cursos (Administració): el selector, sin "Carregant…".
+  const refrescaCursos = useCallback(async () => {
+    const cursos = await obtenerCursosTemes().catch(() => null)
+    if (cursos) setEstado((e) => (e.estado === 'ok' ? { ...e, cursos } : e))
+  }, [])
 
   useEffect(() => {
     if (cursId) desarCurs(cursId)
@@ -81,16 +90,14 @@ export default function ConsolaNova() {
           <p className="consola-sessio">{T.sessioFins(estado.sesion.caducaEn)}</p>
           <div className="consola-barra">
             <nav className="consola-seccions" aria-label={T.seccionsConsola}>
-              <NavLink to={curs ? `${RUTA_NOVA}/curs/${curs.id}` : RUTA_NOVA} className={() => (aAlumnes ? '' : 'active')}>
+              <NavLink to={curs ? `${RUTA_NOVA}/curs/${curs.id}` : RUTA_NOVA} className={() => (aAlumnes || aAdmin ? '' : 'active')}>
                 {T.seccioContingut}
               </NavLink>
-              {curs && (
-                <NavLink to={`${RUTA_NOVA}/curs/${curs.id}/alumnes`}>{T.seccioAlumnes}</NavLink>
-              )}
-              <Link to={ANTIGA} title={T.aLaConsolaAntiga}>
-                {T.seccioAdministracio} ↗
-              </Link>
+              <NavLink to={curs ? `${RUTA_NOVA}/curs/${curs.id}/alumnes` : `${RUTA_NOVA}/alumnes`}>{T.seccioAlumnes}</NavLink>
+              <NavLink to={`${RUTA_NOVA}/admin`}>{T.seccioAdministracio}</NavLink>
             </nav>
+            {/* Administració no es de un curso: sin selector */}
+            {!aAdmin && (
             <label className="selector-curs">
               {T.curs}{' '}
               <select
@@ -107,6 +114,7 @@ export default function ConsolaNova() {
                 ))}
               </select>
             </label>
+            )}
           </div>
 
           <Routes>
@@ -115,6 +123,8 @@ export default function ConsolaNova() {
             <Route path="curs/:cursId/tema/:temaId/*" element={<FitxaTema />} />
             <Route path="curs/:cursId/nou-tema" element={<NouTema />} />
             <Route path="curs/:cursId/alumnes" element={<AlumnesCurs cursos={cursos} />} />
+            <Route path="alumnes" element={<EntradaCurs cursos={cursos} sufix="/alumnes" />} />
+            <Route path="admin/*" element={<Administracio onCanviCursos={refrescaCursos} />} />
             <Route path="*" element={<Navigate to={RUTA_NOVA} replace />} />
           </Routes>
         </>
@@ -123,9 +133,10 @@ export default function ConsolaNova() {
   )
 }
 
-// /profesorat/c → el último curso elegido (o el primero activo).
-function EntradaCurs({ cursos }) {
+// /profesorat/c (y /profesorat/c/alumnes) → el último curso elegido (o el
+// primero activo).
+function EntradaCurs({ cursos, sufix = '' }) {
   const id = cursPerDefecte(cursos, llegirCurs())
   if (!id) return <p>{T.senseCursos}</p>
-  return <Navigate to={`${RUTA_NOVA}/curs/${id}`} replace />
+  return <Navigate to={`${RUTA_NOVA}/curs/${id}${sufix}`} replace />
 }

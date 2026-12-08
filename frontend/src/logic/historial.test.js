@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { nomAutor, descriuCanvi, detallCanvi } from './historial.js'
+import { nomAutor, descriuCanvi, detallCanvi, llocDelCanvi } from './historial.js'
 
 const pregunta = { enunciado: 'Quan va arribar Colom a Amèrica?', respuesta: '1492', opciones: ['1492', '1500'], tema: 5, activo: true, esborrany: false }
 
@@ -41,5 +41,31 @@ describe('historial en català', () => {
       { camp: 'les opcions', abans: '1492 · 1500', despres: '1492 · 1600' },
     ])
     expect(detallCanvi({ entitat: 'pregunta', abans: null, despres: pregunta })).toEqual([])
+  })
+
+  it('cursos, asignaturas y el banco borrado con sus preguntas', () => {
+    const a = { nombre: 'Medi', icono: '🌍', color: '#fff', activo: true }
+    expect(descriuCanvi({ entitat: 'asignatura', accio: 'crea', despres: a })).toBe("ha creat l'assignatura «Medi»")
+    expect(descriuCanvi({ entitat: 'curso', accio: 'borra', abans: { nombre: '3r' } })).toBe('ha esborrat el curs «3r»')
+    expect(descriuCanvi({ entitat: 'asignatura', accio: 'edita', abans: a, despres: { ...a, activo: false } })).toBe("ha desactivat l'assignatura «Medi»")
+    expect(descriuCanvi({ entitat: 'curso', accio: 'edita', abans: a, despres: { ...a, nombre: 'Medi 2', icono: '🌋' } })).toBe(
+      'ha canviat el nom i l\'icona del curs «Medi 2»',
+    )
+    expect(descriuCanvi({ entitat: 'banco', accio: 'borra', abans: { nombre: 'Cos', preguntes: [{}, {}] } })).toBe(
+      'ha esborrat el banc de preguntes «Cos» i les seves 2 preguntes',
+    )
+    expect(descriuCanvi({ entitat: 'banco', accio: 'borra', abans: { nombre: 'Cos' } })).toBe('ha esborrat el banc de preguntes')
+    expect(descriuCanvi({ entitat: 'banco', accio: 'borra', abans: { nombre: 'Cos', preguntes: [{}] } })).toBe(
+      'ha esborrat el banc de preguntes «Cos» i la seva pregunta',
+    )
+  })
+
+  it('dónde: los temas que toca, el curso o, si ya no existe, el nombre', () => {
+    const t = { id: 5, nom: 'Expedient', cursId: 2, curs: '6è', assignatura: 'Medi' }
+    expect(llocDelCanvi({ entitat: 'pregunta', temes: [t] })).toEqual([{ nom: '6è › Medi › Expedient', to: '/profesorat/c/curs/2/tema/5/historial' }])
+    expect(llocDelCanvi({ entitat: 'asignatura', temes: [], cursId: 2, despres: { nombre: 'Medi' } })).toEqual([{ nom: 'Medi', to: '/profesorat/c/curs/2' }])
+    expect(llocDelCanvi({ entitat: 'modo', accio: 'borra', temes: [], cursId: null, abans: { nombre: 'Vell' } })).toEqual([{ nom: 'tema «Vell»' }])
+    expect(llocDelCanvi({ entitat: 'pregunta', temes: [], cursId: null, abans: {} })).toEqual([])
+    expect(llocDelCanvi({ entitat: 'curso', accio: 'borra', temes: [], cursId: null, abans: { nombre: '3r' } })).toEqual([])
   })
 })

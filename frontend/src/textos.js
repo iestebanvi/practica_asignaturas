@@ -1,6 +1,9 @@
 // Textos de la interfaz (en catalán). El contenido de cada asignatura (palabras
 // en inglés, enunciados de problemas...) no va aquí: llega con el propio
 // ejercicio.
+// " i la seva pregunta" / " i les seves 3 preguntes" / ""
+const ambLesSeves = (n) => (n === 0 ? '' : n === 1 ? ' i la seva pregunta' : ` i les seves ${n} preguntes`)
+
 export const T = {
   marca: 'Practica Assignatures',
   inici: 'Inici',
@@ -315,6 +318,24 @@ export const T = {
   editaAssignatura: 'Edita l’assignatura',
   noBuitAssignaturaTemes: 'Per esborrar-la, primer esborra’n els temes (o desmarca «Actiu» perquè els alumnes no la vegin).',
   alumnesDe: (curs) => `Alumnes de ${curs}`,
+  // Administració (consola nova)
+  menuAdministracio: "Menú d'administració",
+  seccioAdmin: { cursos: 'Cursos', bancs: 'Bancs de preguntes', tokens: "Tokens d'agent", historial: 'Historial', copia: 'Còpia de seguretat' },
+  nAssignatures: (n) => (n === 1 ? '1 assignatura' : `${n} assignatures`),
+  editaElCurs: (nom) => `Edita ${nom}`,
+  bancsAjuda: (n) =>
+    `Els bancs es creen sols amb cada tema. Aquí hi ha els que comparteixen diversos temes i els que ja no fa servir cap tema. Els altres ${n} són d’un sol tema i es gestionen des del tema.`,
+  bancsSenseTema: 'Sense cap tema',
+  capBancSenseTema: 'Tots els bancs els fa servir algun tema.',
+  bancsCompartits: 'Compartits entre diversos temes',
+  capBancCompartit: 'Cap banc no el comparteixen diversos temes.',
+  elFanServir: 'El fan servir:',
+  esborraBancAmbPreguntes: (n) => `Esborra el banc${ambLesSeves(n)}`,
+  segurEsborrarBanc: (nom, n) =>
+    `Segur que vols esborrar «${nom}»${ambLesSeves(n)}? No es pot desfer (${n ? 'queden copiades a l’historial' : 'és buit'}).`,
+  bancEsborrat: (nom) => `S’ha esborrat «${nom}».`,
+  historialGlobalAjuda: 'Tots els canvis del contingut, els més nous primer. Cada canvi enllaça amb el tema (o el curs) que toca.',
+  mesAntics: 'Més antics',
   publicat: 'publicat',
   noPublicat: 'no publicat',
   nEsborranys: (n) => (n === 1 ? '1 esborrany' : `${n} esborranys`),

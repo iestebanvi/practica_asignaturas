@@ -2980,3 +2980,83 @@ button:active,
   border-radius: var(--radi);
   box-shadow: var(--ombra-panell);
 }
+
+/* Consola nova, C5b: Administració (menú a la izquierda y la pantalla) */
+.administracio {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .administracio {
+    grid-template-columns: 1fr;
+  }
+}
+
+.menu-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  background: #ffffff;
+  border-radius: var(--radi);
+  box-shadow: var(--ombra-panell);
+  padding: 0.5rem;
+}
+
+.menu-admin a {
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  color: #2b2b2b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu-admin a:hover {
+  background: #f5f5f5;
+}
+
+.menu-admin a.active {
+  background: #e1f5fe;
+}
+
+.admin-pantalla {
+  background: #ffffff;
+  border-radius: var(--radi);
+  box-shadow: var(--ombra-panell);
+  padding: 0.75rem 1.25rem 1.25rem;
+  min-width: 0;
+}
+
+.admin-pantalla h2 {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 1.3rem;
+}
+
+.llista-admin {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.llista-admin > li {
+  padding: 0.5rem 0.25rem;
+}
+
+.llista-admin > li + li {
+  border-top: 1px solid #f0f0f0;
+}
+
+.linia-admin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+}
+
+.canvi-lloc {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-text-suau);
+}

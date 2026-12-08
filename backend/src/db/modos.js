@@ -124,17 +124,37 @@ export async function actualizarBanco(id, cambios = {}, { autor } = {}) {
   return { fila: rows[0] }
 }
 
-// Solo si no tiene preguntas y ningún modo lo usa.
-export async function borrarBanco(id, { autor } = {}) {
-  const { rows } = await pool.query(
-    `SELECT (SELECT count(*)::int FROM preguntas WHERE banco_id = $1) AS preguntas,
-            (SELECT count(*)::int FROM modos WHERE banco_id = $1) AS modos
-       FROM bancos WHERE id = $1`,
-    [id],
-  )
-  if (!rows.length) return null
-  if (rows[0].preguntas > 0 || rows[0].modos > 0) return { error: 'no_buit' }
-  const { rows: borrat } = await pool.query(`DELETE FROM bancos WHERE id = $1 RETURNING ${COLUMNAS_BANCO}`, [id])
-  await registrarCanvi({ autor, entitat: 'banco', entitatId: id, bancoId: id, accio: 'borra', abans: borrat[0] })
-  return { fila: { id } }
+// Solo si ningún modo lo usa y, salvo con "ambPreguntes", si no tiene
+// preguntas. Con "ambPreguntes" (consola nueva, Administració › Bancs) se
+// borran también sus preguntas: quedan copiadas en el historial ("abans").
+export async function borrarBanco(id, { autor, ambPreguntes = false } = {}) {
+  const cliente = await pool.connect()
+  try {
+    await cliente.query('BEGIN')
+    const { rows } = await cliente.query(
+      `SELECT (SELECT count(*)::int FROM preguntas WHERE banco_id = $1) AS preguntas,
+              (SELECT count(*)::int FROM modos WHERE banco_id = $1) AS modos
+         FROM bancos WHERE id = $1 FOR UPDATE`,
+      [id],
+    )
+    if (!rows.length) {
+      await cliente.query('ROLLBACK')
+      return null
+    }
+    if (rows[0].modos > 0 || (rows[0].preguntas > 0 && !ambPreguntes)) {
+      await cliente.query('ROLLBACK')
+      return { error: 'no_buit' }
+    }
+    const { rows: preguntes } = await cliente.query('SELECT * FROM preguntas WHERE banco_id = $1 ORDER BY id', [id])
+    const { rows: borrat } = await cliente.query(`DELETE FROM bancos WHERE id = $1 RETURNING ${COLUMNAS_BANCO}`, [id])
+    const abans = preguntes.length ? { ...borrat[0], preguntes } : borrat[0]
+    await registrarCanvi({ autor, entitat: 'banco', entitatId: id, bancoId: id, accio: 'borra', abans }, cliente)
+    await cliente.query('COMMIT')
+    return { fila: { id, preguntes: preguntes.length } }
+  } catch (err) {
+    await cliente.query('ROLLBACK').catch(() => {})
+    throw err
+  } finally {
+    cliente.release()
+  }
 }

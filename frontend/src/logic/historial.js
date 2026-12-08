@@ -57,7 +57,10 @@ export function descriuCanvi(c, perId = new Map()) {
       return `ha importat ${n === 1 ? '1 pregunta' : `${n} preguntes`}${c.despres?.esborrany ? ' (esborrany)' : c.despres?.inactivas ? ' (inactives)' : ''}`
     }
     if (c.accio === 'crea') return 'ha creat el banc de preguntes'
-    if (c.accio === 'borra') return 'ha esborrat el banc de preguntes'
+    if (c.accio === 'borra') {
+      const n = c.abans?.preguntes?.length ?? 0
+      return `ha esborrat el banc de preguntes${n ? ` «${c.abans.nombre}» i ${n === 1 ? 'la seva pregunta' : `les seves ${n} preguntes`}` : ''}`
+    }
     const camps = [
       ...(!igual(c.abans?.apartats, c.despres?.apartats) ? ['els noms dels apartats'] : []),
       ...(c.abans?.nombre !== c.despres?.nombre ? ['el nom del banc'] : []),
@@ -72,7 +75,34 @@ export function descriuCanvi(c, perId = new Map()) {
     const camps = campsCanviats(a, d, CAMPS_TEMA).map((k) => CAMPS_TEMA[k])
     return camps.length ? `ha canviat ${llista(camps)} del tema` : 'ha desat el tema sense canvis'
   }
+  if (c.entitat === 'curso' || c.entitat === 'asignatura') {
+    const nom = `«${(c.despres ?? c.abans)?.nombre ?? ''}»`
+    const [que, deQue] = c.entitat === 'curso' ? [`el curs ${nom}`, `del curs ${nom}`] : [`l'assignatura ${nom}`, `de l'assignatura ${nom}`]
+    if (c.accio === 'crea') return `ha creat ${que}`
+    if (c.accio === 'borra') return `ha esborrat ${que}`
+    const { abans: a, despres: d } = c
+    if (a && d && a.activo !== d.activo) return `ha ${d.activo ? 'activat' : 'desactivat'} ${que}`
+    const camps = campsCanviats(a, d, CAMPS_ESTRUCTURA).map((k) => CAMPS_ESTRUCTURA[k])
+    return camps.length ? `ha canviat ${llista(camps)} ${deQue}` : `ha desat ${que} sense canvis`
+  }
   return `${c.accio} ${c.entitat}`
+}
+
+const CAMPS_ESTRUCTURA = { nombre: 'el nom', icono: "l'icona", color: 'el color', nivel: 'la dificultat', config: 'les opcions' }
+
+// Historial de todo (Administració): a qué se refiere cada cambio, para
+// enlazarlo. [{ nom, to? }]: los temas que toca (con su pestaña Historial), el
+// curso (su Contingut) o, si ya no existe, solo el nombre.
+export function llocDelCanvi(c) {
+  const base = '/profesorat/c/curs'
+  if (c.temes?.length) {
+    return c.temes.map((t) => ({ nom: `${t.curs} › ${t.assignatura} › ${t.nom}`, to: `${base}/${t.cursId}/tema/${t.id}/historial` }))
+  }
+  const fila = c.despres ?? c.abans
+  if (c.cursId) return [{ nom: fila?.nombre ?? '', to: `${base}/${c.cursId}` }]
+  // (los cursos y asignaturas ya llevan el nombre en la frase)
+  const prefix = { modo: 'tema', banco: 'banc' }[c.entitat]
+  return prefix && fila?.nombre ? [{ nom: `${prefix} «${fila.nombre}»` }] : []
 }
 
 // Detalle de un cambio: [{ camp, abans, despres }] en texto, para desplegarlo.

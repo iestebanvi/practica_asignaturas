@@ -231,6 +231,59 @@ export async function historial(abast, { temaId, limit = 20 } = {}) {
   return llistarCanvis({ entitat: 'modo', entitatId: m.id, bancoId: m.banco_id, limit: limite })
 }
 
+// Historial de todo (Administració › Historial): los últimos cambios, de
+// página en página ("abans" = id del último que ya se tiene), y a qué temas
+// tocan (el propio tema, o los que usan el banco del cambio) o a qué curso
+// (cambios de cursos y asignaturas), para enlazarlos.
+export async function historialGlobal({ limit = 50, abans } = {}) {
+  const canvis = await llistarCanvis({ limit: Math.min(Math.max(Number(limit) || 50, 1), 200), abans })
+  const ids = (entitat) => canvis.filter((c) => c.entitat === entitat).map((c) => c.entitatId)
+  const [{ rows: temes }, { rows: assignatures }, { rows: cursos }] = await Promise.all([
+    pool.query(
+      `SELECT m.id::int, m.nombre AS nom, m.banco_id::int AS "bancId", c.id::int AS "cursId", c.nombre AS curs, a.nombre AS assignatura
+         FROM modos m JOIN asignaturas a ON a.id = m.asignatura_id JOIN cursos c ON c.id = a.curso_id
+        WHERE m.id = ANY($1) OR m.banco_id = ANY($2)
+        ORDER BY c.orden, a.orden, m.orden, m.id`,
+      [ids('modo'), canvis.map((c) => c.bancoId).filter(Boolean)],
+    ),
+    pool.query('SELECT id::int, curso_id::int AS "cursId" FROM asignaturas WHERE id = ANY($1)', [ids('asignatura')]),
+    pool.query('SELECT id::int FROM cursos WHERE id = ANY($1)', [ids('curso')]),
+  ])
+  const cursDe = (c) => {
+    if (c.entitat === 'curso') return cursos.some((x) => x.id === c.entitatId) ? c.entitatId : null
+    if (c.entitat === 'asignatura') return assignatures.find((x) => x.id === c.entitatId)?.cursId ?? null
+    return null
+  }
+  return canvis.map((c) => ({
+    ...c,
+    temes: (c.entitat === 'modo'
+      ? temes.filter((t) => t.id === c.entitatId)
+      : c.bancoId
+        ? temes.filter((t) => t.bancId === c.bancoId)
+        : []
+    ).map(({ bancId, ...t }) => t),
+    cursId: cursDe(c),
+  }))
+}
+
+// Bancos con cuántas preguntas tienen y qué temas los usan (Administració ›
+// Bancs): los compartidos y los que ya no usa ningún tema.
+export async function llistarBancs() {
+  const { rows } = await pool.query(
+    `SELECT b.id::int, b.nombre AS nom, b.formato AS format,
+            (SELECT count(*)::int FROM preguntas p WHERE p.banco_id = b.id) AS preguntes,
+            COALESCE((
+              SELECT json_agg(json_build_object('id', m.id::int, 'nom', m.nombre, 'cursId', c.id::int,
+                                                'curs', c.nombre, 'assignatura', a.nombre)
+                              ORDER BY c.orden, a.orden, m.orden, m.id)
+                FROM modos m JOIN asignaturas a ON a.id = m.asignatura_id JOIN cursos c ON c.id = a.curso_id
+               WHERE m.banco_id = b.id
+            ), '[]') AS temes
+       FROM bancos b ORDER BY b.nombre, b.id`,
+  )
+  return rows
+}
+
 // Catálogo de tipos de ejercicio: por grupos, con el formato de banco que
 // necesitan (null = se generan solos) y sus parámetros de dificultad. Se puede
 // filtrar por grupo o por tipo (texto que contenga).

@@ -171,6 +171,23 @@ export function crearModo(asignaturaId, datos) {
   return peticion(`/api/admin/assignatures/${encodeURIComponent(asignaturaId)}/modes`, json('POST', datos))
 }
 
+// Administració › Bancs: todos, con sus preguntas y los temas que los usan.
+export function obtenerBancs() {
+  return peticion('/api/admin/bancs')
+}
+
+// Borra un banco que ya no usa ningún tema, con sus preguntas.
+export function borrarBancAmbPreguntes(id) {
+  return peticion(`/api/admin/bancs/${encodeURIComponent(id)}?ambPreguntes=1`, { method: 'DELETE' })
+}
+
+// Administració › Historial: los últimos cambios de todo ("abans": id del
+// último que ya se tiene, para pedir los anteriores).
+export function obtenerHistorial({ abans, limit = 50 } = {}) {
+  const q = new URLSearchParams({ limit: String(limit), ...(abans ? { abans: String(abans) } : {}) })
+  return peticion(`/api/admin/historial?${q}`)
+}
+
 export function crearBanco(datos) {
   return peticion('/api/admin/bancs', json('POST', datos))
 }

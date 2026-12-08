@@ -1,6 +1,6 @@
 # Plan: rehacer la consola del profesorado y servidor MCP para agentes de IA
 
-> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. C3 entera hecha (§9). C4 hecha (§10). C5 acordada (§11): C5a hecha; siguiente C5b (Administració). Cuentas de profesor (P) al final.
+> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. C3 entera hecha (§9). C4 hecha (§10). C5 acordada (§11): C5a y C5b hechas; siguiente C5c (retirar la consola antigua). Cuentas de profesor (P) al final.
 
 Dos retos relacionados:
 - **A. Consola**: hoy no es lo bastante clara para gestionar temas y preguntas. Se propone rehacerla alrededor del **tema**, no de las tablas de la BD.
@@ -565,3 +565,15 @@ Se reutilizan `FormEstructura` (cursos y asignaturas), `LlistaAlies`, `TokensAge
 - **Alumnes** (`nova/AlumnesCurs.jsx`, ruta `curs/:cursId/alumnes`): la `LlistaAlies` de siempre, del curso elegido arriba. Al cambiar de curso se queda en Alumnes; "Contingut" se marca en todo lo demás (también en las fichas de los temas). Administració sigue llevando a la antigua hasta C5b.
 - **e2e**: el de àlies (`alies.spec.js`) entra ya por la nueva; nuevos en `consola-nova.spec.js`: Alumnes como sección, y crear, editar, mover, ordenar sus temas y borrar una asignatura.
 - **Desplegada** el 2026-12-08 (commit `9adbde5`): e2e contra producción en verde (35).
+
+### Cómo quedó C5b (hecha, 2026-12-08)
+- **Administració** (`nova/Administracio.jsx`, rutas `/profesorat/c/admin/...`): menú a la izquierda (Cursos, Bancs de preguntes, Tokens d'agent, Historial, Còpia de seguretat; en móvil, encima) y la pantalla a la derecha. Carga una vez el contenido entero (`/api/admin/contingut`), que usan Cursos, Tokens y Còpia. En Administració no sale el selector de curso; "Contingut" y "Alumnes" llevan al último curso elegido.
+- **Cursos** (`AdminCursos.jsx`): la lista con el número de asignaturas, enlace a su Contingut y "Edita", que abre el `FormEstructura` de siempre con ↑↓ y borrar (solo sin asignaturas). "+ Nou curs" al final. Cada cambio actualiza también el selector de curso de la consola, sin recargar.
+- **Bancs** (`AdminBancs.jsx`), decisión 2: dos listas, "Sense cap tema" (con "Esborra el banc i les seves N preguntes" y confirmación) y "Compartits entre diversos temes" (con enlace a cada tema). Los de un solo tema no salen: se cuentan en la ayuda.
+  - Backend: `GET /api/admin/bancs` (`llistarBancs` en `temes/consulta.js`) y `DELETE /api/admin/bancs/:id?ambPreguntes=1`: `borrarBanco` en una transacción; solo si ningún tema lo usa; las preguntas borradas quedan copiadas en el `abans` del cambio (no se pueden desfer, pero no se pierden). Sin `ambPreguntes`, lo de siempre (solo vacío).
+- **Historial** (`AdminHistorial.jsx`): todos los cambios, 50 por página ("Més antics"), con "Desfés" y, debajo de cada uno, a qué se refiere: los temas que toca (enlace a su pestaña Historial), el curso (enlace a su Contingut) o, si ya no existe, el nombre.
+  - Backend: `GET /api/admin/historial?limit=&abans=` (`historialGlobal`: añade `temes` y `cursId` a cada cambio; `llistarCanvis` acepta `abans`).
+  - La lista de cambios se comparte con la pestaña del tema (`nova/LlistaCanvis.jsx`). `historial.js` describe también cursos y asignaturas, y el banco borrado con sus preguntas; `llocDelCanvi` da el enlace.
+- **Tokens**: la pantalla de siempre (`TokensAgent`). **Còpia**: el resumen (cursos, modos, bancos, preguntas) y la descarga del JSON.
+- **e2e** (`consola-nova.spec.js`, "Administració"): menú, cursos (crear, editar, mover, borrar y el selector), historial con enlace al tema, y el banco de un tema borrado que se borra desde Bancs. Como otros tests escriben a la vez en el historial, se busca cada cambio por su texto, no por su posición.
+
