@@ -421,6 +421,7 @@ Una tabla con un nivel por columna (en el móvil, una tarjeta por nivel). Filas:
 - Los tipos y la dificultad siguen, hasta C3b, en la consola antigua (enlace al pie).
 - Tests: `nivellsTema.test.js` y e2e "Nivells" en `e2e/consola-nova.spec.js` (ejemplo, Descarta, nivel nuevo cerrado con un apartado, Desa, la API y el historial).
 - Nota: `e2e/percentatges.spec.js` falló una vez por azar (no salió ninguna pregunta con respuesta en fracción en las vueltas del test); pasa solo y no tiene que ver con C3a.
+- **Desplegada el 2026-12-08** (commit 2615aaf; sin migraciones): `make test-e2e-prod` en verde (35).
 
 ### C3b: Opcions avançades y pestaña Avançat
 - **Opcions avançades** (plegado, debajo de la tabla), por nivel:
