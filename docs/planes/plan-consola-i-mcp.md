@@ -1,6 +1,6 @@
 # Plan: rehacer la consola del profesorado y servidor MCP para agentes de IA
 
-> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. C3 entera hecha (§9). Siguiente: C4 (asistente "Nou tema"). Cuentas de profesor (P) al final.
+> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. C3 entera hecha (§9). Siguiente: C4, propuesta en §10 (pendiente de acuerdo). Cuentas de profesor (P) al final.
 
 Dos retos relacionados:
 - **A. Consola**: hoy no es lo bastante clara para gestionar temas y preguntas. Se propone rehacerla alrededor del **tema**, no de las tablas de la BD.
@@ -450,3 +450,45 @@ Una tabla con un nivel por columna (en el móvil, una tarjeta por nivel). Filas:
 ### Decisiones de C3 (confirmadas 2026-12-08)
 1. **Receptes: no por ahora**; se vuelven a mirar después de C4 si se echan de menos (la ❓2 de §6 queda cerrada así).
 2. **Niveles: un solo `Desa` por pestaña**, con `Descarta` y aviso de cambios sin guardar.
+
+## 10. C4: asistente "Nou tema" y lo pendiente de revisar (propuesta, 2026-12-08)
+
+Objetivo: que un profesor cree un tema nuevo sin conocer bancos, formatos ni tipos, y que vea de un vistazo lo que han dejado los agentes por revisar. Hoy "+ Nou tema" abre el formulario largo de la consola antigua.
+
+### Idea: asistente corto + "següents passos" en la ficha
+El asistente pide **solo lo necesario para crear el tema en borrador**. El resto (preguntas, niveles, probar, publicar) se hace en la ficha del tema, que ya lo tiene todo (C2–C3). La ficha lo guía con una lista de pasos mientras el tema no esté publicado. Así no se duplican pantallas (❓1).
+
+**Asistente** (`/profesorat/c/curs/<curso>/nou-tema?assignatura=<id>`, desde el botón de cada asignatura en Contingut):
+1. **Nom** del tema. La dirección web se propone sola y se puede cambiar en "Més opcions", junto con el color, que por defecto es el de la asignatura.
+2. **Què es practica?** Cinco tarjetas con un ejemplo cada una:
+
+   | Opción | Qué crea por debajo |
+   |---|---|
+   | **Preguntes tipus test** (enunciat + opcions) | banco de opción múltiple + tipo `medi-test`; se le pueden poner apartados con nombre en el mismo paso |
+   | **Vocabulari** (paraula ↔ traducció) | banco de traducción; nivel 1 "triar" (`vocabulario`), nivel 2 "escriure" (`vocabulario-escrito`) |
+   | **Problemes amb resposta numèrica** | banco numérico + `problema` |
+   | **Exercicis que es generen sols** (sumes, fraccions, accents…) | sin banco; se eligen los tipos con el catálogo de C3b (buscador y ejemplos) |
+   | **Copiar un tema que ja existeix** | los mismos niveles, tipos y dificultad; las preguntas, ver ❓2 |
+3. **Crea l'esborrany** → se abre la ficha del tema nuevo (sin publicar).
+
+**"Següents passos"** en la ficha, solo mientras el tema no está publicado. Una lista que se va marcando sola:
+- ☐ **Afegeix preguntes** (si tiene banco). Enlaces a "Escriu-ne", "Importa'n" y **"Que ho faci un agent"**: este último enseña una orden ya preparada para Claude Code con el id del tema (p. ej. «Al tema 123 (Medi 6è, «El cos humà») crea 30 preguntes tipus test a partir d'aquests apunts: …») y recuerda que quedarán en borrador.
+- ☐ **Revisa els nivells** (pestaña Nivells).
+- ☐ **Prova'l**.
+- ☐ **Publica'l**.
+
+### "Pendent de revisar" en Contingut
+Arriba de la lista del curso, si hay algo, un recuadro **"Pendent de revisar"** con:
+- los temas sin publicar;
+- los temas con preguntas en borrador de un agente ("Expedient 1492 · 12 esborranys de agent (Ismael)").
+
+Cada línea enlaza a su ficha (pestaña Preguntes, filtrada por borradores). Sustituye a la lista "Pendents d'aprovar" que se descartó en la decisión 9: es la misma idea, pero sin un estado nuevo.
+
+### Backend
+- `POST /api/admin/temes`: crea el tema (y su banco) con la función `creaTema` del MCP y `ACTOR_CONSOLA`. Así las reglas son las mismas: borrador, banco con nombre automático y validación.
+- `POST /api/admin/temes/:id/copia` (opción e).
+- `GET /api/admin/temes?curs=` ya da todo lo de "Pendent de revisar". El autor de los borradores sale del historial: un campo más, `esborranysDe`.
+
+### Pendientes ❓ (C4)
+1. ❓ **Forma del asistente**: propuesta, **asistente corto (nombre + qué se practica) y "següents passos" en la ficha**. La alternativa es un asistente largo de 5 pasos que también pide preguntas y niveles. Tiene más pantallas, duplica lo que ya hace la ficha y, si se deja a medias, no queda nada guardado.
+2. ❓ **Copiar un tema: ¿y las preguntas?** Propuesta, **copiarlas a un banco nuevo** (con los nombres de los apartados): el tema nuevo es independiente y se puede cambiar sin tocar el original. La alternativa es **compartir el banco**: no se duplica nada, pero cualquier cambio en las preguntas afecta a los dos temas, y eso confunde.
