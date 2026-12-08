@@ -1,6 +1,6 @@
 # Plan: rehacer la consola del profesorado y servidor MCP para agentes de IA
 
-> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. C3 entera hecha (§9). C4 hecha (§10). C5 hecha entera (§11): la consola nueva es la única. Queda la fase P (cuentas de profesor) y M3 (opcional). Cuentas de profesor (P) al final.
+> **Estado: hecho** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7), C2 entera (C2a, C2b, C2c; §8), C3 (§9), C4 (§10) y C5 (§11): la consola nueva es la única. **La fase P (cuentas de profesor y sus tokens) queda aplazada sin fecha** (2026-12-08, decisión 13): se retomará si algún día entra un profesor real. M3, opcional.
 
 Dos retos relacionados:
 - **A. Consola**: hoy no es lo bastante clara para gestionar temas y preguntas. Se propone rehacerla alrededor del **tema**, no de las tablas de la BD.
@@ -171,14 +171,14 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 | **M1** | MCP de solo lectura (`/mcp`, token). Probarlo desde Claude Code | C1 |
 | **M2** | MCP con escritura (asignaturas, temas, niveles, preguntas; todo nace en borrador y se publica cuando el profesor lo pide) | M1 |
 | **C1b** | Arreglo rápido en la consola actual: árbol agrupado por asignatura y plegable (petición del usuario; independiente del resto) | — |
-| **P** | Cuentas de profesor (§6.2) y tokens asociados a cada profesor | M2 |
+| **P** | (Aplazada sin fecha, decisión 13) Cuentas de profesor (§6.2) y tokens asociados a cada profesor | M2 |
 | **C2** | Consola nueva: inicio por curso/asignatura y ficha de tema con pestañas (Resum, Preguntes, Historial); convive con la antigua | C1 |
 | **C3** | Pestaña Nivells comparativa, tipos con ejemplo, apartados con nombre | C2 |
 | **C4** | Asistente "Nou tema" y revisión de lo que hacen los agentes | C3, M2 |
 | **C5** | Retirar la consola antigua; Alumnes en sección propia | C4 |
 | **M3** | (Opcional) recursos y prompts del MCP; OAuth para claude.ai | M2 |
 
-**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → ~~M1~~ → ~~M2~~ → ~~C1b~~ → ~~C2~~ → ~~C3~~ → ~~C4~~ → ~~C5~~ → **P** (movida al final el 2026-12-08). M3, opcional, cuando haga falta.
+**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → ~~M1~~ → ~~M2~~ → ~~C1b~~ → ~~C2~~ → ~~C3~~ → ~~C4~~ → ~~C5~~. **P** aplazada sin fecha (2026-12-08, decisión 13). M3, opcional, cuando haga falta.
 
 ## 6. Decisiones
 ### Confirmadas (2026-12-07)
@@ -196,9 +196,10 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 10. **Redistribución de la consola (§3.1) aceptada** con las propuestas: selector de curso arriba; cada profesor gestiona los àlies de los cursos donde tiene alguna asignatura; "Opcions avançades" de los niveles plegadas para todos; la dificultad del curso pasa a Administració › Cursos; basta con el esquema, sin boceto clicable.
 11. **Corregir lo ya publicado se aplica al momento** (confirmado 2026-12-07): una errata en una pregunta o un cambio de nivel en un tema publicado no pasa por borrador; queda en el historial y se puede deshacer (§7.4).
 12. **Las cuentas de profesor (fase P) van al final** (2026-12-08), después de C5. Mientras tanto la consola sigue con la contraseña única (administrador) y los profesores trabajan con su token por MCP. Lo que C2–C5 hagan "por profesor" (ver solo sus asignaturas, sus àlies, sus tokens) se deja preparado pero no se activa hasta P.
+13. **La fase P queda aplazada sin fecha** (2026-12-08): ni cuentas de profesor ni tokens por profesor de momento. Se retomará si algún día entra un profesor real; mientras, el administrador entra con la contraseña única y crea los tokens en Administració › Tokens. Apuntado en `docs/pendiente.md` §4.
 
 ### Pendientes ❓
-1. ❓ (fase P, al final) **Cómo entra cada profesor** (propuestas: correo + contraseña creada por el administrador, o enlace de invitación).
+1. ❓ (fase P, aplazada sin fecha) **Cómo entra cada profesor** (propuestas: correo + contraseña creada por el administrador, o enlace de invitación).
 2. ~~❓ (C2–C4) "Receptes" (§3.2)~~ → no por ahora (2026-12-08, §9).
 
 ## 7. Detalle de C1, M1, M2 y C1b (lo primero que se hace)

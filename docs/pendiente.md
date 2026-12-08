@@ -57,7 +57,7 @@ Ojo: el catálogo de tipos está duplicado a propósito (frontend `logic/tiposEj
 - **Reordenar preguntas** de un banco (hoy salen al azar, así que el orden no afecta a los alumnos).
 - **Mover un modo a otra asignatura** (hoy: borrarlo y crearlo en la otra; el banco no se pierde).
 - **Aviso si dos profesores editan lo mismo a la vez** (hoy gana el último que guarda).
-- **Cuentas individuales de profesorado** (hoy una contraseña compartida, `TEACHER_PASSWD`).
+- **Cuentas individuales de profesorado y sus tokens** (hoy una contraseña compartida, `TEACHER_PASSWD`, y los tokens de agente los crea el administrador). Es la fase P del plan de la consola (`docs/planes/plan-consola-i-mcp.md` §5, §6.2 y decisión 13), aplazada el 2026-12-08 hasta que entre un profesor real; falta decidir cómo entra cada profesor.
 
 ## 5. Fallo intermitente de los e2e sin resolver
 
