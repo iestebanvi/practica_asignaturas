@@ -336,6 +336,7 @@ C2 es la primera parte de la consola nueva (§3.1): navegación por curso y la *
   - `backend/test/consola-temes.test.js` (ficha, publicar y despublicar).
   - `frontend/src/logic/consolaNova.test.js` (agrupar y filtrar).
   - `e2e/consola-nova.spec.js` ("fitxa del tema"): un tema propio del test, con un borrador creado por MCP como lo haría un agente, y comprobación con la API pública.
+- **C2a y C2b desplegadas juntas el 2026-12-08** (commit 5d8322d; sin migraciones). El despliegue de C2a (74eda57) se quedó atascado en Railway en «INITIALIZING» sin llegar a construir; la subida siguiente lo desatascó. `make test-e2e-prod` en verde (35).
 
 ### C2c: Historial con "Desfés", y la nueva pasa a ser la de entrada
 - **Pestaña Historial** del tema, legible en catalán. No se enseña JSON. Ejemplos:
