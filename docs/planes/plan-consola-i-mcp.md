@@ -1,6 +1,6 @@
 # Plan: rehacer la consola del profesorado y servidor MCP para agentes de IA
 
-> **Estado: vigente** · 2026-12-07. Decisiones de la parte del MCP cerradas (§6, §7). Redistribución de la consola aceptada (C0, §3.1). En marcha: C1 (§7.1).
+> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7). Siguiente: C2, reparto propuesto en §8 (pendiente de acuerdo). Cuentas de profesor (P) al final.
 
 Dos retos relacionados:
 - **A. Consola**: hoy no es lo bastante clara para gestionar temas y preguntas. Se propone rehacerla alrededor del **tema**, no de las tablas de la BD.
@@ -267,3 +267,66 @@ Cómo quedó:
 - Código: `frontend/src/pages/profesorat/ArbreConsola.jsx` y la lógica en `frontend/src/logic/arbreConsola.js` (con test). Los bancos siguen abajo, sin plegar (desaparecen como sección en C2).
 - Tests: `arbreConsola.test.js` y un e2e nuevo en `e2e/profesorat.spec.js` ("árbol plegable"); los e2e que entraban en un modo desde el árbol ahora despliegan antes su asignatura.
 - **Desplegada el 2026-12-07** (commit a837581; solo frontend): `make test-e2e-prod` en verde.
+
+## 8. Reparto de C2 (propuesta, 2026-12-08)
+
+C2 es la primera parte de la consola nueva (§3.1): navegación por curso y la **ficha del tema** con Resum, Preguntes e Historial. Las pestañas Nivells (C3) y el asistente "Nou tema" (C4) vienen después. Se reparte en **tres entregas**, cada una desplegable y útil por sí misma.
+
+**Principio común**: la consola nueva lee y escribe a través de la **capa de temas** (`backend/src/temes/`), la misma del MCP. Hoy esa capa trabaja con un token (alcance y autor); se generaliza a `{ abast, autor }` para que la use también la consola (`abast` = todo y `autor` = `consola` hasta la fase P). Así lo que vea el profesor y lo que vea un agente coincide, y las reglas (borradores, publicar, bancos compartidos) son las mismas.
+
+**Convivencia**: la consola nueva vive en `/profesorat/c/…` y la antigua sigue en `/profesorat/consola/…` sin cambios (sus e2e no se tocan). Cada una enlaza a la otra. Lo que la nueva aún no tiene (niveles, cursos, bancos, àlies, tokens) se abre en la antigua con un enlace directo.
+
+### C2a: esqueleto y "Contingut"
+- **Cabecera**: secciones `Contingut · Alumnes · Administració` y selector de curso (se recuerda en el navegador). En C2, Alumnes y Administració son enlaces a las pantallas antiguas (àlies del curso; cursos, bancos, tokens, copia).
+- **Contingut del curso**: cada asignatura plegable (la lógica de C1b: `logic/arbreConsola.js`) con su lista de temas. Cada tema en una línea:
+  - el estado: *publicat*, *esborrany* (inactivo) o *amb N esborranys*;
+  - qué es: *generat* o *N preguntes*;
+  - los niveles: *nivells 1·2 (3 tancat)*.
+- Asignaturas inactivas, marcadas. Botón "+ Nou tema" → de momento, al formulario de la consola antigua (el asistente es C4).
+- **Móvil**: la lista ocupa la pantalla; el tema se abre en otra (sin la columna doble de hoy).
+- **Backend**: `GET /api/admin/temes?curs=<id>` sobre `llistarTemes` (con estado de los niveles y número de borradores).
+- Entrada: botón "Prova la consola nova" en la antigua.
+
+### C2b: ficha del tema (Resum y Preguntes)
+- **Cabecera de la ficha**: `Assignatura › Tema`, estado, `[Prova'l]` (vista previa actual) y `[Publica]` / `[Despublica]`. Publicar hace lo mismo que `publica` del MCP: el tema y sus borradores.
+- **Resum**:
+  - nombre y descripción para los alumnos, editables ahí mismo;
+  - enlace para los alumnos;
+  - *N preguntes en M apartats* y *K blocs jugats* (solo el número total de bloques; nada de los alumnos);
+  - último cambio (cuándo y quién);
+  - si el banco es compartido: *"Aquestes preguntes també les fa servir: …"*.
+- **Preguntes** (si el tema tiene banco), agrupadas por apartado y plegables:
+  - Cabecera de cada apartado: nombre y número de preguntas. Los nombres se editan en el mismo sitio (lo de `EditorApartats`).
+  - Filtros: texto, apartado, estado (totes / actives / inactives / esborranys).
+  - Acciones: `+ Pregunta`, `Importa`, `Descarrega CSV`, y en cada pregunta editar, activar o desactivar, o borrar. Se reutilizan `FormPregunta` y `PanelImportar`.
+  - Los borradores de los agentes salen resaltados, con `Publica els esborranys` (todos o los marcados).
+- **Nivells** y **Avançat**: en C2b solo un resumen (qué niveles hay, abiertos o cerrados) y el enlace "Edita a la consola antiga". Se rehacen en C3.
+- **Backend**:
+  - `GET /api/admin/temes/:id` (sobre `veureTema` + bloques jugados + último cambio);
+  - `POST /api/admin/temes/:id/publica` y `/despublica`;
+  - preguntas paginadas por la capa de temas (`llistarPreguntes`). Editar y crear siguen con las rutas actuales, que ya validan y anotan en el historial.
+
+### C2c: Historial con "Desfés", y la nueva pasa a ser la de entrada
+- **Pestaña Historial** del tema, legible en catalán. No se enseña JSON. Ejemplos:
+  - *"Avui 11:02 · token: Ismael · ha afegit 12 preguntes (esborrany)"*
+  - *"ahir · consola · ha canviat l'enunciat de «Quants ossos…»"*, desplegable para ver antes y después.
+- **Desfés** (`POST /api/admin/canvis/:id/desfes`):
+  - Solo si es el **último cambio de esa pregunta, tema o banco**. Si después se ha vuelto a cambiar, se avisa y no se deshace, para no pisar lo nuevo.
+  - Qué hace según el cambio:
+    - *edita*: vuelve a dejar los valores de antes;
+    - *borra*: recrea la pregunta;
+    - *crea* e *importa*: ver ❓1.
+  - El propio "desfés" queda en el historial: migración 011, acción `desfa` en `canvis`.
+- **Entrada**: al acabar C2c, `/profesorat` lleva a la consola nueva (❓2). La antigua sigue accesible con el enlace "Consola antiga" hasta C5.
+
+### Tests
+- Backend: rutas nuevas, generalización de la capa de temas (los tests del MCP deben seguir pasando igual), "desfés" en cada caso y el rechazo si hay cambios posteriores.
+- e2e propios de la consola nueva, uno por entrega:
+  - C2a: navegar por curso y plegar;
+  - C2b: publicar un tema en borrador, editar una pregunta y el nombre de un apartado;
+  - C2c: deshacer un cambio.
+- Los e2e de la consola antigua no se tocan.
+
+### Pendientes ❓ (C2)
+1. ❓ **Deshacer "crea" e "importa"** (preguntas): propuesta, **desactivar** las preguntas, no borrarlas. Es coherente con "nada se borra" del MCP y con el historial; se pueden borrar a mano si se quiere. La alternativa es borrarlas: así quedan como si nunca hubieran existido, pero se pierde el rastro.
+2. ❓ **Cuándo pasa a ser la consola de entrada**: propuesta, **al acabar C2c**, porque ya tendrá lo que más se usa (temas y preguntas) y el resto queda a un clic en la antigua. La alternativa es esperar a C5, cuando la antigua desaparece.
