@@ -7,12 +7,13 @@ import { T } from '../../../textos.js'
 import Contingut from './Contingut.jsx'
 import FitxaTema from './FitxaTema.jsx'
 import NouTema from './NouTema.jsx'
+import AlumnesCurs from './AlumnesCurs.jsx'
 
 export const RUTA_NOVA = '/profesorat/c'
 const ANTIGA = '/profesorat/consola'
 
 // Consola nueva (por temas), fase C2: la de entrada desde C2c; la antigua
-// (/profesorat/consola) sigue enlazada hasta C5.
+// (/profesorat/consola) sigue enlazada hasta C5 (Alumnes desde C5a).
 // Cabecera con las secciones y el curso; lo que aún no está aquí se abre en
 // la antigua. Ver docs/planes/plan-consola-i-mcp.md §8.
 export default function ConsolaNova() {
@@ -20,6 +21,8 @@ export default function ConsolaNova() {
   const [estado, setEstado] = useState({ estado: 'carregant' })
   const match = useMatch(`${RUTA_NOVA}/curs/:cursId/*`)
   const cursId = match ? Number(match.params.cursId) : null
+  // Sección activa: Alumnes, o Contingut (que incluye las fichas de los temas)
+  const aAlumnes = match?.params['*'] === 'alumnes'
 
   const carregar = useCallback(async () => {
     setEstado({ estado: 'carregant' })
@@ -78,11 +81,12 @@ export default function ConsolaNova() {
           <p className="consola-sessio">{T.sessioFins(estado.sesion.caducaEn)}</p>
           <div className="consola-barra">
             <nav className="consola-seccions" aria-label={T.seccionsConsola}>
-              <NavLink to={curs ? `${RUTA_NOVA}/curs/${curs.id}` : RUTA_NOVA}>{T.seccioContingut}</NavLink>
-              {/* Aún en la consola antigua: los àlies están en la ficha del curso */}
-              <Link to={curs ? `${ANTIGA}/curs/${curs.id}` : ANTIGA} title={T.aLaConsolaAntiga}>
-                {T.seccioAlumnes} ↗
-              </Link>
+              <NavLink to={curs ? `${RUTA_NOVA}/curs/${curs.id}` : RUTA_NOVA} className={() => (aAlumnes ? '' : 'active')}>
+                {T.seccioContingut}
+              </NavLink>
+              {curs && (
+                <NavLink to={`${RUTA_NOVA}/curs/${curs.id}/alumnes`}>{T.seccioAlumnes}</NavLink>
+              )}
               <Link to={ANTIGA} title={T.aLaConsolaAntiga}>
                 {T.seccioAdministracio} ↗
               </Link>
@@ -91,7 +95,7 @@ export default function ConsolaNova() {
               {T.curs}{' '}
               <select
                 value={curs?.id ?? ''}
-                onChange={(e) => navigate(`${RUTA_NOVA}/curs/${e.target.value}`)}
+                onChange={(e) => navigate(`${RUTA_NOVA}/curs/${e.target.value}${aAlumnes ? '/alumnes' : ''}`)}
               >
                 {!curs && <option value="">—</option>}
                 {cursos.map((c) => (
@@ -110,6 +114,7 @@ export default function ConsolaNova() {
             <Route path="curs/:cursId" element={<Contingut />} />
             <Route path="curs/:cursId/tema/:temaId/*" element={<FitxaTema />} />
             <Route path="curs/:cursId/nou-tema" element={<NouTema />} />
+            <Route path="curs/:cursId/alumnes" element={<AlumnesCurs cursos={cursos} />} />
             <Route path="*" element={<Navigate to={RUTA_NOVA} replace />} />
           </Routes>
         </>

@@ -1,6 +1,6 @@
 # Plan: rehacer la consola del profesorado y servidor MCP para agentes de IA
 
-> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. C3 entera hecha (§9). C4 hecha (§10). Siguiente: C5, propuesta en §11 (pendiente de acuerdo). Cuentas de profesor (P) al final.
+> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. C3 entera hecha (§9). C4 hecha (§10). C5 acordada (§11): C5a hecha; siguiente C5b (Administració). Cuentas de profesor (P) al final.
 
 Dos retos relacionados:
 - **A. Consola**: hoy no es lo bastante clara para gestionar temas y preguntas. Se propone rehacerla alrededor del **tema**, no de las tablas de la BD.
@@ -520,7 +520,7 @@ Cada línea enlaza a su ficha (pestaña Preguntes, filtrada por borradores). Sus
 1. **Asistente corto** (nombre + qué se practica) y "següents passos" en la ficha.
 2. **Copiar un tema copia las preguntas a un banco nuevo** (con los nombres de los apartados): el tema nuevo es independiente.
 
-## 11. C5: Alumnes, Administració y retirar la consola antigua (propuesta, 2026-12-08)
+## 11. C5: Alumnes, Administració y retirar la consola antigua (acordada, 2026-12-08)
 
 Objetivo: que la consola nueva haga **todo** lo que hace la antigua y quitar la antigua. Hoy la nueva enlaza a la antigua para Alumnes, Administració y crear asignaturas.
 
@@ -549,7 +549,19 @@ Se reutilizan `FormEstructura` (cursos y asignaturas), `LlistaAlies`, `TokensAge
   - la vista previa vuelve a la nueva;
   - los e2e: los que solo entraban por la antigua pasan a entrar por la nueva, y lo que probaba `profesorat.spec.js` de la antigua que no esté ya cubierto se reescribe sobre la nueva.
 
-### Pendientes ❓ (C5)
-1. ❓ **Asignaturas y orden de los temas en Contingut**: propuesta, **en Contingut** (como decía §3.1), con un modo "Ordena" por asignatura para no llenar la lista de flechas. La alternativa es llevarlo todo a Administració.
-2. ❓ **Bancos que ya no usa ningún tema** (p. ej. tras borrar un tema; hoy no se pueden borrar si tienen preguntas): propuesta, en Administració › Bancs, **"Esborra el banc i les seves N preguntes"** con confirmación, solo si ningún tema lo usa. La alternativa es dejarlos para siempre, o poder "adoptarlos" en un tema nuevo.
-3. ❓ **Direcciones viejas** (favoritos, enlaces): propuesta, **redirigir cada una a su equivalente**: un modo a la ficha de su tema, un curso a su Contingut, un banco a Administració › Bancs, el resto a la portada de la consola. La alternativa, más simple, es llevar todo a la portada de la consola nueva.
+### Decisiones de C5 (confirmadas 2026-12-08)
+1. **Asignaturas y orden de los temas, en Contingut**: "+ Assignatura"; en cada asignatura, "Edita" (formulario, ↑↓ de la asignatura y borrar si no tiene temas) y "Ordena" (↑↓ en cada tema).
+2. **Bancos sin ningún tema**: en Administració › Bancs, "Esborra el banc i les seves N preguntes" con confirmación, solo si ningún tema lo usa.
+3. **Direcciones viejas**: cada una a su equivalente (modo → ficha del tema, curso → su Contingut, banco → Administració › Bancs, el resto → portada de la consola).
+
+### Cómo quedó C5a (hecha, 2026-12-08)
+- **Solo frontend**: la API de estructura y de àlies ya existía (`/api/admin/cursos/:id/assignatures`, `/assignatures/:id`, `/modes/:id/mou`, `/alumnes`).
+- **Contingut** (`nova/Contingut.jsx`):
+  - debajo de las asignaturas, "+ Nova assignatura" con el `FormEstructura` de siempre; la nueva se abre sola;
+  - en cada asignatura abierta, una fila con "+ Nou tema", "Ordena" (si tiene dos temas o más) y "Edita l’assignatura"; "Ordena" y "Edita" se excluyen;
+  - "Ordena": ↑↓ delante de cada tema (con el nombre en la etiqueta, para lectores de pantalla); "Fet" lo cierra;
+  - "Edita": la dirección (fija), el formulario (nombre, icono, color, activa) y las acciones de siempre (`AccionsElement`): ↑↓ de la asignatura y borrarla solo si no tiene temas;
+  - después de cada cambio la lista se recarga en silencio (sin "Carregant…"), así no se pierde lo abierto ni el "Desat.".
+- **Alumnes** (`nova/AlumnesCurs.jsx`, ruta `curs/:cursId/alumnes`): la `LlistaAlies` de siempre, del curso elegido arriba. Al cambiar de curso se queda en Alumnes; "Contingut" se marca en todo lo demás (también en las fichas de los temas). Administració sigue llevando a la antigua hasta C5b.
+- **e2e**: el de àlies (`alies.spec.js`) entra ya por la nueva; nuevos en `consola-nova.spec.js`: Alumnes como sección, y crear, editar, mover, ordenar sus temas y borrar una asignatura.
+

@@ -2932,3 +2932,51 @@ button:active,
   font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
   line-height: 1.5;
 }
+
+/* Consola nova, C5a: gestionar asignaturas y ordenar temas en Contingut */
+.accions-assignatura {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.llista-temes.ordenant li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.llista-temes.ordenant .linia-tema {
+  flex: 1;
+  padding-left: 0.5rem;
+}
+
+.botons-ordre {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.edita-assignatura {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+.boto-nova-assignatura {
+  align-self: flex-start;
+}
+
+.nova-assignatura h2 {
+  margin: 0.5rem 0;
+  font-size: 1.15rem;
+}
+
+.alumnes-curs .llista-alies {
+  margin-top: 0;
+  padding: 0.5rem 1rem 1rem;
+  border-top: none;
+  background: #ffffff;
+  border-radius: var(--radi);
+  box-shadow: var(--ombra-panell);
+}

@@ -72,11 +72,89 @@ test.describe('Consola nova: Contingut', () => {
     await expect(page.getByRole('heading', { name: /Expedient 1492/ })).toBeVisible()
   })
 
-  test('las secciones Alumnes y Administració llevan a la consola antigua', async ({ page }) => {
+  test('Alumnes es una sección de la nueva; al cambiar de curso se queda en Alumnes', async ({ page }) => {
     await entrar(page)
     await triaCurs(page, /6è de primària/)
-    await page.getByRole('link', { name: /Alumnes/ }).click()
-    await expect(page).toHaveURL(/\/profesorat\/consola\/curs\/\d+$/)
+    const seccions = page.getByRole('navigation', { name: 'Seccions de la consola' })
+    await seccions.getByRole('link', { name: 'Alumnes' }).click()
+    await expect(page).toHaveURL(/\/profesorat\/c\/curs\/\d+\/alumnes$/)
+    await expect(page.getByRole('region', { name: 'Àlies dels alumnes' })).toBeVisible()
+    await expect(seccions.getByRole('link', { name: 'Alumnes' })).toHaveClass(/active/)
+    await expect(seccions.getByRole('link', { name: 'Contingut' })).not.toHaveClass(/active/)
+
+    await triaCurs(page, /1r de primària/)
+    await expect(page.getByRole('region', { name: 'Alumnes de 1r de primària' })).toBeVisible()
+    await seccions.getByRole('link', { name: 'Contingut' }).click()
+    await expect(page.getByRole('region', { name: 'Contingut de 1r de primària' })).toBeVisible()
+  })
+
+  test('asignaturas: crear, editar, ordenar los temas y borrar', async ({ page }) => {
+    const NOM = `Assignatura C5 ${Date.now()}`
+    await entrar(page)
+    await triaCurs(page, /6è de primària/)
+    const contingut = page.getByRole('region', { name: 'Contingut de 6è de primària' })
+
+    // Crear: se abre sola, sin temas
+    await contingut.getByRole('button', { name: '+ Nova assignatura' }).click()
+    await contingut.getByLabel('Nom', { exact: true }).fill(NOM)
+    await contingut.getByLabel('Icona').fill('🧪')
+    await contingut.getByRole('button', { name: 'Crea', exact: true }).click()
+    const capcalera = contingut.getByRole('button', { name: new RegExp(NOM) })
+    await expect(capcalera).toHaveAttribute('aria-expanded', 'true')
+    await expect(capcalera).toContainText('no publicada')
+    // (el locator de "has" se busca dentro de cada bloque)
+    const bloc = contingut.locator('.assignatura-temes', { has: page.getByRole('button', { name: new RegExp(NOM) }) })
+    await expect(bloc).toContainText('Encara no hi ha cap tema.')
+
+    // Editar: el nombre y "Actiu"
+    await bloc.getByRole('button', { name: 'Edita l’assignatura' }).click()
+    await bloc.getByLabel('Nom', { exact: true }).fill(`${NOM} bis`)
+    await bloc.getByLabel('Actiu (visible per als alumnes)').check()
+    await bloc.getByRole('button', { name: 'Desa', exact: true }).click()
+    await expect(bloc.getByRole('status')).toHaveText('Desat.')
+    await expect(capcalera).toContainText(`${NOM} bis`)
+    await expect(capcalera).not.toContainText('no publicada')
+    // Es la última: no puede bajar
+    await expect(bloc.getByRole('button', { name: '↓ Baixa' })).toBeDisabled()
+    await bloc.getByRole('button', { name: '↑ Puja' }).click()
+    await expect(contingut.locator('.assignatura-temes').last()).not.toContainText(`${NOM} bis`)
+    await expect(bloc.getByRole('button', { name: '↓ Baixa' })).toBeEnabled()
+
+    // Dos temas para ordenar (generados, desde el asistente)
+    for (const nom of ['Primer', 'Segon']) {
+      await bloc.getByRole('link', { name: '+ Nou tema' }).click()
+      await page.getByLabel('Nom del tema').fill(nom)
+      await page.getByText('Exercicis que es generen sols', { exact: true }).click()
+      await page.getByRole('button', { name: '+ Afegeix un tipus' }).click()
+      await page.getByRole('searchbox').fill('sumes')
+      await page.getByRole('button', { name: 'Afegeix Sumes' }).click()
+      await page.getByRole('button', { name: "Crea l'esborrany" }).click()
+      await expect(page.getByRole('heading', { name: new RegExp(nom) })).toBeVisible()
+      await page.getByRole('link', { name: '← Contingut' }).click()
+    }
+    const temes = bloc.locator('.llista-temes .tema-nom')
+    await expect(temes).toHaveText(['Primer', 'Segon'])
+    await bloc.getByRole('button', { name: 'Ordena' }).click()
+    await expect(bloc.getByRole('button', { name: 'Puja «Primer»' })).toBeDisabled()
+    await bloc.getByRole('button', { name: 'Baixa «Primer»' }).click()
+    await expect(temes).toHaveText(['Segon', 'Primer'])
+    await bloc.getByRole('button', { name: 'Fet' }).click()
+    await expect(bloc.getByRole('button', { name: 'Baixa «Primer»' })).toHaveCount(0)
+
+    // Con temas no se puede borrar; sin ellos, sí
+    await bloc.getByRole('button', { name: 'Edita l’assignatura' }).click()
+    await expect(bloc.getByRole('button', { name: 'Esborra l’assignatura' })).toBeDisabled()
+    for (const nom of ['Primer', 'Segon']) {
+      await bloc.getByRole('link', { name: new RegExp(nom) }).click()
+      await page.getByRole('navigation', { name: 'Pestanyes del tema' }).getByRole('link', { name: 'Avançat' }).click()
+      await page.getByRole('button', { name: 'Esborra el tema' }).click()
+      await page.getByRole('button', { name: 'Sí, esborra' }).click()
+      await expect(page.getByRole('region', { name: 'Contingut de 6è de primària' })).toBeVisible()
+    }
+    await bloc.getByRole('button', { name: 'Edita l’assignatura' }).click()
+    await bloc.getByRole('button', { name: 'Esborra l’assignatura' }).click()
+    await bloc.getByRole('button', { name: 'Sí, esborra' }).click()
+    await expect(contingut.getByRole('button', { name: new RegExp(NOM) })).toHaveCount(0)
   })
 })
 

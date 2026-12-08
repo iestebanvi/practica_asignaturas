@@ -87,10 +87,13 @@ test.describe('Àlies dels alumnes', () => {
     await page.goto('/profesorat')
     await page.getByLabel('Contrasenya').fill(PASSWORD_E2E)
     await page.getByRole('button', { name: 'Entra' }).click()
-    // Se entra a la consola nueva; estos tests son de la antigua
+    // Consola nueva › Alumnes del curso elegido
     await page.waitForURL(/\/profesorat\/c\//)
-    await page.goto('/profesorat/consola')
-    await page.getByRole('navigation', { name: 'Contingut' }).getByRole('link', { name: /6è de primària/ }).click()
+    const curs = await page.getByLabel('Curs').getByRole('option', { name: /6è de primària/ }).getAttribute('value')
+    await page.getByLabel('Curs').selectOption(curs)
+    await page.getByRole('navigation', { name: 'Seccions de la consola' }).getByRole('link', { name: 'Alumnes' }).click()
+    await expect(page).toHaveURL(/\/profesorat\/c\/curs\/\d+\/alumnes$/)
+    await expect(page.getByRole('region', { name: 'Alumnes de 6è de primària' })).toBeVisible()
     const llista = page.getByRole('region', { name: 'Àlies dels alumnes' })
     const fila = () => llista.locator('tbody tr', { hasText: /Mal Nom|Bon Nom/ })
     await expect(fila()).toContainText('Mal Nom')
