@@ -238,4 +238,43 @@ test.describe('Consola nova: fitxa del tema', () => {
     await expect(canvis.nth(0).getByRole('button', { name: 'Desfés' })).toHaveCount(0)
     await expect(canvis.nth(1).getByRole('button', { name: 'Desfés' })).toHaveCount(0)
   })
+
+  test('Nivells: ejemplo, descripción, nuevo nivel cerrado con un apartado; Desa y Descarta', async ({ page }) => {
+    const fitxa = await obrirTema(page)
+    await fitxa.getByRole('link', { name: 'Nivells' }).click()
+    const n1 = fitxa.getByRole('article', { name: 'Nivell 1' })
+    await expect(n1).toContainText('Medi: preguntes tipus test')
+    await n1.getByRole('button', { name: "Mostra'n un exemple" }).click()
+    await expect(n1.getByLabel('Exemple')).toContainText('→')
+
+    // Descarta deja todo como estaba
+    await n1.getByLabel("Què inclou (ho llegeix l'alumne)").fill('Canvi que es descarta')
+    await expect(fitxa.getByRole('region', { name: 'Hi ha canvis sense desar.' })).toBeVisible()
+    await fitxa.getByRole('button', { name: 'Descarta' }).click()
+    await expect(n1.getByLabel("Què inclou (ho llegeix l'alumne)")).toHaveValue('El cos humà: ossos i músculs')
+    await expect(fitxa.getByRole('region', { name: 'Hi ha canvis sense desar.' })).toHaveCount(0)
+
+    // Nivel 2: copia del 1, cerrado; solo el apartado 1
+    await fitxa.getByRole('button', { name: '+ Afegeix el nivell 2' }).click()
+    const n2 = fitxa.getByRole('article', { name: 'Nivell 2' })
+    await expect(n2).toContainText('tancat')
+    await expect(n2.getByLabel('Obert als alumnes')).not.toBeChecked()
+    await n2.getByLabel("Què inclou (ho llegeix l'alumne)").fill('Només els ossos')
+    await n2.getByLabel('1 · Ossos').check()
+    await expect(n2.getByText('Només aquest apartat.')).toBeVisible()
+    await fitxa.getByRole('button', { name: 'Desa', exact: true }).click()
+    await expect(fitxa.getByRole('region', { name: 'Hi ha canvis sense desar.' })).toHaveCount(0)
+
+    await page.reload()
+    await expect(n2.getByLabel('1 · Ossos')).toBeChecked()
+    await expect(n2.getByLabel("Què inclou (ho llegeix l'alumne)")).toHaveValue('Només els ossos')
+    await expect(n2.getByRole('link', { name: 'Prova el nivell' })).toHaveAttribute('href', /\?nivell=2$/)
+    const temaId = page.url().match(/tema\/(\d+)/)[1]
+    const tema = await (await page.request.get(`/api/admin/temes/${temaId}`)).json()
+    expect(tema.nivells[1]).toMatchObject({ num: 2, obert: false, descripcio: 'Només els ossos', params: { 'medi-test': { temes: [1] } } })
+
+    // Y queda en el historial
+    await fitxa.getByRole('link', { name: 'Historial' }).click()
+    await expect(fitxa.locator('.llista-canvis > li').first()).toContainText('ha canviat els nivells del tema')
+  })
 })

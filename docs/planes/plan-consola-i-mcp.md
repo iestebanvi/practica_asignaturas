@@ -1,6 +1,6 @@
 # Plan: rehacer la consola del profesorado y servidor MCP para agentes de IA
 
-> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. Siguiente: C3, propuesta en §9 (pendiente de acuerdo). Cuentas de profesor (P) al final.
+> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. C3a hecha (§9). Siguiente: C3b (§9). Cuentas de profesor (P) al final.
 
 Dos retos relacionados:
 - **A. Consola**: hoy no es lo bastante clara para gestionar temas y preguntas. Se propone rehacerla alrededor del **tema**, no de las tablas de la BD.
@@ -199,7 +199,7 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 
 ### Pendientes ❓
 1. ❓ (fase P, al final) **Cómo entra cada profesor** (propuestas: correo + contraseña creada por el administrador, o enlace de invitación).
-2. ❓ (C2–C4) "Receptes" (§3.2).
+2. ~~❓ (C2–C4) "Receptes" (§3.2)~~ → no por ahora (2026-12-08, §9).
 
 ## 7. Detalle de C1, M1, M2 y C1b (lo primero que se hace)
 
@@ -403,6 +403,25 @@ Una tabla con un nivel por columna (en el móvil, una tarjeta por nivel). Filas:
 - **Guardar**: un solo `Desa` para toda la pestaña, con `Descarta` (❓2). Mientras no se guarda, se avisa: "Hi ha canvis sense desar".
 - Backend: nada nuevo; se guarda con `PATCH /api/admin/modes/:id` (operaciones, params, descripcio, nivells), que ya valida y apunta en el historial (y se puede deshacer).
 
+**Cómo quedó C3a (hecha, 2026-12-08)**:
+- Pestaña Nivells (`frontend/src/pages/profesorat/nova/NivellsTema.jsx`): una tarjeta por nivel, una al lado de otra en pantalla ancha y apiladas en el móvil. Cada tarjeta tiene:
+  - "Què inclou (ho llegeix l'alumne)";
+  - "Obert als alumnes" (el 1, siempre abierto);
+  - "Apartats", con el nombre de cada uno; si no se marca ninguno, entran todos. Solo sale si el tema tiene banco con apartados y algún tipo del nivel acepta `temes`;
+  - "Exercicis", con los nombres legibles;
+  - "Mostra'n un exemple" / "🔄 Un altre", con el enunciado → la respuesta;
+  - "Prova el nivell".
+- Debajo, "+ Afegeix el nivell N" (copia del último, cerrado y sin descripción) y "Treu el nivell N" (el último).
+- Barra fija "Hi ha canvis sense desar" con `Desa` / `Descarta`. Se guarda con el `PATCH /api/admin/modes/:id` de siempre (validación, historial, «Desfés»). Tras guardar, la pestaña se vuelve a montar con lo guardado.
+- Lógica pura en `frontend/src/logic/nivellsTema.js`, con test:
+  - borrador ↔ cambio del modo;
+  - apartados de un nivel: se ponen o se quitan en todos sus tipos a la vez;
+  - añadir o quitar niveles;
+  - ejemplo: los tipos generados, con `generarEjercicio` y la dificultad del curso (`veureTema` da ahora `curs.nivell`); los de banco, con una pregunta activa de esos apartados.
+- Los tipos y la dificultad siguen, hasta C3b, en la consola antigua (enlace al pie).
+- Tests: `nivellsTema.test.js` y e2e "Nivells" en `e2e/consola-nova.spec.js` (ejemplo, Descarta, nivel nuevo cerrado con un apartado, Desa, la API y el historial).
+- Nota: `e2e/percentatges.spec.js` falló una vez por azar (no salió ninguna pregunta con respuesta en fracción en las vueltas del test); pasa solo y no tiene que ver con C3a.
+
 ### C3b: Opcions avançades y pestaña Avançat
 - **Opcions avançades** (plegado, debajo de la tabla), por nivel:
   - **Tipus**: el selector de tipos con buscador y un ejemplo de cada tipo al lado (el mismo generador). Por defecto solo enseña los marcados y "Afegeix un tipus…" abre la lista por grupos. Sale de `FormModo` como componente reutilizable (`SelectorTipus`).
@@ -413,6 +432,6 @@ Una tabla con un nivel por columna (en el móvil, una tarjeta por nivel). Filas:
   - `Esborra el tema`, solo si no tiene bloques jugados; si no, se ofrece despublicar.
 - Con esto la ficha del tema deja de enlazar a la consola antigua para editar niveles.
 
-### Pendientes ❓ (C3)
-1. ❓ **"Receptes"** (§3.2). Propuesta: **no hacerlas ahora**. La tabla de C3a ya explica cada nivel en lenguaje de alumno, con ejemplo y prueba, y los cambios finos los hacen hoy sobre todo el administrador o un agente (MCP). Las receptes piden una tabla nueva y prepararlas tema a tema. Se puede volver a mirar después de C4 si un profesor echa de menos "fàcil / mitjà / difícil".
-2. ❓ **Guardar los niveles**: propuesta, **un solo `Desa` por pestaña** (con `Descarta`). Los niveles dependen unos de otros: el servidor valida el tema entero y el banco tiene un solo formato. Así un cambio a medias no llega a los alumnos. La alternativa es guardar cada cambio al momento, como el nombre en Resum.
+### Decisiones de C3 (confirmadas 2026-12-08)
+1. **Receptes: no por ahora**; se vuelven a mirar después de C4 si se echan de menos (la ❓2 de §6 queda cerrada así).
+2. **Niveles: un solo `Desa` por pestaña**, con `Descarta` y aviso de cambios sin guardar.

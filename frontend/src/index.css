@@ -1328,6 +1328,110 @@ button:active,
   text-decoration: none;
 }
 
+/* Pestanya Nivells: una targeta per nivell (en pantalla ampla, una al costat de l'altra) */
+.graella-nivells {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.targeta-nivell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: var(--radi);
+  background: #fcfcfc;
+}
+
+.targeta-nivell.es-tancat {
+  border-style: dashed;
+  background: #fafafa;
+}
+
+.targeta-nivell h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.camp-nivell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.camp-nivell > span:first-child,
+.camp-nivell legend {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.camp-nivell textarea {
+  font: inherit;
+  padding: 0.5rem;
+  border-radius: 10px;
+  border: 1px solid #cfcfcf;
+  resize: vertical;
+}
+
+.interruptor,
+.apartats-nivell label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.apartats-nivell p {
+  margin: 0.2rem 0 0;
+}
+
+.tipus-nivell {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+}
+
+.exemple {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  background: #f1f8e9;
+}
+
+.botons-nivell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.barra-desar {
+  position: sticky;
+  bottom: 0.75rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radi);
+  background: #fff3cd;
+  color: #6b5400;
+  box-shadow: var(--ombra-panell);
+}
+
+.barra-desar > span:first-child {
+  flex: 1 1 12rem;
+  font-weight: 700;
+}
+
 .llista-nivells {
   margin: 0;
   padding-left: 1.2rem;

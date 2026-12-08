@@ -1,17 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useParams } from 'react-router-dom'
 import { obtenerTema, publicarTema, despublicarTema } from '../../../logic/admin.js'
-import { textNivells } from '../../../logic/consolaNova.js'
 import { T } from '../../../textos.js'
 import ResumTema from './ResumTema.jsx'
 import PreguntesTema from './PreguntesTema.jsx'
 import HistorialTema from './HistorialTema.jsx'
+import NivellsTema from './NivellsTema.jsx'
 
-const ANTIGA = '/profesorat/consola'
-
-// Ficha de un tema (C2b): cabecera con el estado, "Prova'l" y publicar, y las
-// pestañas Resum, Preguntes, Nivells e Historial. Nivells y Avançat se rehacen en C3: de
-// momento, un resumen y el enlace a la consola antigua.
+// Ficha de un tema (C2b, C3a): cabecera con el estado, "Prova'l" y publicar, y las
+// pestañas Resum, Preguntes, Nivells e Historial (Avançat llega en C3b).
 export default function FitxaTema() {
   const { cursId, temaId } = useParams()
   const [estado, setEstado] = useState({ estado: 'carregant' })
@@ -72,7 +69,10 @@ export default function FitxaTema() {
       <Routes>
         <Route index element={<ResumTema tema={tema} onCanvi={refresca} />} />
         {tema.banc && <Route path="preguntes" element={<PreguntesTema tema={tema} onCanvi={refresca} />} />}
-        <Route path="nivells" element={<NivellsResum tema={tema} />} />
+        <Route
+          path="nivells"
+          element={<NivellsTema key={JSON.stringify([tema.nivells, tema.banc?.apartats])} tema={tema} onCanvi={refresca} />}
+        />
         <Route path="historial" element={<HistorialTema tema={tema} onCanvi={refresca} />} />
         <Route path="*" element={<Navigate to={base} replace />} />
       </Routes>
@@ -151,30 +151,5 @@ function CapcaleraTema({ tema, onCanvi }) {
       ))}
       {tema.actiu && !tema.assignatura.activa && <p className="avis-inactiu">{T.assignaturaNoPublicadaAvis}</p>}
     </div>
-  )
-}
-
-// C2b: resumen de los niveles; se editan en la consola antigua hasta C3.
-function NivellsResum({ tema }) {
-  const tancats = tema.nivells.filter((n) => !n.obert).map((n) => n.num)
-  return (
-    <section className="pestanya">
-      {tema.nivells.length > 1 && <p>{textNivells({ total: tema.nivells.length, tancats })}</p>}
-      <ol className="llista-nivells">
-        {tema.nivells.map((n) => (
-          <li key={n.num}>
-            <strong>
-              {T.nivellN(n.num)}
-              {!n.obert && ` (${T.tancat})`}
-            </strong>
-            {n.descripcio && <span> · {n.descripcio}</span>}
-            <span className="camp-ajuda"> · {n.tipus.map((t) => t.nom).join(', ')}</span>
-          </li>
-        ))}
-      </ol>
-      <Link to={`${ANTIGA}/mode/${tema.id}`} className="boto-enllac boto-petit boto-secundari" title={T.aLaConsolaAntiga}>
-        {T.editaNivellsAntiga} ↗
-      </Link>
-    </section>
   )
 }
