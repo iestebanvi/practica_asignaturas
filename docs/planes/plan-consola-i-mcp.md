@@ -564,4 +564,4 @@ Se reutilizan `FormEstructura` (cursos y asignaturas), `LlistaAlies`, `TokensAge
   - después de cada cambio la lista se recarga en silencio (sin "Carregant…"), así no se pierde lo abierto ni el "Desat.".
 - **Alumnes** (`nova/AlumnesCurs.jsx`, ruta `curs/:cursId/alumnes`): la `LlistaAlies` de siempre, del curso elegido arriba. Al cambiar de curso se queda en Alumnes; "Contingut" se marca en todo lo demás (también en las fichas de los temas). Administració sigue llevando a la antigua hasta C5b.
 - **e2e**: el de àlies (`alies.spec.js`) entra ya por la nueva; nuevos en `consola-nova.spec.js`: Alumnes como sección, y crear, editar, mover, ordenar sus temas y borrar una asignatura.
-
+- **Desplegada** el 2026-12-08 (commit `9adbde5`): e2e contra producción en verde (35).
