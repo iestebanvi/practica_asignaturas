@@ -178,7 +178,7 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 | **C5** | Retirar la consola antigua; Alumnes en sección propia | C4 |
 | **M3** | (Opcional) recursos y prompts del MCP; OAuth para claude.ai | M2 |
 
-**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → ~~M1~~ → ~~M2~~ → ~~C1b~~ → **P** → C2 → C3 → C4 → C5.
+**Orden (2026-12-07)**: el MCP va primero, pero antes de escribir código se repasa la redistribución de la consola (C0, §3.1), para que la capa común (C1) sirva a las dos. Queda: ~~C0~~ → ~~C1~~ → ~~M1~~ → ~~M2~~ → ~~C1b~~ → **C2** → C3 → C4 → C5 → P (movida al final el 2026-12-08). M3, opcional, cuando haga falta.
 
 ## 6. Decisiones
 ### Confirmadas (2026-12-07)
@@ -195,9 +195,10 @@ Tipos de ejercicio nuevos, cambios de diseño o de generadores: sigue siendo tra
 
 10. **Redistribución de la consola (§3.1) aceptada** con las propuestas: selector de curso arriba; cada profesor gestiona los àlies de los cursos donde tiene alguna asignatura; "Opcions avançades" de los niveles plegadas para todos; la dificultad del curso pasa a Administració › Cursos; basta con el esquema, sin boceto clicable.
 11. **Corregir lo ya publicado se aplica al momento** (confirmado 2026-12-07): una errata en una pregunta o un cambio de nivel en un tema publicado no pasa por borrador; queda en el historial y se puede deshacer (§7.4).
+12. **Las cuentas de profesor (fase P) van al final** (2026-12-08), después de C5. Mientras tanto la consola sigue con la contraseña única (administrador) y los profesores trabajan con su token por MCP. Lo que C2–C5 hagan "por profesor" (ver solo sus asignaturas, sus àlies, sus tokens) se deja preparado pero no se activa hasta P.
 
 ### Pendientes ❓
-1. ❓ (fase P) **Cómo entra cada profesor** (correo + contraseña creada por el administrador, propuesta).
+1. ❓ (fase P, al final) **Cómo entra cada profesor** (propuestas: correo + contraseña creada por el administrador, o enlace de invitación).
 2. ❓ (C2–C4) "Receptes" (§3.2).
 
 ## 7. Detalle de C1, M1, M2 y C1b (lo primero que se hace)
