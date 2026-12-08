@@ -577,3 +577,4 @@ Se reutilizan `FormEstructura` (cursos y asignaturas), `LlistaAlies`, `TokensAge
 - **Tokens**: la pantalla de siempre (`TokensAgent`). **Còpia**: el resumen (cursos, modos, bancos, preguntas) y la descarga del JSON.
 - **e2e** (`consola-nova.spec.js`, "Administració"): menú, cursos (crear, editar, mover, borrar y el selector), historial con enlace al tema, y el banco de un tema borrado que se borra desde Bancs. Como otros tests escriben a la vez en el historial, se busca cada cambio por su texto, no por su posición.
 
+- **Desplegada** el 2026-12-08 (commit `8c811b8`): e2e contra producción en verde (35); `/api/admin/historial` sin sesión da 401.
