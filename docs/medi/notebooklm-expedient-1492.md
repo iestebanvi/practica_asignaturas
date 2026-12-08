@@ -73,4 +73,4 @@ Un audio de un solo episodio no cabe entero en 10 misiones con todo el detalle. 
 
 - **Comprobar los datos** con el temario: NotebookLM a veces añade detalles que no están en las fuentes. Mirar sobre todo las fechas y los porcentajes.
 - **Un aviso del temario**: en el eje del cuaderno, la Edat Antiga empieza el 5000 a.C., pero el texto pone ~3000 a.C. (aparición de la escritura). La web pregunta lo segundo. Si la historia da una fecha de inicio, debe ser la de la escritura.
-- **Si sale bien, se puede guardar** la historia en `docs/medi/` como material de la asignatura, y apuntarla en el mapa del `CLAUDE.md`.
+- **Resultado (2026-12-08)**: la historia corregida está en `docs/medi/historia-expedient-1492.md`. NotebookLM juntó las misiones en 7 capítulos y los capítulos 8–10 repetían lo anterior. La próxima vez conviene pedir «un capítol per missió, sense ajuntar-ne cap».
