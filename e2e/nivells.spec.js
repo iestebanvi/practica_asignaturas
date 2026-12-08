@@ -14,6 +14,9 @@ test.describe('Nivells d’un mode', () => {
     await page.goto('/profesorat')
     await page.getByLabel('Contrasenya').fill(PASSWORD_E2E)
     await page.getByRole('button', { name: 'Entra' }).click()
+    // Se entra a la consola nueva; estos tests son de la antigua
+    await page.waitForURL(/\/profesorat\/c\//)
+    await page.goto('/profesorat/consola')
     await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
   }
 

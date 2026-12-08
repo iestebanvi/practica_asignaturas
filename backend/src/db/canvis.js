@@ -6,14 +6,15 @@ import { pool } from './cliente.js'
 
 export const AUTOR_CONSOLA = 'consola'
 
+// "desfa": id del cambio que se deshace (solo con accio = 'desfa').
 export async function registrarCanvi(
-  { autor = AUTOR_CONSOLA, entitat, entitatId, bancoId = null, accio, abans = null, despres = null },
+  { autor = AUTOR_CONSOLA, entitat, entitatId, bancoId = null, accio, abans = null, despres = null, desfa = null },
   cliente = pool,
 ) {
   await cliente.query(
-    `INSERT INTO canvis (autor, entitat, entitat_id, banco_id, accio, abans, despres)
-     VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-    [autor, entitat, entitatId, bancoId, accio, abans && JSON.stringify(abans), despres && JSON.stringify(despres)],
+    `INSERT INTO canvis (autor, entitat, entitat_id, banco_id, accio, abans, despres, desfa)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+    [autor, entitat, entitatId, bancoId, accio, abans && JSON.stringify(abans), despres && JSON.stringify(despres), desfa],
   )
 }
 
@@ -24,17 +25,19 @@ export async function llistarCanvis({ entitat, entitatId, bancoId, limit = 50 } 
   const params = []
   if (entitat && entitatId) {
     params.push(entitat, entitatId)
-    condiciones.push(`(entitat = $${params.length - 1} AND entitat_id = $${params.length})`)
+    condiciones.push(`(c.entitat = $${params.length - 1} AND c.entitat_id = $${params.length})`)
   }
   if (bancoId) {
     params.push(bancoId)
-    condiciones.push(`banco_id = $${params.length}`)
+    condiciones.push(`c.banco_id = $${params.length}`)
   }
   params.push(Math.min(Math.max(Number(limit) || 50, 1), 500))
   const { rows } = await pool.query(
-    `SELECT id::int, quan, autor, entitat, entitat_id::int AS "entitatId", banco_id::int AS "bancoId", accio, abans, despres
-       FROM canvis ${condiciones.length ? `WHERE ${condiciones.join(' OR ')}` : ''}
-      ORDER BY quan DESC, id DESC LIMIT $${params.length}`,
+    `SELECT c.id::int, c.quan, c.autor, c.entitat, c.entitat_id::int AS "entitatId", c.banco_id::int AS "bancoId",
+            c.accio, c.abans, c.despres, c.desfa::int AS desfa,
+            (SELECT d.id::int FROM canvis d WHERE d.desfa = c.id) AS "desfetPer"
+       FROM canvis c ${condiciones.length ? `WHERE ${condiciones.join(' OR ')}` : ''}
+      ORDER BY c.quan DESC, c.id DESC LIMIT $${params.length}`,
     params,
   )
   return rows

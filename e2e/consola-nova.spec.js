@@ -10,8 +10,11 @@ test.describe('Consola nova: Contingut', () => {
     await page.goto('/profesorat')
     await page.getByLabel('Contrasenya').fill(PASSWORD)
     await page.getByRole('button', { name: 'Entra' }).click()
+    // Se entra a la consola nueva; estos tests son de la antigua
+    await page.waitForURL(/\/profesorat\/c\//)
+    await page.goto('/profesorat/consola')
     await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
-    await page.getByRole('link', { name: 'Prova la consola nova' }).click()
+    await page.getByRole('link', { name: 'Consola nova' }).click()
     await expect(page.getByRole('navigation', { name: 'Seccions de la consola' })).toBeVisible()
   }
 
@@ -21,7 +24,7 @@ test.describe('Consola nova: Contingut', () => {
     await page.getByLabel('Curs').selectOption(valor)
   }
 
-  test('desde la antigua se llega a la nueva, se elige curso y se recuerda', async ({ page }) => {
+  test('desde la antigua se vuelve a la nueva, se elige curso y se recuerda', async ({ page }) => {
     await entrar(page)
     await expect(page).toHaveURL(/\/profesorat\/c\/curs\/\d+$/)
     await triaCurs(page, /6è de primària/)
@@ -90,6 +93,9 @@ test.describe('Consola nova: fitxa del tema', () => {
     await page.goto('/profesorat')
     await page.getByLabel('Contrasenya').fill(PASSWORD)
     await page.getByRole('button', { name: 'Entra' }).click()
+    // Se entra a la consola nueva; estos tests son de la antigua
+    await page.waitForURL(/\/profesorat\/c\//)
+    await page.goto('/profesorat/consola')
     await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
   }
 
@@ -204,5 +210,32 @@ test.describe('Consola nova: fitxa del tema', () => {
     await fitxa.getByRole('button', { name: 'Sí, despublica' }).click()
     await expect(fitxa.locator('.capcalera-tema h2')).toContainText('no publicat')
     expect(await publics()).not.toContain(`tema-c2b-${sufix}`)
+  })
+
+  test('Historial: los cambios en catalán, con quién; "Desfés" vuelve atrás el último', async ({ page }) => {
+    const fitxa = await obrirTema(page)
+    await fitxa.getByRole('link', { name: 'Historial' }).click()
+    const canvis = fitxa.locator('.llista-canvis > li')
+    // El último: despublicar (consola); más abajo, el borrador del agente
+    await expect(canvis.first()).toContainText('ha despublicat el tema')
+    await expect(canvis.first()).toContainText('consola')
+    await expect(fitxa.locator('.llista-canvis')).toContainText(`agent (E2E C2b ${sufix})`)
+    await expect(fitxa.locator('.llista-canvis')).toContainText("ha afegit la pregunta «Com es diu l'os de la cuixa?» (esborrany)")
+
+    // Detalle de la pregunta editada
+    const editada = canvis.filter({ hasText: "ha canviat l'enunciat" })
+    await editada.getByText('Què ha canviat').click()
+    await expect(editada.locator('ins')).toHaveText('Quants ossos té el cos humà adult?')
+
+    // Desfer el despublicar → vuelve a estar publicado
+    await canvis.first().getByRole('button', { name: 'Desfés' }).click()
+    await canvis.first().getByRole('button', { name: 'Sí, desfés' }).click()
+    await expect(fitxa.getByRole('status')).toHaveText('Canvi desfet.')
+    await expect(canvis.first()).toContainText('ha desfet: ha despublicat el tema')
+    await expect(canvis.nth(1)).toContainText('desfet')
+    await expect(fitxa.locator('.capcalera-tema h2')).not.toContainText('no publicat')
+    // Lo ya desfet y el propio desfés no ofrecen "Desfés"
+    await expect(canvis.nth(0).getByRole('button', { name: 'Desfés' })).toHaveCount(0)
+    await expect(canvis.nth(1).getByRole('button', { name: 'Desfés' })).toHaveCount(0)
   })
 })

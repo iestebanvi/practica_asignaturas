@@ -69,6 +69,15 @@ export function publicarTema(id, preguntes) {
   return peticion(`/api/admin/temes/${encodeURIComponent(id)}/publica`, json('POST', preguntes ? { preguntes } : {}))
 }
 
+// Historial del tema, con "potDesfer" en cada cambio, y deshacer uno.
+export function obtenerHistorialTema(id) {
+  return peticion(`/api/admin/temes/${encodeURIComponent(id)}/historial`)
+}
+
+export function desferCanvi(id) {
+  return peticion(`/api/admin/canvis/${encodeURIComponent(id)}/desfes`, json('POST', {}))
+}
+
 export function despublicarTema(id) {
   return peticion(`/api/admin/temes/${encodeURIComponent(id)}/despublica`, json('POST', {}))
 }

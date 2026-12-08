@@ -87,6 +87,9 @@ test.describe('Àlies dels alumnes', () => {
     await page.goto('/profesorat')
     await page.getByLabel('Contrasenya').fill(PASSWORD_E2E)
     await page.getByRole('button', { name: 'Entra' }).click()
+    // Se entra a la consola nueva; estos tests son de la antigua
+    await page.waitForURL(/\/profesorat\/c\//)
+    await page.goto('/profesorat/consola')
     await page.getByRole('navigation', { name: 'Contingut' }).getByRole('link', { name: /6è de primària/ }).click()
     const llista = page.getByRole('region', { name: 'Àlies dels alumnes' })
     const fila = () => llista.locator('tbody tr', { hasText: /Mal Nom|Bon Nom/ })

@@ -13,7 +13,8 @@ test.describe('Consola del professorat', () => {
 
     await page.getByLabel('Contrasenya').fill(PASSWORD)
     await page.getByRole('button', { name: 'Entra' }).click()
-    await expect(page).toHaveURL(/\/profesorat\/consola$/)
+    // Desde C2c se entra a la consola nueva (por temas), en el último curso elegido
+    await expect(page).toHaveURL(/\/profesorat\/c\/curs\/\d+$/)
     await expect(page.getByRole('heading', { name: 'Consola del professorat' })).toBeVisible()
     await expect(page.getByText(/Sessió iniciada fins al/)).toBeVisible()
 
@@ -21,7 +22,13 @@ test.describe('Consola del professorat', () => {
     await page.reload()
     await expect(page.getByRole('button', { name: 'Tanca la sessió' })).toBeVisible()
     await page.goto('/profesorat')
+    await expect(page).toHaveURL(/\/profesorat\/c\/curs\/\d+$/)
+
+    // La antigua sigue a un clic, y desde ella se vuelve a la nueva
+    await page.getByRole('link', { name: 'Consola antiga' }).click()
     await expect(page).toHaveURL(/\/profesorat\/consola$/)
+    await page.getByRole('link', { name: 'Consola nova' }).click()
+    await expect(page).toHaveURL(/\/profesorat\/c\/curs\/\d+$/)
 
     await page.getByRole('button', { name: 'Tanca la sessió' }).click()
     await expect(page).toHaveURL(/\/profesorat$/)
@@ -48,7 +55,7 @@ test.describe('Consola del professorat', () => {
     await page.goto('/profesorat')
     await page.getByLabel('Contrasenya').fill(PASSWORD)
     await page.getByRole('button', { name: 'Entra' }).click()
-    await expect(page).toHaveURL(/\/profesorat\/consola$/)
+    await expect(page).toHaveURL(/\/profesorat\/c\/curs\/\d+$/)
 
     expect(await page.evaluate(() => document.cookie)).not.toContain('sessio_professorat')
     const cookie = (await context.cookies()).find((c) => c.name === 'sessio_professorat')
@@ -60,6 +67,9 @@ test.describe('Consola del professorat', () => {
       await page.goto('/profesorat')
       await page.getByLabel('Contrasenya').fill(PASSWORD)
       await page.getByRole('button', { name: 'Entra' }).click()
+      // Se entra a la consola nueva; estos tests son de la antigua
+      await page.waitForURL(/\/profesorat\/c\//)
+      await page.goto('/profesorat/consola')
       await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
     }
 
@@ -160,6 +170,9 @@ test.describe('Consola del professorat', () => {
       await page.goto('/profesorat')
       await page.getByLabel('Contrasenya').fill(PASSWORD)
       await page.getByRole('button', { name: 'Entra' }).click()
+      // Se entra a la consola nueva; estos tests son de la antigua
+      await page.waitForURL(/\/profesorat\/c\//)
+      await page.goto('/profesorat/consola')
       await page.getByRole('navigation', { name: 'Contingut' }).getByRole('link', { name: new RegExp(nombre) }).click()
       await expect(page.locator('.consola-fitxa').getByRole('heading', { name: nombre })).toBeVisible()
       return page.locator('.consola-fitxa')
@@ -266,6 +279,9 @@ test.describe('Consola del professorat', () => {
       await page.goto('/profesorat')
       await page.getByLabel('Contrasenya').fill(PASSWORD)
       await page.getByRole('button', { name: 'Entra' }).click()
+      // Se entra a la consola nueva; estos tests son de la antigua
+      await page.waitForURL(/\/profesorat\/c\//)
+      await page.goto('/profesorat/consola')
       await page.getByRole('navigation', { name: 'Contingut' }).getByRole('link', { name: new RegExp(nombre) }).click()
       await expect(page.locator('.consola-fitxa').getByRole('heading', { name: nombre })).toBeVisible()
       return page.locator('.consola-fitxa')
@@ -352,6 +368,9 @@ test.describe('Consola del professorat', () => {
       await page.goto('/profesorat')
       await page.getByLabel('Contrasenya').fill(PASSWORD)
       await page.getByRole('button', { name: 'Entra' }).click()
+      // Se entra a la consola nueva; estos tests son de la antigua
+      await page.waitForURL(/\/profesorat\/c\//)
+      await page.goto('/profesorat/consola')
       await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
       return page.locator('.consola-fitxa')
     }
@@ -469,6 +488,9 @@ test.describe('Consola del professorat', () => {
       await page.goto('/profesorat')
       await page.getByLabel('Contrasenya').fill(PASSWORD)
       await page.getByRole('button', { name: 'Entra' }).click()
+      // Se entra a la consola nueva; estos tests son de la antigua
+      await page.waitForURL(/\/profesorat\/c\//)
+      await page.goto('/profesorat/consola')
       await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
       return page.locator('.consola-fitxa')
     }
@@ -583,6 +605,9 @@ test.describe('Consola del professorat', () => {
       await page.goto('/profesorat')
       await page.getByLabel('Contrasenya').fill(PASSWORD)
       await page.getByRole('button', { name: 'Entra' }).click()
+      // Se entra a la consola nueva; estos tests son de la antigua
+      await page.waitForURL(/\/profesorat\/c\//)
+      await page.goto('/profesorat/consola')
       await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
     }
 

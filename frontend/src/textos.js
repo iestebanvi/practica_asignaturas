@@ -290,7 +290,7 @@ export const T = {
   treuApartat: 'Treu',
   tokensAgent: "Tokens d'agent (IA)",
   // Consola nova (per temes)
-  provaConsolaNova: 'Prova la consola nova',
+  provaConsolaNova: 'Consola nova',
   consolaAntiga: 'Consola antiga',
   aLaConsolaAntiga: "S'obre a la consola antiga",
   seccionsConsola: 'Seccions de la consola',
@@ -359,6 +359,15 @@ export const T = {
   estatInactives: 'Inactives',
   estatEsborranys: 'Esborranys',
   afegeixAAquest: '+ Pregunta en aquest apartat',
+  pestanyaHistorial: 'Historial',
+  historialAjuda:
+    "Els últims canvis del tema, del seu banc i de les seves preguntes. «Desfés» torna una cosa com estava abans d'aquell canvi (només si després no s'ha tornat a canviar).",
+  desfes: 'Desfés',
+  segurDesfer: 'Desfer aquest canvi?',
+  siDesfes: 'Sí, desfés',
+  canviDesfet: 'Canvi desfet.',
+  desfet: 'desfet',
+  veureDetall: 'Què ha canviat',
   ajudaTokens:
     "Un token permet a un agent d'IA (p. ex. Claude Code) consultar i canviar el contingut a través del servidor MCP. Un per persona: «administrador» arriba a tot; «professor», només a les assignatures que marquis. El que crea un agent queda en esborrany fins que el professor li demana que ho publiqui.",
   nouToken: 'Nou token',

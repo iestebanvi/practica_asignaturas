@@ -1,6 +1,6 @@
 # Plan: rehacer la consola del profesorado y servidor MCP para agentes de IA
 
-> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7), C2a y C2b (§8). Siguiente: C2c (§8). Cuentas de profesor (P) al final.
+> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. Siguiente: C3 (pestaña Nivells). Cuentas de profesor (P) al final.
 
 Dos retos relacionados:
 - **A. Consola**: hoy no es lo bastante clara para gestionar temas y preguntas. Se propone rehacerla alrededor del **tema**, no de las tablas de la BD.
@@ -350,6 +350,24 @@ C2 es la primera parte de la consola nueva (§3.1): navegación por curso y la *
     - *crea* e *importa*: ver ❓1.
   - El propio "desfés" queda en el historial: migración 011, acción `desfa` en `canvis`.
 - **Entrada**: al acabar C2c, `/profesorat` lleva a la consola nueva (❓2). La antigua sigue accesible con el enlace "Consola antiga" hasta C5.
+
+**Cómo quedó C2c (hecha, 2026-12-08)**:
+- **Migración 011**: `canvis.accio` admite `desfa`; nueva columna `canvis.desfa` (el cambio que se deshace, único). `llistarCanvis` devuelve `desfa` y `desfetPer`.
+- **Desfés** (`backend/src/temes/desfer.js`, `POST /api/admin/canvis/:id/desfes`), en una transacción:
+  - pregunta editada → como estaba, también el borrador (deshacer "publicar" la devuelve a borrador);
+  - pregunta creada → desactivada;
+  - pregunta borrada → recreada (con otro id);
+  - importación → desactiva las importadas;
+  - banco editado (nombre, apartados) → como estaba;
+  - tema editado (nombre, descripción, niveles, publicar o despublicar…) → como estaba.
+  - No se deshace: crear o borrar temas y bancos, cursos y asignaturas, ni un "desfés".
+- **Solo el último cambio "vivo"** de cada cosa: los posteriores ya deshechos (y los propios desfés) no cuentan, así se puede ir deshaciendo de más nuevo a más viejo. Para la importación, cuentan los cambios posteriores en cualquiera de las preguntas importadas.
+- **Historial del tema**: `GET /api/admin/temes/:id/historial` (los 50 últimos, con `potDesfer` calculado en el servidor). Pestaña Historial (`frontend/src/pages/profesorat/nova/HistorialTema.jsx`) con:
+  - fecha, autor (`consola` o `agent (<nom>)`) y una frase en catalán (`frontend/src/logic/historial.js`, con test), por ejemplo «ha canviat l'enunciat de la pregunta «…»», «ha publicat el tema», «ha desfet: …»;
+  - "Què ha canviat" (antes → después);
+  - "Desfés" con confirmación; lo deshecho queda marcado «desfet».
+- **Consola de entrada**: el login lleva a `/profesorat/c` (la nueva), que enseña también "Sessió iniciada fins al…". En la antigua, el botón pasa a "Consola nova". Los e2e de la consola antigua, después de entrar, van a `/profesorat/consola`.
+- Tests: `backend/test/desfer.test.js` (cada caso, cambios posteriores, dos veces, deshacer en cadena), `frontend/src/logic/historial.test.js`, e2e "Historial" en `e2e/consola-nova.spec.js` y el login en `e2e/profesorat.spec.js`.
 
 ### Tests
 - Backend: rutas nuevas, generalización de la capa de temas (los tests del MCP deben seguir pasando igual), "desfés" en cada caso y el rechazo si hay cambios posteriores.

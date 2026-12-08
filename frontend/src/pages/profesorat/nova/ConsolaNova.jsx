@@ -10,7 +10,8 @@ import FitxaTema from './FitxaTema.jsx'
 export const RUTA_NOVA = '/profesorat/c'
 const ANTIGA = '/profesorat/consola'
 
-// Consola nueva (por temas), fase C2: convive con la antigua (/profesorat/consola).
+// Consola nueva (por temas), fase C2: la de entrada desde C2c; la antigua
+// (/profesorat/consola) sigue enlazada hasta C5.
 // Cabecera con las secciones y el curso; lo que aún no está aquí se abre en
 // la antigua. Ver docs/planes/plan-consola-i-mcp.md §8.
 export default function ConsolaNova() {
@@ -24,7 +25,7 @@ export default function ConsolaNova() {
     try {
       const sesion = await comprobarSesion()
       if (!sesion) return setEstado({ estado: 'sense-sessio' })
-      setEstado({ estado: 'ok', cursos: await obtenerCursosTemes() })
+      setEstado({ estado: 'ok', sesion, cursos: await obtenerCursosTemes() })
     } catch (err) {
       setEstado({ estado: err.codigo === 'sessio_requerida' ? 'sense-sessio' : 'error' })
     }
@@ -73,6 +74,7 @@ export default function ConsolaNova() {
       )}
       {estado.estado === 'ok' && (
         <>
+          <p className="consola-sessio">{T.sessioFins(estado.sesion.caducaEn)}</p>
           <div className="consola-barra">
             <nav className="consola-seccions" aria-label={T.seccionsConsola}>
               <NavLink to={curs ? `${RUTA_NOVA}/curs/${curs.id}` : RUTA_NOVA}>{T.seccioContingut}</NavLink>

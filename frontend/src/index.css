@@ -1249,6 +1249,85 @@ button:active,
   padding: 0.5rem 0;
 }
 
+.llista-canvis {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.llista-canvis > li {
+  padding: 0.6rem 0;
+}
+
+.llista-canvis > li + li {
+  border-top: 1px solid #f0f0f0;
+}
+
+.llista-canvis > li.es-desfet .canvi-que {
+  color: var(--color-text-suau);
+}
+
+.canvi-linia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+}
+
+.canvi-quan {
+  font-size: 0.85rem;
+  color: var(--color-text-suau);
+  white-space: nowrap;
+}
+
+.canvi-autor {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: #e1f5fe;
+  color: #01579b;
+}
+
+.canvi-que {
+  flex: 1 1 18rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.canvi-detall {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+}
+
+.canvi-detall summary {
+  cursor: pointer;
+  color: var(--color-text-suau);
+}
+
+.canvi-detall dl {
+  margin: 0.4rem 0 0 1rem;
+}
+
+.canvi-detall dt {
+  font-weight: 700;
+}
+
+.canvi-detall dd {
+  margin: 0 0 0.3rem;
+}
+
+.canvi-detall del {
+  color: #c62828;
+}
+
+.canvi-detall ins {
+  color: #2e7d32;
+  text-decoration: none;
+}
+
 .llista-nivells {
   margin: 0;
   padding-left: 1.2rem;

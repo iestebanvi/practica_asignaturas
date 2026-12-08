@@ -15,6 +15,9 @@ test.describe('Rècords', () => {
     await page.goto('/profesorat')
     await page.getByLabel('Contrasenya').fill(PASSWORD_E2E)
     await page.getByRole('button', { name: 'Entra' }).click()
+    // Se entra a la consola nueva; estos tests son de la antigua
+    await page.waitForURL(/\/profesorat\/c\//)
+    await page.goto('/profesorat/consola')
     await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
     const contingut = await (await page.request.get('/api/admin/contingut')).json()
     const estimacions = contingut.cursos
@@ -97,6 +100,9 @@ test.describe('Rècords', () => {
     await page.goto('/profesorat')
     await page.getByLabel('Contrasenya').fill(PASSWORD_E2E)
     await page.getByRole('button', { name: 'Entra' }).click()
+    // Se entra a la consola nueva; estos tests son de la antigua
+    await page.waitForURL(/\/profesorat\/c\//)
+    await page.goto('/profesorat/consola')
     await page.getByRole('navigation', { name: 'Contingut' }).getByRole('link', { name: /6è de primària/ }).click()
     const fitxa = page.locator('.consola-fitxa')
     const casilla = fitxa.getByLabel(/Mostra els rècords del curs/)

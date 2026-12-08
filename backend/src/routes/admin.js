@@ -15,7 +15,8 @@ import { validarAlies } from '../validacion/alies.js'
 import { PARAMETRES } from '../catalogo/parametres.js'
 import { llistarTokens, crearToken, revocarToken } from '../db/tokens.js'
 import { llistarCanvis } from '../db/canvis.js'
-import { llistarCursos, temesDelCurs, fitxaTema, ErrorTema, NoTrobat } from '../temes/consulta.js'
+import { llistarCursos, temesDelCurs, fitxaTema, historial, ErrorTema, NoTrobat } from '../temes/consulta.js'
+import { desferCanvi, historialAmbDesfer } from '../temes/desfer.js'
 import { publica, ACTOR_CONSOLA } from '../temes/escriptura.js'
 
 export const COOKIE_SESION = 'sessio_professorat'
@@ -164,6 +165,35 @@ router.post(
     try {
       res.json(await publica(ACTOR_CONSOLA, { tema_id: id, preguntes }))
     } catch (err) {
+      respondreErrorTema(res, err)
+    }
+  }),
+)
+
+// Historial del tema (él, su banco y sus preguntas), con "potDesfer".
+router.get(
+  '/temes/:id/historial',
+  asyncHandler(async (req, res) => {
+    const id = idDe(req)
+    if (!id) return res.status(404).json({ error: 'tema_no_trobat' })
+    try {
+      res.json(await historialAmbDesfer(await historial(null, { temaId: id, limit: req.query.limit ?? 50 })))
+    } catch (err) {
+      respondreErrorTema(res, err)
+    }
+  }),
+)
+
+// Deshace un cambio (solo el último de cada cosa, y una vez).
+router.post(
+  '/canvis/:id/desfes',
+  asyncHandler(async (req, res) => {
+    const id = idDe(req)
+    if (!id) return res.status(404).json({ error: 'canvi_no_trobat' })
+    try {
+      res.json(await desferCanvi(id, { autor: 'consola' }))
+    } catch (err) {
+      if (err instanceof NoTrobat) return res.status(404).json({ error: 'canvi_no_trobat' })
       respondreErrorTema(res, err)
     }
   }),

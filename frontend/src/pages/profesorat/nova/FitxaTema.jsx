@@ -5,11 +5,12 @@ import { textNivells } from '../../../logic/consolaNova.js'
 import { T } from '../../../textos.js'
 import ResumTema from './ResumTema.jsx'
 import PreguntesTema from './PreguntesTema.jsx'
+import HistorialTema from './HistorialTema.jsx'
 
 const ANTIGA = '/profesorat/consola'
 
 // Ficha de un tema (C2b): cabecera con el estado, "Prova'l" y publicar, y las
-// pestañas Resum, Preguntes y Nivells. Nivells y Avançat se rehacen en C3: de
+// pestañas Resum, Preguntes, Nivells e Historial. Nivells y Avançat se rehacen en C3: de
 // momento, un resumen y el enlace a la consola antigua.
 export default function FitxaTema() {
   const { cursId, temaId } = useParams()
@@ -65,12 +66,14 @@ export default function FitxaTema() {
         </NavLink>
         {tema.banc && <NavLink to={`${base}/preguntes`}>{T.pestanyaPreguntes(tema.banc.preguntes)}</NavLink>}
         <NavLink to={`${base}/nivells`}>{T.pestanyaNivells}</NavLink>
+        <NavLink to={`${base}/historial`}>{T.pestanyaHistorial}</NavLink>
       </nav>
 
       <Routes>
         <Route index element={<ResumTema tema={tema} onCanvi={refresca} />} />
         {tema.banc && <Route path="preguntes" element={<PreguntesTema tema={tema} onCanvi={refresca} />} />}
         <Route path="nivells" element={<NivellsResum tema={tema} />} />
+        <Route path="historial" element={<HistorialTema tema={tema} onCanvi={refresca} />} />
         <Route path="*" element={<Navigate to={base} replace />} />
       </Routes>
     </article>

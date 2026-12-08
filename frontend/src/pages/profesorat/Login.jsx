@@ -4,7 +4,8 @@ import Pagina from '../../components/Pagina.jsx'
 import { iniciarSesion, comprobarSesion } from '../../logic/admin.js'
 import { T } from '../../textos.js'
 
-export const RUTA_CONSOLA = '/profesorat/consola'
+// Desde C2c la consola de entrada es la nueva (la antigua, enlazada, hasta C5).
+export const RUTA_CONSOLA = '/profesorat/c'
 
 function mensajeError(err) {
   if (err.codigo === 'massa_intents') return T.errorLogin.massa_intents(err.datos.reintentarEnSegons)
