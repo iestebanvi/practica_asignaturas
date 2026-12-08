@@ -445,6 +445,7 @@ Una tabla con un nivel por columna (en el móvil, una tarjeta por nivel). Filas:
 - Backend: `veureTema` da también `color` y `curs.bloc`.
 - La ficha del tema ya no enlaza a la consola antigua para nada (solo la cabecera "Consola antiga").
 - Tests: `nivellsTema.test.js` (`ambTipus`, `tipusPermes`); e2e "Opcions avançades" (no ofrece tipos de otro banco, añadir con ejemplo y dificultad, quitar, la API) y "Avançat" (preguntas por bloque, borrar) en `e2e/consola-nova.spec.js`.
+- **Desplegada el 2026-12-08** (commit 55ea90f; sin migraciones). `make test-e2e-prod`: la primera vuelta tuvo un fallo (justo en el cambio de versión); la segunda, en verde (35).
 
 ### Decisiones de C3 (confirmadas 2026-12-08)
 1. **Receptes: no por ahora**; se vuelven a mirar después de C4 si se echan de menos (la ❓2 de §6 queda cerrada así).
