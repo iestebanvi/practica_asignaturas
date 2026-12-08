@@ -1,6 +1,6 @@
 # Plan: rehacer la consola del profesorado y servidor MCP para agentes de IA
 
-> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. Siguiente: C3 (pestaña Nivells). Cuentas de profesor (P) al final.
+> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2 entera (C2a, C2b, C2c; §8). La consola nueva es la de entrada. Siguiente: C3, propuesta en §9 (pendiente de acuerdo). Cuentas de profesor (P) al final.
 
 Dos retos relacionados:
 - **A. Consola**: hoy no es lo bastante clara para gestionar temas y preguntas. Se propone rehacerla alrededor del **tema**, no de las tablas de la BD.
@@ -382,3 +382,37 @@ C2 es la primera parte de la consola nueva (§3.1): navegación por curso y la *
 1. **Reparto en C2a / C2b / C2c** aceptado.
 2. **Deshacer "crea" e "importa" desactiva** las preguntas (no las borra).
 3. **La consola nueva pasa a ser la de entrada al acabar C2c**; la antigua, con un enlace, hasta C5.
+
+## 9. C3: pestaña Nivells y Avançat (propuesta, 2026-12-08)
+
+Objetivo: que un profesor entienda y cambie los niveles de un tema **sin ver el catálogo de tipos** en el uso normal (§3.2), y que la ficha del tema ya no necesite la consola antigua para nada. Dos entregas.
+
+### C3a: Nivells, en lenguaje de alumno
+Una tabla con un nivel por columna (en el móvil, una tarjeta por nivel). Filas:
+
+| Fila | Qué es | Se cambia aquí |
+|---|---|---|
+| **Què inclou** | La descripción que lee el alumno | Sí, texto (máx. 200) |
+| **Obert** | Si el alumno puede entrar (el 1, siempre) | Sí, interruptor |
+| **Apartats** | Solo en temas con banco: qué apartados entran en el nivel, por su nombre ("1 Etapes", "2 Invents"…) o "tots". Por debajo es el parámetro `temes` de los tipos que lo aceptan | Sí, casillas |
+| **Exercicis** | Los tipos del nivel con su nombre legible ("Fraccions: sumes", "Medi, mapa (quina ruta)") | No: en "Opcions avançades" (C3b) |
+| **Exemple** | Un ejercicio de ese nivel de verdad: `enunciado → respuesta`, generado en el navegador con sus parámetros (`generarEjercicio`), o una pregunta del banco de los apartados del nivel. Botón 🔄 para otro | — |
+| **Prova el nivell** | La vista previa de siempre, en ese nivel (`/profesorat/prova/<id>?nivell=N`) | — |
+
+- `+ Nivell` crea el siguiente (hasta 3) copiando el último y cerrado, para prepararlo sin que lo vean los alumnos. `Treu el nivell` quita el último.
+- **Guardar**: un solo `Desa` para toda la pestaña, con `Descarta` (❓2). Mientras no se guarda, se avisa: "Hi ha canvis sense desar".
+- Backend: nada nuevo; se guarda con `PATCH /api/admin/modes/:id` (operaciones, params, descripcio, nivells), que ya valida y apunta en el historial (y se puede deshacer).
+
+### C3b: Opcions avançades y pestaña Avançat
+- **Opcions avançades** (plegado, debajo de la tabla), por nivel:
+  - **Tipus**: el selector de tipos con buscador y un ejemplo de cada tipo al lado (el mismo generador). Por defecto solo enseña los marcados y "Afegeix un tipus…" abre la lista por grupos. Sale de `FormModo` como componente reutilizable (`SelectorTipus`).
+  - **Dificultat**: los parámetros de cada tipo marcado (`CampsParams`, el mismo de hoy).
+- **Pestaña Avançat**:
+  - dirección web (solo lectura), color y preguntas por bloque;
+  - banco de preguntas (cuál es, si es compartido y con quién);
+  - `Esborra el tema`, solo si no tiene bloques jugados; si no, se ofrece despublicar.
+- Con esto la ficha del tema deja de enlazar a la consola antigua para editar niveles.
+
+### Pendientes ❓ (C3)
+1. ❓ **"Receptes"** (§3.2). Propuesta: **no hacerlas ahora**. La tabla de C3a ya explica cada nivel en lenguaje de alumno, con ejemplo y prueba, y los cambios finos los hacen hoy sobre todo el administrador o un agente (MCP). Las receptes piden una tabla nueva y prepararlas tema a tema. Se puede volver a mirar después de C4 si un profesor echa de menos "fàcil / mitjà / difícil".
+2. ❓ **Guardar los niveles**: propuesta, **un solo `Desa` por pestaña** (con `Descarta`). Los niveles dependen unos de otros: el servidor valida el tema entero y el banco tiene un solo formato. Así un cambio a medias no llega a los alumnos. La alternativa es guardar cada cambio al momento, como el nombre en Resum.
