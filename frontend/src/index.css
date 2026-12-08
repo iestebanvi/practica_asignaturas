@@ -915,6 +915,169 @@ button:active,
   --sombra: #616161;
 }
 
+/* Consola nova (per temes) */
+.consola-capcalera-accions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.consola-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin: 1rem 0;
+}
+
+.consola-seccions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 0.25rem;
+  box-shadow: var(--ombra-panell);
+}
+
+.consola-seccions a {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  color: #2b2b2b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.consola-seccions a:hover {
+  background: #f5f5f5;
+}
+
+.consola-seccions a.active {
+  background: #e1f5fe;
+}
+
+.selector-curs {
+  font-weight: 700;
+}
+
+.selector-curs select {
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid #cfcfcf;
+  background: #ffffff;
+}
+
+.contingut-curs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.avis-inactiu {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radi);
+  background: #fff3cd;
+  color: #6b5400;
+}
+
+.assignatura-temes {
+  background: #ffffff;
+  border-radius: var(--radi);
+  box-shadow: var(--ombra-panell);
+  padding: 0.5rem 1rem 0.75rem;
+}
+
+.assignatura-temes h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.assignatura-capcalera {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.5rem 0.25rem;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  border-radius: 10px;
+  font-size: inherit;
+  text-align: left;
+}
+
+.assignatura-capcalera:hover {
+  background: #f7f7f7;
+}
+
+.assignatura-capcalera:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.plegador-icona {
+  width: 1rem;
+  color: #757575;
+}
+
+.llista-temes {
+  list-style: none;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0;
+}
+
+.llista-temes li + li {
+  border-top: 1px solid #f0f0f0;
+}
+
+.linia-tema {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  padding: 0.55rem 0.5rem 0.55rem 1.6rem;
+  border-radius: 10px;
+  color: #2b2b2b;
+  text-decoration: none;
+}
+
+.linia-tema:hover {
+  background: #f5f5f5;
+}
+
+.tema-nom {
+  font-weight: 700;
+  flex: 1 1 12rem;
+}
+
+.tema-que,
+.tema-nivells {
+  font-size: 0.9rem;
+  color: var(--color-text-suau);
+}
+
+.etiqueta-estat {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.estat-publicat {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.estat-no-publicat {
+  background: #eeeeee;
+  color: #757575;
+}
+
 .consola-sessio {
   color: var(--color-text-suau);
 }

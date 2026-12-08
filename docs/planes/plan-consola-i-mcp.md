@@ -1,6 +1,6 @@
 # Plan: rehacer la consola del profesorado y servidor MCP para agentes de IA
 
-> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7). Siguiente: C2, reparto propuesto en §8 (pendiente de acuerdo). Cuentas de profesor (P) al final.
+> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2a (§8). Siguiente: C2b (§8). Cuentas de profesor (P) al final.
 
 Dos retos relacionados:
 - **A. Consola**: hoy no es lo bastante clara para gestionar temas y preguntas. Se propone rehacerla alrededor del **tema**, no de las tablas de la BD.
@@ -287,6 +287,14 @@ C2 es la primera parte de la consola nueva (§3.1): navegación por curso y la *
 - **Backend**: `GET /api/admin/temes?curs=<id>` sobre `llistarTemes` (con estado de los niveles y número de borradores).
 - Entrada: botón "Prova la consola nova" en la antigua.
 
+**Cómo quedó C2a (hecha, 2026-12-08)**:
+- Ruta `/profesorat/c` → último curso elegido (o el primero activo con asignaturas) → `/profesorat/c/curs/<id>`. Pantallas en `frontend/src/pages/profesorat/nova/` (`ConsolaNova.jsx`: cabecera, secciones y selector de curso; `Contingut.jsx`: asignaturas plegables con sus temas). Lógica en `frontend/src/logic/consolaNova.js` (con test).
+- El estado plegado de cada asignatura se comparte con el árbol de la consola antigua (`consola-arbre`); el curso elegido, en `consola-curs`.
+- Estado de un tema: *publicat* / *no publicat* (se dice así y no "esborrany", porque un tema inactivo puede ser uno que alguien retiró), más *N esborranys* si tiene preguntas en borrador de un agente.
+- De momento, el tema, "+ Nou tema", Alumnes y Administració se abren en la consola antigua (↗). En la antigua, botón "Prova la consola nova".
+- Backend: `GET /api/admin/temes/cursos` (`llistarCursos`, que ahora incluye los cursos vacíos para el administrador) y `GET /api/admin/temes?curs=<id>` (`temesDelCurs`). `llistarTemes` devuelve también `nivellsTancats` y `banc.esborranys` (sirve igual al MCP).
+- Tests: `backend/test/consola-temes.test.js`, `frontend/src/logic/consolaNova.test.js`, `e2e/consola-nova.spec.js`. El e2e destapó una carrera (cambiar de curso antes de que llegue el anterior) que se corrigió descartando respuestas viejas.
+
 ### C2b: ficha del tema (Resum y Preguntes)
 - **Cabecera de la ficha**: `Assignatura › Tema`, estado, `[Prova'l]` (vista previa actual) y `[Publica]` / `[Despublica]`. Publicar hace lo mismo que `publica` del MCP: el tema y sus borradores.
 - **Resum**:
@@ -327,6 +335,7 @@ C2 es la primera parte de la consola nueva (§3.1): navegación por curso y la *
   - C2c: deshacer un cambio.
 - Los e2e de la consola antigua no se tocan.
 
-### Pendientes ❓ (C2)
-1. ❓ **Deshacer "crea" e "importa"** (preguntas): propuesta, **desactivar** las preguntas, no borrarlas. Es coherente con "nada se borra" del MCP y con el historial; se pueden borrar a mano si se quiere. La alternativa es borrarlas: así quedan como si nunca hubieran existido, pero se pierde el rastro.
-2. ❓ **Cuándo pasa a ser la consola de entrada**: propuesta, **al acabar C2c**, porque ya tendrá lo que más se usa (temas y preguntas) y el resto queda a un clic en la antigua. La alternativa es esperar a C5, cuando la antigua desaparece.
+### Decisiones de C2 (confirmadas 2026-12-08)
+1. **Reparto en C2a / C2b / C2c** aceptado.
+2. **Deshacer "crea" e "importa" desactiva** las preguntas (no las borra).
+3. **La consola nueva pasa a ser la de entrada al acabar C2c**; la antigua, con un enlace, hasta C5.

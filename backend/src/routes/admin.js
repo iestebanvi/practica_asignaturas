@@ -15,6 +15,7 @@ import { validarAlies } from '../validacion/alies.js'
 import { PARAMETRES } from '../catalogo/parametres.js'
 import { llistarTokens, crearToken, revocarToken } from '../db/tokens.js'
 import { llistarCanvis } from '../db/canvis.js'
+import { llistarCursos, temesDelCurs } from '../temes/consulta.js'
 
 export const COOKIE_SESION = 'sessio_professorat'
 
@@ -106,6 +107,26 @@ function idDe(req) {
   const id = Number(req.params.id)
   return Number.isInteger(id) && id > 0 ? id : null
 }
+
+// ——— Consola nueva (por temas): la misma capa que el MCP (backend/src/temes/),
+// con alcance total (la consola entra como administrador hasta la fase P). ———
+
+router.get(
+  '/temes/cursos',
+  asyncHandler(async (req, res) => {
+    res.json(await llistarCursos(null))
+  }),
+)
+
+router.get(
+  '/temes',
+  asyncHandler(async (req, res) => {
+    const cursId = Number(req.query.curs)
+    const curs = Number.isInteger(cursId) && cursId > 0 && (await temesDelCurs(null, cursId))
+    if (!curs) return res.status(404).json({ error: 'curs_no_trobat' })
+    res.json(curs)
+  }),
+)
 
 router.get(
   '/bancs/:id',

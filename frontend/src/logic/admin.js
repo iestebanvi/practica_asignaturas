@@ -50,6 +50,15 @@ export function obtenerContenidoAdmin() {
   return peticion('/api/admin/contingut')
 }
 
+// Consola nueva: cursos (con sus asignaturas) y el contenido de un curso por temas.
+export function obtenerCursosTemes() {
+  return peticion('/api/admin/temes/cursos')
+}
+
+export function obtenerTemesCurs(cursId) {
+  return peticion(`/api/admin/temes?curs=${encodeURIComponent(cursId)}`)
+}
+
 export function obtenerBancoAdmin(id) {
   return peticion(`/api/admin/bancs/${encodeURIComponent(id)}`)
 }

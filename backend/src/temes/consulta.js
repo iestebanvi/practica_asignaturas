@@ -26,19 +26,41 @@ export const abastDe = (token) => (token.rol === 'admin' ? null : token.assignat
 
 const nomTipus = (op) => ({ id: op, nom: NOMS_TIPUS[op] ?? op })
 
+// Cursos con sus asignaturas. El administrador ve también los cursos vacíos;
+// un profesor, solo los cursos donde tiene alguna asignatura.
 export async function llistarCursos(abast) {
   const { rows } = await pool.query(
-    `SELECT c.id::int, c.slug, c.nombre AS nom, c.activo AS actiu,
-            json_agg(json_build_object(
+    `SELECT c.id::int, c.slug, c.nombre AS nom, c.icono AS icona, c.activo AS actiu,
+            COALESCE(json_agg(json_build_object(
               'id', a.id::int, 'slug', a.slug, 'nom', a.nombre, 'activa', a.activo,
               'temes', (SELECT count(*)::int FROM modos m WHERE m.asignatura_id = a.id)
-            ) ORDER BY a.orden, a.id) AS assignatures
-       FROM cursos c JOIN asignaturas a ON a.curso_id = c.id
-      WHERE $1::bigint[] IS NULL OR a.id = ANY($1)
-      GROUP BY c.id ORDER BY c.orden, c.id`,
+            ) ORDER BY a.orden, a.id) FILTER (WHERE a.id IS NOT NULL), '[]') AS assignatures
+       FROM cursos c LEFT JOIN asignaturas a ON a.curso_id = c.id AND ($1::bigint[] IS NULL OR a.id = ANY($1))
+      GROUP BY c.id
+     HAVING $1::bigint[] IS NULL OR count(a.id) > 0
+      ORDER BY c.orden, c.id`,
     [abast],
   )
   return rows
+}
+
+// Un curso con todas sus asignaturas (también las vacías) y los temas de
+// cada una: la pantalla "Contingut" de la consola. null si no existe.
+export async function temesDelCurs(abast, cursId) {
+  const { rows: cursos } = await pool.query('SELECT id::int, slug, nombre AS nom, icono AS icona, activo AS actiu FROM cursos WHERE id = $1', [cursId])
+  if (!cursos.length) return null
+  const [{ rows: assignatures }, temes] = await Promise.all([
+    pool.query(
+      `SELECT id::int, slug, nombre AS nom, icono AS icona, color, activo AS activa FROM asignaturas
+        WHERE curso_id = $1 AND ($2::bigint[] IS NULL OR id = ANY($2)) ORDER BY orden, id`,
+      [cursId, abast],
+    ),
+    llistarTemes(abast, { cursId }),
+  ])
+  return {
+    ...cursos[0],
+    assignatures: assignatures.map((a) => ({ ...a, temes: temes.filter((t) => t.assignaturaId === a.id) })),
+  }
 }
 
 // Temas de un curso y/o una asignatura (o todos los que se ven).
@@ -48,10 +70,13 @@ export async function llistarTemes(abast, { cursId, assignaturaId } = {}) {
             c.nombre AS curs, a.id::int AS "assignaturaId", a.nombre AS assignatura,
             '/' || c.slug || '/' || a.slug || '/' || m.slug AS ruta,
             m.operaciones AS tipus, 1 + jsonb_array_length(m.nivells) AS nivells,
+            ARRAY(SELECT (n.i + 1)::int FROM jsonb_array_elements(m.nivells) WITH ORDINALITY AS n(v, i)
+                   WHERE NOT COALESCE((n.v->>'obert')::boolean, true) ORDER BY n.i) AS "nivellsTancats",
             CASE WHEN b.id IS NULL THEN NULL ELSE json_build_object(
               'id', b.id::int, 'nom', b.nombre,
               'preguntes', (SELECT count(*)::int FROM preguntas p WHERE p.banco_id = b.id),
-              'actives', (SELECT count(*)::int FROM preguntas p WHERE p.banco_id = b.id AND p.activo)
+              'actives', (SELECT count(*)::int FROM preguntas p WHERE p.banco_id = b.id AND p.activo),
+              'esborranys', (SELECT count(*)::int FROM preguntas p WHERE p.banco_id = b.id AND p.esborrany)
             ) END AS banc
        FROM modos m JOIN asignaturas a ON a.id = m.asignatura_id JOIN cursos c ON c.id = a.curso_id
        LEFT JOIN bancos b ON b.id = m.banco_id

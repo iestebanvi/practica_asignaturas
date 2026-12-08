@@ -9,6 +9,7 @@ import RecordsCurs from './pages/RecordsCurs.jsx'
 import Login from './pages/profesorat/Login.jsx'
 import Consola from './pages/profesorat/Consola.jsx'
 import VistaPrevia from './pages/profesorat/VistaPrevia.jsx'
+import ConsolaNova from './pages/profesorat/nova/ConsolaNova.jsx'
 
 // Cada pantalla tiene su URL: el botón "atrás" del navegador funciona y se
 // puede guardar en favoritos el curso de cada niño. "repassar" es un segmento
@@ -23,6 +24,7 @@ export default function App() {
           contra "/:cursoId/:asignaturaId/:modoId" en el ranking de rutas. */}
       <Route path="/profesorat" element={<Login />} />
       <Route path="/profesorat/consola/*" element={<Consola />} />
+      <Route path="/profesorat/c/*" element={<ConsolaNova />} />
       <Route path="/profesorat/prova/:modoId" element={<VistaPrevia />} />
       <Route path="/:cursoId" element={<Curso />} />
       <Route path="/:cursoId/repassar" element={<ParaRepasar />} />

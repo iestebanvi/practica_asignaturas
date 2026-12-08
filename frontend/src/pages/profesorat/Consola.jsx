@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import Pagina from '../../components/Pagina.jsx'
 import { comprobarSesion, cerrarSesion, obtenerContenidoAdmin, URL_COPIA_COMPLETA } from '../../logic/admin.js'
 import { T } from '../../textos.js'
@@ -64,9 +64,14 @@ export default function Consola() {
       <div className="consola-capcalera">
         <h1>{T.consola}</h1>
         {estado.estado === 'ok' && (
-          <button className="boto-secundari" onClick={salir}>
-            {T.tancaSessio}
-          </button>
+          <div className="consola-capcalera-accions">
+            <Link to="/profesorat/c" className="boto-enllac boto-petit">
+              {T.provaConsolaNova}
+            </Link>
+            <button className="boto-secundari" onClick={salir}>
+              {T.tancaSessio}
+            </button>
+          </div>
         )}
       </div>
 
