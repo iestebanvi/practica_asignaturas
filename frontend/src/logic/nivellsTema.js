@@ -1,5 +1,5 @@
 import { generarEjercicio, PARAMETRES_ACCEPTATS } from './ejercicios.js'
-import { esTipoDeBanco } from './tiposEjercicio.js'
+import { esTipoDeBanco, FORMATO_BANCO_TIPO } from './tiposEjercicio.js'
 import { preguntesDelsTemes } from './mediTest.js'
 
 // Pestaña Nivells de la consola nueva (C3a): los niveles de un tema como se
@@ -50,6 +50,25 @@ export function ambApartats(nivell, apartats) {
   }
   return { ...nivell, params }
 }
+
+// Marca o desmarca un tipo en el nivel. Un tipo que se añade y acepta
+// apartados recibe los que ya tiene el nivel; uno que se quita pierde su
+// dificultad. No deja el nivel sin ningún tipo.
+export function ambTipus(nivell, tipus, marcat) {
+  if (!marcat) {
+    if (nivell.tipus.length <= 1 || !nivell.tipus.includes(tipus)) return nivell
+    const { [tipus]: _fora, ...params } = nivell.params
+    return { ...nivell, tipus: nivell.tipus.filter((t) => t !== tipus), params }
+  }
+  if (nivell.tipus.includes(tipus)) return nivell
+  const apartats = apartatsDelNivell(nivell)
+  const nou = { ...nivell, tipus: [...nivell.tipus, tipus] }
+  return apartats.length ? ambApartats(nou, apartats) : nou
+}
+
+// Si un tipo se puede usar en este tema: los generados, siempre; los de banco,
+// solo si el tema tiene banco y es de su formato (un tema, un solo banco).
+export const tipusPermes = (tipus, formatBanc) => !esTipoDeBanco(tipus) || FORMATO_BANCO_TIPO[tipus] === formatBanc
 
 // Un nivel más (copia del último, cerrado, sin descripción) o uno menos (el último).
 export function afegeixNivell(nivells) {

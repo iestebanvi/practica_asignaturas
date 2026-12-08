@@ -87,6 +87,7 @@ describe.skipIf(!process.env.DATABASE_URL)('consola nova: cursos i temes', () =>
       ruta: '/6-primaria/medi/expedient-1492',
       assignatura: { nom: 'Medi', activa: true },
       curs: { actiu: true, nivell: expect.stringMatching(/^(facil|medio|dificil)$/) },
+      color: expect.stringMatching(/^#[0-9a-f]{6}$/),
       blocsJugats: expect.any(Number),
       ultimCanvi: { autor: 'consola', entitat: 'modo', accio: 'edita' },
     })

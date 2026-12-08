@@ -94,7 +94,7 @@ export async function modoVisible(abast, temaId) {
   const { rows } = await pool.query(
     `SELECT m.*, m.id::int AS id, m.banco_id::int AS banco_id,
             a.id::int AS asig_id, a.nombre AS asig_nom, a.slug AS asig_slug, a.activo AS asig_activa,
-            c.id::int AS curs_id, c.nombre AS curs_nom, c.slug AS curs_slug, c.activo AS curs_actiu, c.nivel AS curs_nivell
+            c.id::int AS curs_id, c.nombre AS curs_nom, c.slug AS curs_slug, c.activo AS curs_actiu, c.nivel AS curs_nivell, c.config AS curs_config
        FROM modos m JOIN asignaturas a ON a.id = m.asignatura_id JOIN cursos c ON c.id = a.curso_id
       WHERE m.id = $1 AND ($2::bigint[] IS NULL OR a.id = ANY($2))`,
     [temaId, abast],
@@ -118,9 +118,10 @@ export async function veureTema(abast, temaId) {
     slug: m.slug,
     nom: m.nombre,
     actiu: m.activo,
-    curs: { id: m.curs_id, nom: m.curs_nom, actiu: m.curs_actiu, nivell: m.curs_nivell },
+    curs: { id: m.curs_id, nom: m.curs_nom, actiu: m.curs_actiu, nivell: m.curs_nivell, bloc: m.curs_config?.bloc ?? null },
     assignatura: { id: m.asig_id, nom: m.asig_nom, activa: m.asig_activa },
     ruta: `/${m.curs_slug}/${m.asig_slug}/${m.slug}`,
+    color: m.color,
     preguntesPerBloc: m.bloc,
     nivells: [
       nivell(1, { ...m, obert: true }),

@@ -277,4 +277,57 @@ test.describe('Consola nova: fitxa del tema', () => {
     await fitxa.getByRole('link', { name: 'Historial' }).click()
     await expect(fitxa.locator('.llista-canvis > li').first()).toContainText('ha canviat els nivells del tema')
   })
+
+  test('Opcions avançades: solo tipos que caben en el banco, añadir y quitar tipos, dificultad', async ({ page }) => {
+    const fitxa = await obrirTema(page)
+    await fitxa.getByRole('link', { name: 'Nivells' }).click()
+    await fitxa.getByText(/^Opcions avançades/).click()
+    const av1 = fitxa.getByRole('group', { name: 'Opcions avançades del nivell 1' })
+    await av1.getByRole('button', { name: '+ Afegeix un tipus' }).click()
+    // Un tipo de otro formato de banco (vocabulario) no se ofrece
+    await av1.getByRole('searchbox').fill('vocabulari')
+    await expect(av1.getByRole('button', { name: /^Afegeix Vocabulari/ })).toHaveCount(0)
+    // Un tipo generado: con ejemplo, se añade y sale su dificultad
+    await av1.getByRole('searchbox').fill('sumes')
+    await av1.getByRole('button', { name: 'Afegeix Sumes' }).click()
+    await expect(av1.locator('.tipus-marcats').first()).toContainText('Sumes')
+    await av1.getByRole('button', { name: 'Tanca' }).click()
+    await av1.locator('.tipus-marcats li', { hasText: 'Sumes' }).getByRole('button', { name: 'Exemple' }).click()
+    await expect(av1.locator('.exemple-tipus')).toContainText('+')
+    await av1.getByLabel('Sumes: Nombre màxim').fill('20')
+    // La tarjeta del nivel 1 ya lo enseña
+    await expect(fitxa.getByRole('article', { name: 'Nivell 1' })).toContainText('Sumes')
+    await fitxa.getByRole('button', { name: 'Desa', exact: true }).click()
+    await expect(fitxa.getByRole('region', { name: 'Hi ha canvis sense desar.' })).toHaveCount(0)
+
+    const temaId = page.url().match(/tema\/(\d+)/)[1]
+    let tema = await (await page.request.get(`/api/admin/temes/${temaId}`)).json()
+    expect(tema.nivells[0].tipus.map((t) => t.id)).toEqual(['medi-test', 'suma'])
+    expect(tema.nivells[0].params.suma).toEqual({ max: 20 })
+
+    // Quitar el tipo (y su dificultad)
+    await fitxa.getByText(/^Opcions avançades/).click()
+    await av1.getByRole('button', { name: 'Treu Sumes' }).click()
+    await fitxa.getByRole('button', { name: 'Desa', exact: true }).click()
+    await expect(fitxa.getByRole('region', { name: 'Hi ha canvis sense desar.' })).toHaveCount(0)
+    tema = await (await page.request.get(`/api/admin/temes/${temaId}`)).json()
+    expect(tema.nivells[0].tipus.map((t) => t.id)).toEqual(['medi-test'])
+    expect(tema.nivells[0].params.suma).toBeUndefined()
+  })
+
+  test('Avançat: preguntas por bloque y borrar el tema (nadie lo ha jugado)', async ({ page }) => {
+    const fitxa = await obrirTema(page)
+    await fitxa.getByRole('link', { name: 'Avançat' }).click()
+    await expect(fitxa.getByText(`/6-primaria/medi/tema-c2b-${sufix}`)).toBeVisible()
+    await fitxa.getByLabel('Preguntes per bloc (opcional)').fill('10')
+    await fitxa.getByRole('button', { name: 'Desa', exact: true }).click()
+    await expect(fitxa.getByRole('status')).toHaveText('Desat.')
+    await expect(fitxa.getByLabel('Preguntes per bloc (opcional)')).toHaveValue('10')
+
+    await fitxa.getByRole('button', { name: 'Esborra el tema' }).click()
+    await fitxa.getByRole('button', { name: 'Sí, esborra' }).click()
+    await expect(page).toHaveURL(/\/profesorat\/c\/curs\/\d+$/)
+    await page.getByRole('region', { name: 'Contingut de 6è de primària' }).getByRole('button', { name: /Medi/ }).waitFor()
+    await expect(page.getByRole('link', { name: new RegExp(NOM) })).toHaveCount(0)
+  })
 })

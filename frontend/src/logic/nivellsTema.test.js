@@ -8,6 +8,8 @@ import {
   afegeixNivell,
   treuNivell,
   exempleDelNivell,
+  ambTipus,
+  tipusPermes,
 } from './nivellsTema.js'
 
 const tema = {
@@ -67,5 +69,21 @@ describe('pestanya Nivells', () => {
     expect(exempleDelNivell(nivell, { banco: { preguntas: [] } })).toBeNull()
     // Decimales con coma
     expect(exempleDelNivell({ tipus: ['problema'], params: {} }, { banco: { preguntas: [{ enunciado: 'p', respuesta: 2.5, activo: true }] } }).respuesta).toBe('2,5')
+  })
+
+  it('marcar y desmarcar tipos: apartados heredados, dificultad fuera, nunca sin tipos', () => {
+    const n = { tipus: ['medi-test'], params: { 'medi-test': { temes: [2, 3] } } }
+    expect(ambTipus(n, 'mapa-punt', true).params['mapa-punt']).toEqual({ temes: [2, 3] })
+    expect(ambTipus(n, 'medi-test', false)).toBe(n)
+    const dos = { tipus: ['suma', 'resta'], params: { suma: { max: 20 }, resta: { max: 50 } } }
+    expect(ambTipus(dos, 'suma', false)).toEqual({ tipus: ['resta'], params: { resta: { max: 50 } } })
+    expect(ambTipus(dos, 'suma', true)).toBe(dos)
+  })
+
+  it('tipos permitidos según el banco del tema', () => {
+    expect(tipusPermes('suma', null)).toBe(true)
+    expect(tipusPermes('medi-test', null)).toBe(false)
+    expect(tipusPermes('medi-test', 'opcio_multiple')).toBe(true)
+    expect(tipusPermes('vocabulario', 'opcio_multiple')).toBe(false)
   })
 })

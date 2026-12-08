@@ -6,9 +6,10 @@ import ResumTema from './ResumTema.jsx'
 import PreguntesTema from './PreguntesTema.jsx'
 import HistorialTema from './HistorialTema.jsx'
 import NivellsTema from './NivellsTema.jsx'
+import AvancatTema from './AvancatTema.jsx'
 
-// Ficha de un tema (C2b, C3a): cabecera con el estado, "Prova'l" y publicar, y las
-// pestañas Resum, Preguntes, Nivells e Historial (Avançat llega en C3b).
+// Ficha de un tema (C2b, C3a, C3b): cabecera con el estado, "Prova'l" y publicar, y las
+// pestañas Resum, Preguntes, Nivells, Historial y Avançat.
 export default function FitxaTema() {
   const { cursId, temaId } = useParams()
   const [estado, setEstado] = useState({ estado: 'carregant' })
@@ -64,6 +65,7 @@ export default function FitxaTema() {
         {tema.banc && <NavLink to={`${base}/preguntes`}>{T.pestanyaPreguntes(tema.banc.preguntes)}</NavLink>}
         <NavLink to={`${base}/nivells`}>{T.pestanyaNivells}</NavLink>
         <NavLink to={`${base}/historial`}>{T.pestanyaHistorial}</NavLink>
+        <NavLink to={`${base}/avancat`}>{T.pestanyaAvancat}</NavLink>
       </nav>
 
       <Routes>
@@ -74,6 +76,7 @@ export default function FitxaTema() {
           element={<NivellsTema key={JSON.stringify([tema.nivells, tema.banc?.apartats])} tema={tema} onCanvi={refresca} />}
         />
         <Route path="historial" element={<HistorialTema tema={tema} onCanvi={refresca} />} />
+        <Route path="avancat" element={<AvancatTema key={tema.id} tema={tema} cursId={cursId} onCanvi={refresca} />} />
         <Route path="*" element={<Navigate to={base} replace />} />
       </Routes>
     </article>

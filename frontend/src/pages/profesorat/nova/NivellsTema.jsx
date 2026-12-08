@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { actualizarEstructura, obtenerBancoAdmin } from '../../../logic/admin.js'
+import { actualizarEstructura, obtenerBancoAdmin, obtenerParametres } from '../../../logic/admin.js'
 import {
   nivellsEditables,
   aCanvisModo,
@@ -14,13 +14,14 @@ import {
 } from '../../../logic/nivellsTema.js'
 import { nombreTipo, esTipoDeBanco } from '../../../logic/tiposEjercicio.js'
 import { T } from '../../../textos.js'
-
-const ANTIGA = '/profesorat/consola'
+import { paramsPerDesar } from '../CampsParams.jsx'
+import TipusNivell from './TipusNivell.jsx'
 
 // Pestaña Nivells (C3a): un nivel por tarjeta, en lenguaje de alumno: qué
 // incluye, si está abierto, qué apartados entran, qué ejercicios salen (con
 // un ejemplo) y probarlo. Todo se guarda junto con "Desa" (decisión de C3).
-// El padre la vuelve a montar (key) cuando cambian los niveles guardados.
+// Debajo, plegadas, las opciones avanzadas: tipos y dificultad (C3b). El padre
+// la vuelve a montar (key) cuando cambian los niveles guardados.
 export default function NivellsTema({ tema, onCanvi }) {
   const inicials = nivellsEditables(tema)
   const [nivells, setNivells] = useState(inicials)
@@ -28,6 +29,7 @@ export default function NivellsTema({ tema, onCanvi }) {
   const [error, setError] = useState(null)
   const [exemples, setExemples] = useState({}) // num → { tipus, enunciado, respuesta } | 'cap'
   const [banco, setBanco] = useState(null)
+  const [specs, setSpecs] = useState(null)
 
   const canviat = JSON.stringify(nivells) !== JSON.stringify(inicials)
   const apartats = (tema.banc?.apartats ?? []).filter((a) => a.num !== null)
@@ -37,12 +39,22 @@ export default function NivellsTema({ tema, onCanvi }) {
     setError(null)
   }
 
+  // Las preguntas del banco solo hacen falta para los ejemplos: se piden la primera vez.
+  async function carregaBanc() {
+    if (banco || !tema.banc) return banco
+    const b = await obtenerBancoAdmin(tema.banc.id).catch(() => null)
+    setBanco(b)
+    return b
+  }
+
+  async function obreAvancades(evento) {
+    if (!evento.currentTarget.open) return
+    if (!specs) obtenerParametres().then(setSpecs).catch(() => setSpecs({}))
+    carregaBanc()
+  }
+
   async function mostraExemple(i) {
-    let b = banco
-    if (!b && tema.banc && nivells[i].tipus.some(esTipoDeBanco)) {
-      b = await obtenerBancoAdmin(tema.banc.id).catch(() => null)
-      setBanco(b)
-    }
+    const b = nivells[i].tipus.some(esTipoDeBanco) ? await carregaBanc() : banco
     const e = exempleDelNivell(nivells[i], { nivelCurs: tema.curs.nivell, banco: b })
     setExemples((ex) => ({ ...ex, [i]: e ?? 'cap' }))
   }
@@ -51,7 +63,9 @@ export default function NivellsTema({ tema, onCanvi }) {
     setDesant(true)
     setError(null)
     try {
-      await actualizarEstructura('modo', tema.id, aCanvisModo(nivells))
+      // La dificultad se escribe como texto; se convierte al guardar (como en la consola antigua).
+      const nets = nivells.map((n) => ({ ...n, params: paramsPerDesar(n.tipus, n.params, specs ?? {}) }))
+      await actualizarEstructura('modo', tema.id, aCanvisModo(nets))
       await onCanvi()
     } catch (err) {
       setError(err.codigo === 'validacio' ? Object.values(err.datos.camps).join(' ') : T.errorDesar)
@@ -159,12 +173,24 @@ export default function NivellsTema({ tema, onCanvi }) {
         )}
       </div>
 
-      <p className="camp-ajuda">
-        {T.tipusIDificultatAntiga}{' '}
-        <Link to={`${ANTIGA}/mode/${tema.id}`} title={T.aLaConsolaAntiga}>
-          {T.consolaAntiga} ↗
-        </Link>
-      </p>
+      <details className="opcions-avancades" onToggle={obreAvancades}>
+        <summary>{T.opcionsAvancades}</summary>
+        <p className="camp-ajuda">{T.opcionsAvancadesAjuda}</p>
+        <div className="graella-nivells">
+          {nivells.map((n, i) => (
+            <TipusNivell
+              key={i}
+              num={i + 1}
+              nivell={n}
+              formatBanc={tema.banc?.format ?? null}
+              specs={specs}
+              nivelCurs={tema.curs.nivell}
+              banco={banco}
+              onCanvi={(nou) => canvia(i, () => nou)}
+            />
+          ))}
+        </div>
+      </details>
 
       {(canviat || error) && (
         <div className="barra-desar" role="region" aria-label={T.canvisSenseDesar}>
