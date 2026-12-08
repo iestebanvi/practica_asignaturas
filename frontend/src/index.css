@@ -962,6 +962,7 @@ button:active,
   font-weight: 700;
 }
 
+.preguntes-tema .barra-banc select,
 .selector-curs select {
   font: inherit;
   padding: 0.4rem 0.6rem;
@@ -1076,6 +1077,185 @@ button:active,
 .estat-no-publicat {
   background: #eeeeee;
   color: #757575;
+}
+
+/* Fitxa del tema (consola nova) */
+.enllac-tornar {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-suau);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.enllac-tornar:hover {
+  text-decoration: underline;
+}
+
+.capcalera-tema {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.capcalera-tema > .camp-error,
+.capcalera-tema > .avis-inactiu {
+  flex-basis: 100%;
+}
+
+.capcalera-tema-titol p {
+  margin: 0;
+}
+
+.capcalera-tema-titol h2 {
+  margin: 0.15rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.capcalera-tema-accions,
+.confirmacio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pestanyes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 1.25rem 0 1rem;
+  border-bottom: 2px solid #eeeeee;
+}
+
+.pestanyes a {
+  padding: 0.5rem 1rem;
+  margin-bottom: -2px;
+  border-bottom: 3px solid transparent;
+  color: var(--color-text-suau);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pestanyes a:hover {
+  color: #2b2b2b;
+}
+
+.pestanyes a.active {
+  color: #01579b;
+  border-bottom-color: #0288d1;
+}
+
+.pestanya {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pestanya > .boto-enllac,
+.pestanya > .boto-petit {
+  align-self: flex-start;
+}
+
+.avis-esborranys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radi);
+  background: #fff3cd;
+  color: #6b5400;
+}
+
+.avis-esborranys span {
+  flex: 1 1 16rem;
+}
+
+.grup-apartat {
+  border: 1px solid #eeeeee;
+  border-radius: var(--radi);
+  padding: 0.25rem 0.75rem 0.5rem;
+}
+
+.grup-apartat h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.grup-apartat > .boto-petit {
+  margin: 0.25rem 0 0.25rem 1.6rem;
+}
+
+.llista-preguntes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.llista-preguntes > li + li {
+  border-top: 1px solid #f0f0f0;
+}
+
+.pregunta-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 0.25rem 0.6rem 1.6rem;
+}
+
+.pregunta-item.es-esborrany {
+  background: #fffbea;
+}
+
+.pregunta-text {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.pregunta-text p {
+  margin: 0;
+}
+
+.pregunta-enunciat {
+  font-weight: 700;
+}
+
+.pregunta-resposta {
+  font-size: 0.92rem;
+  margin-top: 0.2rem !important;
+}
+
+.resposta-correcta {
+  color: #2e7d32;
+  font-weight: 700;
+}
+
+.pregunta-accions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pregunta-editant {
+  padding: 0.5rem 0;
+}
+
+.llista-nivells {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.llista-nivells li + li {
+  margin-top: 0.4rem;
 }
 
 .consola-sessio {

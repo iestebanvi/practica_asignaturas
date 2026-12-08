@@ -93,8 +93,8 @@ export async function llistarTemes(abast, { cursId, assignaturaId } = {}) {
 export async function modoVisible(abast, temaId) {
   const { rows } = await pool.query(
     `SELECT m.*, m.id::int AS id, m.banco_id::int AS banco_id,
-            a.id::int AS asig_id, a.nombre AS asig_nom, a.slug AS asig_slug,
-            c.id::int AS curs_id, c.nombre AS curs_nom, c.slug AS curs_slug
+            a.id::int AS asig_id, a.nombre AS asig_nom, a.slug AS asig_slug, a.activo AS asig_activa,
+            c.id::int AS curs_id, c.nombre AS curs_nom, c.slug AS curs_slug, c.activo AS curs_actiu
        FROM modos m JOIN asignaturas a ON a.id = m.asignatura_id JOIN cursos c ON c.id = a.curso_id
       WHERE m.id = $1 AND ($2::bigint[] IS NULL OR a.id = ANY($2))`,
     [temaId, abast],
@@ -118,8 +118,8 @@ export async function veureTema(abast, temaId) {
     slug: m.slug,
     nom: m.nombre,
     actiu: m.activo,
-    curs: { id: m.curs_id, nom: m.curs_nom },
-    assignatura: { id: m.asig_id, nom: m.asig_nom },
+    curs: { id: m.curs_id, nom: m.curs_nom, actiu: m.curs_actiu },
+    assignatura: { id: m.asig_id, nom: m.asig_nom, activa: m.asig_activa },
     ruta: `/${m.curs_slug}/${m.asig_slug}/${m.slug}`,
     preguntesPerBloc: m.bloc,
     nivells: [
@@ -173,6 +173,21 @@ export async function veureTema(abast, temaId) {
     }
   }
   return tema
+}
+
+// Ficha del tema para la consola: veureTema + bloques jugados (solo el número)
+// y el último cambio (del tema, su banco o sus preguntas).
+export async function fitxaTema(abast, temaId) {
+  const tema = await veureTema(abast, temaId)
+  const [{ rows }, [ultim]] = await Promise.all([
+    pool.query('SELECT count(*)::int AS n FROM blocs WHERE modo_id = $1', [tema.id]),
+    llistarCanvis({ entitat: 'modo', entitatId: tema.id, bancoId: tema.banc?.id, limit: 1 }),
+  ])
+  return {
+    ...tema,
+    blocsJugats: rows[0].n,
+    ultimCanvi: ultim ? { quan: ultim.quan, autor: ultim.autor, entitat: ultim.entitat, accio: ultim.accio } : null,
+  }
 }
 
 // Preguntas del banco de un tema, con filtros y paginación.

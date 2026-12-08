@@ -15,7 +15,11 @@ import { abastDe, modoVisible, veureTema, ErrorTema, NoTrobat, MAX_PREGUNTES } f
 export const AVIS_ESBORRANY =
   'Queda en esborrany: els alumnes encara no ho veuen. Només es publica si el professor ho demana explícitament (eina publica).'
 
-const autorDe = (token) => `token:${token.nom}`
+// Quien escribe: un token del MCP ({ rol, nom, assignatures }) o la consola
+// (ACTOR_CONSOLA). En el historial, "token:<nom>" o "consola".
+const autorDe = (token) => token.autor ?? `token:${token.nom}`
+
+export const ACTOR_CONSOLA = { rol: 'admin', autor: 'consola', assignatures: [] }
 
 // Nombres de los campos internos → los que usa el agente.
 const CAMPS = {

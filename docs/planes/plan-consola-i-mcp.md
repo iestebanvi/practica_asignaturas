@@ -1,6 +1,6 @@
 # Plan: rehacer la consola del profesorado y servidor MCP para agentes de IA
 
-> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7) y C2a (§8). Siguiente: C2b (§8). Cuentas de profesor (P) al final.
+> **Estado: vigente** · 2026-12-07, actualizado 2026-12-08. Hechas C1, M1, M2 y C1b (§7), C2a y C2b (§8). Siguiente: C2c (§8). Cuentas de profesor (P) al final.
 
 Dos retos relacionados:
 - **A. Consola**: hoy no es lo bastante clara para gestionar temas y preguntas. Se propone rehacerla alrededor del **tema**, no de las tablas de la BD.
@@ -313,6 +313,29 @@ C2 es la primera parte de la consola nueva (§3.1): navegación por curso y la *
   - `GET /api/admin/temes/:id` (sobre `veureTema` + bloques jugados + último cambio);
   - `POST /api/admin/temes/:id/publica` y `/despublica`;
   - preguntas paginadas por la capa de temas (`llistarPreguntes`). Editar y crear siguen con las rutas actuales, que ya validan y anotan en el historial.
+
+**Cómo quedó C2b (hecha, 2026-12-08)**:
+- Ruta `/profesorat/c/curs/<curso>/tema/<id>` (pestañas: la raíz es Resum, `/preguntes`, `/nivells`). Pantallas en `frontend/src/pages/profesorat/nova/`: `FitxaTema.jsx` (cabecera, pestañas, resumen de niveles), `ResumTema.jsx`, `PreguntesTema.jsx`. Desde Contingut, cada tema abre ya su ficha aquí.
+- Cabecera: curso › asignatura, estado, `Prova'l` (vista previa de siempre) y `Publica` / `Despublica` con confirmación. La confirmación dice cuántos borradores se publican con el tema. Si la asignatura no está publicada, se avisa.
+- Resum: nombre y descripción del nivel 1, editables. Además: enlace para los alumnos (o la dirección que tendrá), "N preguntes actives de M en K apartats", borradores por publicar (con enlace a Preguntes), bloques jugados, último cambio y con quién se comparte el banco.
+- Preguntes: agrupadas por apartado, plegables (con un filtro activo se abre todo lo que queda). Además:
+  - filtros por texto (sin acentos), apartado y estado;
+  - `+ Afegeix pregunta`, `+ Pregunta en aquest apartat`, `Importa`, `Descarrega CSV`;
+  - en cada pregunta: editar, activar o desactivar (o `Publica` si es borrador) y borrar;
+  - aviso amarillo con los borradores (`Mostra-les`, `Publica els N esborranys`);
+  - editor de nombres de los apartados al final;
+  - aviso si el banco es compartido.
+
+  Se reutilizan `FormPregunta`, `PanelImportar` y `EditorApartats`. Agrupar y filtrar está en `logic/consolaNova.js` (`agruparPreguntes`, `estatPregunta`), con test.
+- Nivells: resumen (abiertos, descripción y tipos de cada nivel) y "Edita els nivells a la consola antiga ↗" hasta C3.
+- Backend:
+  - `GET /api/admin/temes/:id` (`fitxaTema`: `veureTema` + `blocsJugats` + `ultimCanvi`; `veureTema` da ahora también si la asignatura y el curso están activos).
+  - `POST /api/admin/temes/:id/publica` (la función `publica` del MCP con `ACTOR_CONSOLA`, autor `consola`) y `/despublica`.
+  - Las preguntas, los apartados y el nombre siguen con las rutas de siempre.
+- Tests:
+  - `backend/test/consola-temes.test.js` (ficha, publicar y despublicar).
+  - `frontend/src/logic/consolaNova.test.js` (agrupar y filtrar).
+  - `e2e/consola-nova.spec.js` ("fitxa del tema"): un tema propio del test, con un borrador creado por MCP como lo haría un agente, y comprobación con la API pública.
 
 ### C2c: Historial con "Desfés", y la nueva pasa a ser la de entrada
 - **Pestaña Historial** del tema, legible en catalán. No se enseña JSON. Ejemplos:

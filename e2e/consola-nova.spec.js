@@ -63,9 +63,10 @@ test.describe('Consola nova: Contingut', () => {
     // Las asignaturas inactivas salen marcadas
     await expect(contingut.getByRole('button', { name: /Reptes/ })).toContainText('no publicada')
 
-    // C2a: el tema se abre en la ficha de la consola antigua
+    // El tema se abre en su ficha, dentro de la consola nueva
     await exp.click()
-    await expect(page).toHaveURL(/\/profesorat\/consola\/mode\/\d+$/)
+    await expect(page).toHaveURL(/\/profesorat\/c\/curs\/\d+\/tema\/\d+$/)
+    await expect(page.getByRole('heading', { name: /Expedient 1492/ })).toBeVisible()
   })
 
   test('las secciones Alumnes y Administració llevan a la consola antigua', async ({ page }) => {
@@ -73,5 +74,135 @@ test.describe('Consola nova: Contingut', () => {
     await triaCurs(page, /6è de primària/)
     await page.getByRole('link', { name: /Alumnes/ }).click()
     await expect(page).toHaveURL(/\/profesorat\/consola\/curs\/\d+$/)
+  })
+})
+
+// C2b: ficha del tema (Resum, Preguntes, publicar). Sobre un tema propio
+// (creado aquí, sin publicar) para no tocar los que usan otros tests.
+test.describe('Consola nova: fitxa del tema', () => {
+  test.skip(({ baseURL }) => !/localhost|127\.0\.0\.1/.test(baseURL), 'solo contra el entorno e2e local')
+  test.describe.configure({ mode: 'serial' })
+
+  const sufix = Date.now()
+  const NOM = `Tema C2b ${sufix}`
+
+  async function entrar(page) {
+    await page.goto('/profesorat')
+    await page.getByLabel('Contrasenya').fill(PASSWORD)
+    await page.getByRole('button', { name: 'Entra' }).click()
+    await expect(page.getByRole('navigation', { name: 'Contingut' })).toBeVisible()
+  }
+
+  async function obrirTema(page) {
+    await entrar(page)
+    await page.goto('/profesorat/c')
+    const valor = await page.getByLabel('Curs').getByRole('option', { name: /6è de primària/ }).getAttribute('value')
+    await page.getByLabel('Curs').selectOption(valor)
+    const contingut = page.getByRole('region', { name: 'Contingut de 6è de primària' })
+    const medi = contingut.getByRole('button', { name: /Medi/ })
+    if ((await medi.getAttribute('aria-expanded')) === 'false') await medi.click()
+    await contingut.getByRole('link', { name: new RegExp(NOM) }).click()
+    await expect(page.getByRole('heading', { name: new RegExp(NOM) })).toBeVisible()
+    return page.locator('.fitxa-tema')
+  }
+
+  test('preparar: tema sin publicar con dos apartados, dos preguntas y un borrador de un agente', async ({ page }) => {
+    await entrar(page)
+    const api = page.request
+    const contingut = await (await api.get('/api/admin/contingut')).json()
+    const medi = contingut.cursos.find((c) => c.slug === '6-primaria').asignaturas.find((a) => a.slug === 'medi')
+    const banc = await (
+      await api.post('/api/admin/bancs', {
+        data: { slug: `e2e-c2b-${sufix}`, nombre: `Banc C2b ${sufix}`, formato: 'opcio_multiple', apartats: [{ num: 1, nom: 'Ossos' }, { num: 2, nom: 'Músculs' }] },
+      })
+    ).json()
+    const mode = await api.post(`/api/admin/assignatures/${medi.id}/modes`, {
+      data: { nombre: NOM, slug: `tema-c2b-${sufix}`, color: '#2e7d32', operaciones: ['medi-test'], bancoId: banc.id, activo: false },
+    })
+    expect(mode.status()).toBe(201)
+    for (const [tema, enunciado, respuesta, opciones] of [
+      [1, 'Quants ossos té el cos?', '206', ['206', '100', '50']],
+      [2, 'Quin múscul bomba la sang?', 'El cor', ['El cor', 'El bíceps']],
+    ]) {
+      await api.post(`/api/admin/bancs/${banc.id}/preguntes`, { data: { tema, enunciado, respuesta, opciones } })
+    }
+    // El borrador, como lo haría un agente: token de la consola y herramienta MCP
+    const { token } = await (await api.post('/api/admin/tokens', { data: { nom: `E2E C2b ${sufix}`, rol: 'admin' } })).json()
+    const temaId = (await mode.json()).id
+    const mcp = await api.post('/mcp', {
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/json, text/event-stream' },
+      data: {
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/call',
+        params: {
+          name: 'crea_preguntes',
+          arguments: { tema_id: temaId, preguntes: [{ enunciat: "Com es diu l'os de la cuixa?", resposta: 'Fèmur', opcions: ['Fèmur', 'Húmer'], apartat: 1 }] },
+        },
+      },
+    })
+    expect(JSON.stringify(await mcp.json())).toContain('esborrany')
+  })
+
+  test('Resum: estado, borradores, editar la descripción y enlace para los alumnos', async ({ page }) => {
+    const fitxa = await obrirTema(page)
+    await expect(fitxa.locator('.capcalera-tema')).toContainText('no publicat')
+    await expect(fitxa.getByText('2 preguntes actives de 3 en 2 apartats')).toBeVisible()
+    await expect(fitxa.getByRole('link', { name: '1 esborrany per publicar' })).toBeVisible()
+
+    await fitxa.getByLabel('Descripció per als alumnes').fill('El cos humà: ossos i músculs')
+    await fitxa.getByRole('button', { name: 'Desa' }).click()
+    await expect(fitxa.getByRole('status')).toHaveText('Desat.')
+    await page.reload()
+    await expect(fitxa.getByLabel('Descripció per als alumnes')).toHaveValue('El cos humà: ossos i músculs')
+    await expect(fitxa.getByText(`/6-primaria/medi/tema-c2b-${sufix}`)).toBeVisible()
+  })
+
+  test('Preguntes: por apartado, filtros, editar una pregunta y el borrador resaltado', async ({ page }) => {
+    const fitxa = await obrirTema(page)
+    await fitxa.getByRole('link', { name: 'Preguntes (3)' }).click()
+    const ossos = fitxa.getByRole('region', { name: '1 · Ossos' })
+    await expect(ossos.getByRole('button', { name: /1 · Ossos/ })).toHaveAttribute('aria-expanded', 'false')
+    await ossos.getByRole('button', { name: /1 · Ossos/ }).click()
+    await expect(ossos.locator('.pregunta-item')).toHaveCount(2)
+    await expect(ossos.locator('.es-esborrany')).toContainText("Com es diu l'os de la cuixa?")
+
+    // Filtro por estado: solo el borrador
+    await fitxa.getByLabel('Filtra per estat').selectOption('esborranys')
+    await expect(fitxa.locator('.pregunta-item')).toHaveCount(1)
+    await fitxa.getByLabel('Filtra per estat').selectOption('totes')
+    // Búsqueda sin acentos
+    await fitxa.getByRole('searchbox', { name: 'Cerca' }).fill('MUSCUL')
+    await expect(fitxa.locator('.pregunta-item')).toHaveCount(1)
+    await fitxa.getByRole('searchbox', { name: 'Cerca' }).fill('')
+
+    // Editar una pregunta
+    const item = fitxa.locator('.pregunta-item', { hasText: 'Quants ossos té el cos?' })
+    await item.getByRole('button', { name: 'Edita' }).click()
+    await fitxa.getByLabel('Enunciat').fill('Quants ossos té el cos humà adult?')
+    await fitxa.getByRole('button', { name: 'Desa', exact: true }).first().click()
+    await expect(fitxa.locator('.pregunta-item', { hasText: 'Quants ossos té el cos humà adult?' })).toBeVisible()
+  })
+
+  test('publicar el tema (con su borrador) y despublicarlo; los alumnos lo ven o no', async ({ page }) => {
+    const fitxa = await obrirTema(page)
+    const publics = async () => {
+      const curs = await (await page.request.get('/api/cursos/6-primaria')).json()
+      return curs.asignaturas.find((a) => a.id === 'medi').modos.map((m) => m.id)
+    }
+    expect(await publics()).not.toContain(`tema-c2b-${sufix}`)
+
+    await fitxa.getByRole('button', { name: 'Publica', exact: true }).click()
+    await expect(fitxa.getByText("Els alumnes el veuran, i també l'esborrany. Segur?")).toBeVisible()
+    await fitxa.getByRole('button', { name: 'Sí, publica' }).click()
+    await expect(fitxa.locator('.capcalera-tema h2')).toContainText('publicat')
+    await expect(fitxa.locator('.capcalera-tema h2')).not.toContainText('no publicat')
+    await expect(fitxa.getByText('3 preguntes actives en 2 apartats')).toBeVisible()
+    expect(await publics()).toContain(`tema-c2b-${sufix}`)
+
+    await fitxa.getByRole('button', { name: 'Despublica' }).click()
+    await fitxa.getByRole('button', { name: 'Sí, despublica' }).click()
+    await expect(fitxa.locator('.capcalera-tema h2')).toContainText('no publicat')
+    expect(await publics()).not.toContain(`tema-c2b-${sufix}`)
   })
 })

@@ -5,6 +5,7 @@ import { comprobarSesion, cerrarSesion, obtenerCursosTemes } from '../../../logi
 import { cursPerDefecte, desarCurs, llegirCurs } from '../../../logic/consolaNova.js'
 import { T } from '../../../textos.js'
 import Contingut from './Contingut.jsx'
+import FitxaTema from './FitxaTema.jsx'
 
 export const RUTA_NOVA = '/profesorat/c'
 const ANTIGA = '/profesorat/consola'
@@ -104,6 +105,7 @@ export default function ConsolaNova() {
           <Routes>
             <Route index element={<EntradaCurs cursos={cursos} />} />
             <Route path="curs/:cursId" element={<Contingut />} />
+            <Route path="curs/:cursId/tema/:temaId/*" element={<FitxaTema />} />
             <Route path="*" element={<Navigate to={RUTA_NOVA} replace />} />
           </Routes>
         </>

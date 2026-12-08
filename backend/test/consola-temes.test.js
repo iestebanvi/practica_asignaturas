@@ -63,6 +63,56 @@ describe.skipIf(!process.env.DATABASE_URL)('consola nova: cursos i temes', () =>
     expect(mates.temes.some((t) => t.banc === null)).toBe(true)
   })
 
+  const post = async (ruta, body) => {
+    const res = await fetch(`${base}/api/admin${ruta}`, {
+      method: 'POST',
+      headers: { Cookie: cookie, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body ?? {}),
+    })
+    return { status: res.status, body: await res.json() }
+  }
+
+  it('ficha del tema: niveles, banco con apartados, bloques jugados y último cambio', async () => {
+    const { rows } = await pool.query("SELECT id::int FROM modos WHERE slug = 'expedient-1492'")
+    // Un cambio desde la consola, para que haya "último cambio"
+    await fetch(`${base}/api/admin/modes/${rows[0].id}`, {
+      method: 'PATCH',
+      headers: { Cookie: cookie, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ descripcio: 'Tot el tema' }),
+    })
+    const { status, body } = await get(`/temes/${rows[0].id}`)
+    expect(status).toBe(200)
+    expect(body).toMatchObject({
+      nom: 'Expedient 1492',
+      ruta: '/6-primaria/medi/expedient-1492',
+      assignatura: { nom: 'Medi', activa: true },
+      curs: { actiu: true },
+      blocsJugats: expect.any(Number),
+      ultimCanvi: { autor: 'consola', entitat: 'modo', accio: 'edita' },
+    })
+    expect(body.banc.apartats.length).toBeGreaterThanOrEqual(8)
+    expect((await get('/temes/999999')).status).toBe(404)
+    expect((await get('/temes/abc')).status).toBe(404)
+  })
+
+  it('despublicar y publicar un tema (con sus borradores), con el autor "consola"', async () => {
+    const { rows } = await pool.query("SELECT id::int, banco_id::int AS b FROM modos WHERE slug = 'expedient-1492'")
+    const { id, b } = rows[0]
+    expect((await post(`/temes/${id}/despublica`)).body).toEqual({ actiu: false })
+    expect((await get(`/temes/${id}`)).body.actiu).toBe(false)
+
+    const { rows: esb } = await pool.query('SELECT count(*)::int AS n FROM preguntas WHERE banco_id = $1 AND esborrany', [b])
+    const { status, body } = await post(`/temes/${id}/publica`)
+    expect(status).toBe(200)
+    expect(body).toMatchObject({ actiu: true, preguntesPublicades: esb[0].n })
+    const { rows: canvis } = await pool.query(
+      "SELECT autor FROM canvis WHERE entitat = 'modo' AND entitat_id = $1 ORDER BY id DESC LIMIT 1",
+      [id],
+    )
+    expect(canvis[0].autor).toBe('consola')
+    expect((await post(`/temes/${id}/publica`, { preguntes: 'tot' })).status).toBe(400)
+  })
+
   it('un curso que no existe: 404', async () => {
     expect((await get('/temes?curs=999999')).status).toBe(404)
     expect((await get('/temes?curs=abc')).status).toBe(404)

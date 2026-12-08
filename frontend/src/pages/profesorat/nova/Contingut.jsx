@@ -84,7 +84,7 @@ export default function Contingut() {
                 {a.temes.length > 0 ? (
                   <ul className="llista-temes">
                     {a.temes.map((tema) => (
-                      <LiniaTema key={tema.id} tema={tema} />
+                      <LiniaTema key={tema.id} tema={tema} cursId={curs.id} />
                     ))}
                   </ul>
                 ) : (
@@ -102,12 +102,11 @@ export default function Contingut() {
   )
 }
 
-function LiniaTema({ tema }) {
+function LiniaTema({ tema, cursId }) {
   const r = resumTema(tema)
   return (
     <li className={r.estat === 'publicat' ? '' : 'es-inactiu'}>
-      {/* C2a: la ficha del tema todavía es la de la consola antigua (C2b la trae aquí) */}
-      <Link to={`${ANTIGA}/mode/${tema.id}`} className="linia-tema">
+      <Link to={`/profesorat/c/curs/${cursId}/tema/${tema.id}`} className="linia-tema">
         <span className="tema-nom">{tema.nom}</span>
         <span className={`etiqueta-estat estat-${r.estat}`}>{r.estat === 'publicat' ? T.publicat : T.noPublicat}</span>
         {r.esborranys > 0 && <span className="etiqueta-inactiu etiqueta-esborrany">{T.nEsborranys(r.esborranys)}</span>}

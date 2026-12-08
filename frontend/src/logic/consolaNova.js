@@ -1,3 +1,5 @@
+import { normalizarTexto } from './common.js'
+
 // Consola nueva (por temas): lo que se enseña de cada tema en la lista
 // "Contingut" y qué curso se abre. Ver docs/planes/plan-consola-i-mcp.md §8.
 
@@ -47,4 +49,36 @@ export function desarCurs(id, storage = globalThis.localStorage) {
   } catch {
     // Sin localStorage: se elige el de por defecto la próxima vez.
   }
+}
+
+// Estado de una pregunta: 'activa' | 'esborrany' (de un agente, sin publicar) | 'inactiva'.
+export const estatPregunta = (p) => (p.activo ? 'activa' : p.esborrany ? 'esborrany' : 'inactiva')
+
+// Preguntas agrupadas por apartado (en orden, las sin apartado al final), con
+// los filtros de la pestaña Preguntes: texto (sin acentos ni mayúsculas),
+// apartado (número, 0 = sin apartado) y estado (totes | actives | inactives |
+// esborranys). Los grupos que se quedan vacíos con el filtro no salen.
+export function agruparPreguntes(preguntes, apartats, { text = '', apartat = null, estat = 'totes' } = {}) {
+  const net = normalizarTexto(text)
+  const noms = new Map(apartats.map((a) => [a.num, a.nom]))
+  const passa = (p) => {
+    const e = estatPregunta(p)
+    if (estat === 'actives' && e !== 'activa') return false
+    if (estat === 'inactives' && e === 'activa') return false
+    if (estat === 'esborranys' && e !== 'esborrany') return false
+    if (apartat !== null && (p.tema ?? 0) !== apartat) return false
+    if (net && !normalizarTexto([p.enunciado, p.respuesta, ...(p.opciones ?? [])].join(' ')).includes(net)) return false
+    return true
+  }
+  const grups = new Map()
+  for (const p of preguntes) {
+    const num = p.tema ?? 0
+    if (!grups.has(num)) grups.set(num, { num, nom: num ? noms.get(num) ?? null : null, total: 0, preguntes: [] })
+    const g = grups.get(num)
+    g.total++
+    if (passa(p)) g.preguntes.push(p)
+  }
+  return [...grups.values()]
+    .filter((g) => g.preguntes.length)
+    .sort((a, b) => (a.num || 1e9) - (b.num || 1e9))
 }

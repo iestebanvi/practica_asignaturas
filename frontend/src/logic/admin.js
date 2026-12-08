@@ -59,6 +59,20 @@ export function obtenerTemesCurs(cursId) {
   return peticion(`/api/admin/temes?curs=${encodeURIComponent(cursId)}`)
 }
 
+// Ficha de un tema (niveles, banco con apartados, bloques jugados, último cambio).
+export function obtenerTema(id) {
+  return peticion(`/api/admin/temes/${encodeURIComponent(id)}`)
+}
+
+// Publica el tema y sus borradores; con "preguntes" (ids), solo esas preguntas.
+export function publicarTema(id, preguntes) {
+  return peticion(`/api/admin/temes/${encodeURIComponent(id)}/publica`, json('POST', preguntes ? { preguntes } : {}))
+}
+
+export function despublicarTema(id) {
+  return peticion(`/api/admin/temes/${encodeURIComponent(id)}/despublica`, json('POST', {}))
+}
+
 export function obtenerBancoAdmin(id) {
   return peticion(`/api/admin/bancs/${encodeURIComponent(id)}`)
 }

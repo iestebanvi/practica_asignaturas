@@ -15,7 +15,8 @@ import { validarAlies } from '../validacion/alies.js'
 import { PARAMETRES } from '../catalogo/parametres.js'
 import { llistarTokens, crearToken, revocarToken } from '../db/tokens.js'
 import { llistarCanvis } from '../db/canvis.js'
-import { llistarCursos, temesDelCurs } from '../temes/consulta.js'
+import { llistarCursos, temesDelCurs, fitxaTema, ErrorTema, NoTrobat } from '../temes/consulta.js'
+import { publica, ACTOR_CONSOLA } from '../temes/escriptura.js'
 
 export const COOKIE_SESION = 'sessio_professorat'
 
@@ -125,6 +126,58 @@ router.get(
     const curs = Number.isInteger(cursId) && cursId > 0 && (await temesDelCurs(null, cursId))
     if (!curs) return res.status(404).json({ error: 'curs_no_trobat' })
     res.json(curs)
+  }),
+)
+
+// Errores de la capa de temas: no existe → 404; el resto (no se puede) → 400
+// con el mensaje en catalán.
+function respondreErrorTema(res, err) {
+  if (err instanceof NoTrobat) return res.status(404).json({ error: 'tema_no_trobat' })
+  if (err instanceof ErrorTema) return res.status(400).json({ error: 'no_es_pot', missatge: err.message })
+  throw err
+}
+
+router.get(
+  '/temes/:id',
+  asyncHandler(async (req, res) => {
+    const id = idDe(req)
+    if (!id) return res.status(404).json({ error: 'tema_no_trobat' })
+    try {
+      res.json(await fitxaTema(null, id))
+    } catch (err) {
+      respondreErrorTema(res, err)
+    }
+  }),
+)
+
+// Publica el tema y sus preguntas en borrador; con { preguntes: [ids] }, solo
+// esas preguntas. Lo mismo que la herramienta "publica" del MCP.
+router.post(
+  '/temes/:id/publica',
+  asyncHandler(async (req, res) => {
+    const id = idDe(req)
+    const preguntes = req.body?.preguntes
+    if (!id) return res.status(404).json({ error: 'tema_no_trobat' })
+    if (preguntes !== undefined && (!Array.isArray(preguntes) || !preguntes.every(Number.isInteger))) {
+      return res.status(400).json({ error: 'validacio' })
+    }
+    try {
+      res.json(await publica(ACTOR_CONSOLA, { tema_id: id, preguntes }))
+    } catch (err) {
+      respondreErrorTema(res, err)
+    }
+  }),
+)
+
+// Retira el tema (los alumnos dejan de verlo); sus preguntas no cambian.
+router.post(
+  '/temes/:id/despublica',
+  asyncHandler(async (req, res) => {
+    const id = idDe(req)
+    const r = id && (await actualizarModo(id, { activo: false }))
+    if (!r) return res.status(404).json({ error: 'tema_no_trobat' })
+    if (r.errores) return res.status(400).json({ error: 'validacio', camps: r.errores })
+    res.json({ actiu: r.fila.activo })
   }),
 )
 
